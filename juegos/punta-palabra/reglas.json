@@ -1,0 +1,36 @@
+{
+  "jugadores": "2 o más",
+  "duracion": "5 a 15 min",
+  "empezar": [
+    {
+      "t": "Cómo se juega",
+      "p": [
+        "Se sientan en ronda. Alguien dice una palabra cualquiera.",
+        "El siguiente dice otra que **empiece con la última sílaba** de la anterior.",
+        "Ej.: ca**sa** → **sa**po → **po**llo → **llo**rar → **rar**o…",
+        "**No se repiten palabras** en toda la ronda."
+      ]
+    },
+    {
+      "t": "Quién pierde",
+      "p": [
+        "El que se queda callado.",
+        "El que repite una palabra que ya se dijo.",
+        "El que dice una palabra que no empieza con la sílaba."
+      ]
+    }
+  ],
+  "reglamento": [
+    {
+      "t": "Reglas de la casa (se pueden cambiar)",
+      "p": [
+        "Hay **5 segundos** para contestar: el grupo cuenta en voz alta.",
+        "Valen palabras que existan: nada de nombres propios ni palabras inventadas.",
+        "Para hacerlo más difícil: **solo sustantivos**.",
+        "Si hay duda con una palabra, decide el grupo.",
+        "El que pierde arranca la siguiente ronda con una palabra nueva."
+      ]
+    }
+  ],
+  "pie": "Reglas de la casa para los eventos de All-afters."
+}

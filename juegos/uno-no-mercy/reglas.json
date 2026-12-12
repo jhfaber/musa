@@ -1,0 +1,171 @@
+{
+  "jugadores": "2 a 6",
+  "duracion": "20 a 30 min",
+  "necesitas": "el mazo UNO Show 'Em No Mercy (168 cartas).",
+  "empezar": [
+    {
+      "t": "Objetivo",
+      "p": [
+        "Quedarte **sin cartas** primero, **o** que todos los demás queden eliminados por la regla de **Piedad** (25 cartas)."
+      ]
+    },
+    {
+      "t": "Preparación",
+      "p": [
+        "Reparte **7 cartas** a cada uno. El resto boca abajo es el mazo para tomar.",
+        "Voltea una para empezar la pila para tirar (si es de acción, voltea otra).",
+        "Empieza el de la izquierda de quien repartió."
+      ]
+    },
+    {
+      "t": "Tu turno",
+      "p": [
+        "Juega **una carta** del mismo **color, número o símbolo** que la de arriba.",
+        "¿No tienes? **Tomas cartas hasta que salga una que puedas jugar**, y la juegas."
+      ]
+    },
+    {
+      "t": "Las 4 reglas especiales",
+      "p": [
+        "**Apilar:** si te tiran un +2, +4, +6 o +10, responde con otra carta para tomar **igual o mayor** y el castigo pasa, sumado, al siguiente.",
+        "**Piedad:** con **25 cartas o más**, quedas eliminado.",
+        "**7:** cambias tu mano con quien quieras.",
+        "**0:** todos pasan su mano al siguiente jugador."
+      ]
+    },
+    {
+      "t": "¡UNO!",
+      "p": [
+        "Con 1 carta, grita **\"¡UNO!\"**. Si te descubren antes, tomas **2**."
+      ]
+    }
+  ],
+  "reglamento": [
+    {
+      "t": "Apilar, paso a paso",
+      "p": [
+        "Ejemplo: te tiran un **+4** y respondes con un **+6**: el siguiente debe tomar **10**, salvo que tenga un +6 o mayor.",
+        "Se sigue hasta que alguien no puede responder: ese toma **todo** lo acumulado y pierde su turno."
+      ]
+    },
+    {
+      "t": "Tomar hasta poder jugar",
+      "p": [
+        "Si no tienes una carta que sirva, tomas del mazo **una por una** hasta sacar una jugable, y la juegas.",
+        "Por eso las manos crecen muy rápido.",
+        "Si se acaba el mazo, se baraja la pila para tirar y se forma uno nuevo."
+      ]
+    },
+    {
+      "t": "Piedad (25 cartas)",
+      "p": [
+        "Quien llega a **25 cartas o más** queda fuera de la partida.",
+        "Su mano se aparta y vuelve al juego cuando se acabe el mazo y haya que barajar.",
+        "Si todos los demás quedan eliminados, **ganas**."
+      ]
+    },
+    {
+      "t": "0 y 7",
+      "p": [
+        "**7** de cualquier color: **debes** cambiar tu mano con otro jugador que elijas. El juego sigue en el mismo orden.",
+        "**0** de cualquier color: **todos** pasan su mano al siguiente, en la dirección del juego."
+      ]
+    },
+    {
+      "t": "Puntos (opcional, para varias manos)",
+      "p": [
+        "Quien gana la mano suma los puntos de las cartas que les quedaron a los demás. Gana quien llega primero a **1000**.",
+        "**Números (0 al 9):** su número · **Acciones de color:** 20 · **Comodines:** 50 · **Cada jugador eliminado en la mano:** 250 extra."
+      ]
+    }
+  ],
+  "pestanas": [
+    {
+      "id": "cartas",
+      "nombre": "Las cartas",
+      "secciones": [
+        {
+          "t": "Cartas de acción (de color)",
+          "p": [
+            "Se juegan sobre su mismo color o símbolo."
+          ],
+          "cartas": [
+            {
+              "nombre": "Toma 2",
+              "emoji": "➕",
+              "texto": "El siguiente toma **2** y pierde su turno. Se puede apilar."
+            },
+            {
+              "nombre": "Toma 4",
+              "emoji": "➕",
+              "texto": "El siguiente toma **4** y pierde su turno. Se puede apilar."
+            },
+            {
+              "nombre": "Salta",
+              "emoji": "🚫",
+              "texto": "El siguiente pierde su turno."
+            },
+            {
+              "nombre": "Reversa",
+              "emoji": "🔁",
+              "texto": "Cambia el sentido del juego. Con 2 jugadores funciona como Salta: vuelves a jugar."
+            },
+            {
+              "nombre": "Salta a todos",
+              "emoji": "⏭️",
+              "texto": "Se salta a **todos** los demás y vuelves a jugar."
+            },
+            {
+              "nombre": "Tira un color",
+              "emoji": "🎨",
+              "texto": "Botas **todas** las cartas de tu mano de ese color (van debajo de esta)."
+            }
+          ]
+        },
+        {
+          "t": "Comodines",
+          "p": [
+            "Se juegan sobre cualquier carta."
+          ],
+          "cartas": [
+            {
+              "nombre": "Comodín Reversa Toma 4",
+              "emoji": "🔄",
+              "texto": "Invierte el sentido y el siguiente (en la nueva dirección) toma **4** y pierde su turno. Con 2 jugadores la tomas tú, salvo que la apiles de vuelta."
+            },
+            {
+              "nombre": "Comodín Toma 6",
+              "emoji": "6️⃣",
+              "texto": "El siguiente toma **6** y pierde su turno."
+            },
+            {
+              "nombre": "Comodín Toma 10",
+              "emoji": "🔟",
+              "texto": "El siguiente toma **10** y pierde su turno."
+            },
+            {
+              "nombre": "Comodín Ruleta de color",
+              "emoji": "🎡",
+              "texto": "El siguiente elige un color y voltea cartas del mazo hasta que salga ese color (los comodines no cuentan). Se queda con **todas** las que volteó y pierde su turno."
+            }
+          ]
+        },
+        {
+          "t": "Números especiales",
+          "cartas": [
+            {
+              "nombre": "7",
+              "emoji": "7️⃣",
+              "texto": "Cambias tu mano con el jugador que elijas."
+            },
+            {
+              "nombre": "0",
+              "emoji": "0️⃣",
+              "texto": "Todos pasan su mano al siguiente jugador."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

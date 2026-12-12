@@ -1,0 +1,72 @@
+{
+  "jugadores": "2 a 8",
+  "duracion": "5 min por ronda",
+  "necesitas": "las 55 cartas redondas de Spot it / Dobble (8 figuras por carta).",
+  "empezar": [
+    {
+      "t": "La idea",
+      "p": [
+        "Dos cartas cualesquiera siempre tienen **una sola figura igual** (misma forma y color; solo cambia el tamaño).",
+        "El primero que la encuentra y **la dice en voz alta** gana. Ejemplo: hay una gallina en las dos → **\"¡gallina!\"**.",
+        "Todos juegan **a la vez**."
+      ]
+    },
+    {
+      "t": "Antes de la primera partida",
+      "p": [
+        "Pongan 2 cartas boca arriba y busquen la figura igual. Repitan hasta que todos vean que siempre hay **una y solo una**."
+      ]
+    },
+    {
+      "t": "Elige un minijuego",
+      "p": [
+        "🕳️ **El pozo:** gana quien se queda primero sin cartas.",
+        "🗼 **La torre:** gana quien junta más cartas.",
+        "🎁 **El regalo envenenado:** gana quien tiene menos.",
+        "🔺 **El triplete:** busca una figura en 3 cartas.",
+        "Las reglas de cada uno están en Reglamento."
+      ]
+    },
+    {
+      "t": "Dudas",
+      "p": [
+        "Gana quien **nombra** primero la figura. Si hablan a la vez, gana quien toma o pone la carta primero.",
+        "**Empate al final:** se voltean 2 cartas y el primero que dice la figura común gana."
+      ]
+    }
+  ],
+  "reglamento": [
+    {
+      "t": "🕳️ El pozo",
+      "p": [
+        "**Preparación:** 1 carta boca arriba al centro; el resto se reparte boca abajo lo más parejo posible (cada uno arma su pila).",
+        "**Cómo se juega:** todos voltean su pila. Si ves la figura común entre **tu carta de arriba** y la del centro, la dices y pones tu carta encima: es la nueva carta del centro.",
+        "**Gana:** el primero que se queda **sin cartas**."
+      ]
+    },
+    {
+      "t": "🗼 La torre",
+      "p": [
+        "**Preparación:** 1 carta boca abajo para cada uno; el resto, boca arriba al centro.",
+        "**Cómo se juega:** todos voltean su carta. Si ves la figura común entre **tu carta** y la del centro, la dices, tomas la del centro y la pones sobre tu pila. Ahora buscas con esa.",
+        "**Gana:** cuando se acaba el centro, quien tiene **más cartas**."
+      ]
+    },
+    {
+      "t": "🎁 El regalo envenenado",
+      "p": [
+        "**Preparación:** 1 carta boca abajo para cada uno; el resto, boca arriba al centro.",
+        "**Cómo se juega:** todos voltean su carta. Si ves la figura común entre la carta del centro y la de **otro jugador**, la dices, tomas la del centro y se la pones encima a ese jugador.",
+        "**Gana:** cuando se acaba el centro, quien tiene **menos cartas**."
+      ]
+    },
+    {
+      "t": "🔺 El triplete",
+      "p": [
+        "**Preparación:** todas las cartas en un mazo boca abajo; pon 9 boca arriba en cuadrícula de 3 × 3.",
+        "**Cómo se juega:** busca una figura que esté en **3 cartas**. Quien la encuentra la dice, se lleva esas 3 y se reponen con 3 del mazo.",
+        "**Fin:** cuando quedan menos de 9 cartas y no hay más tripletes. **Gana** quien tiene más cartas."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "jugadores": "4, 8, 12…",
+  "duracion": "5 min",
+  "necesitas": "bombas, agua y dos manteles o toallas por equipo.",
+  "empezar": [
+    {
+      "t": "Preparar",
+      "p": [
+        "Llena una **bomba a medias** con agua.",
+        "Marca una **salida** y una **meta**.",
+        "Arma **equipos de 4**: dos parejas. Cada pareja sostiene un **mantel** de las puntas."
+      ]
+    },
+    {
+      "t": "Cómo se juega",
+      "p": [
+        "La primera pareja **lanza la bomba** con su mantel y la otra pareja la **recibe** con el suyo.",
+        "Se la van pasando de mantel a mantel, **avanzando**, hasta llevarla de la salida a la meta.",
+        "**No se vale** tocar la bomba con las manos."
+      ]
+    }
+  ],
+  "reglamento": [
+    {
+      "t": "Reglas de la casa (se pueden cambiar)",
+      "p": [
+        "Si la bomba **cae al piso**, el equipo vuelve a la salida.",
+        "Si **se revienta**, vuelve a la salida con una bomba nueva.",
+        "Gana el equipo que llega primero a la meta.",
+        "Con un solo equipo: **contra reloj**."
+      ]
+    }
+  ],
+  "pie": "Reglas de la casa para los eventos de All-afters."
+}

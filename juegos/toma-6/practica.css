@@ -1,0 +1,108 @@
+/* Practica "¿En qué fila va?" de Toma 6 (spec 058) */
+.t6-cuenta { margin: 0 0 10px; font-size: .9rem; color: #e6defa; }
+.t6-turno { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.t6-turno p { margin: 0; line-height: 1.4; color: #f4eefe; }
+.t6-turno small { color: #cfc4ef; }
+.t6-mia { flex: none; width: 64px; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .35)); }
+.t6-mia svg, .t6-puesto svg { display: block; width: 100%; height: auto; }
+.t6-mesa { display: grid; gap: 6px; }
+.t6-fila { display: grid; grid-template-columns: 16px repeat(6, minmax(0, 1fr)) 30px; align-items: center; gap: 3px; width: 100%; padding: 5px 4px; border: 2px solid transparent; border-radius: 12px; background: #1d1838; color: #f4eefe; cursor: pointer; }
+.t6-fila:not(:disabled):active { border-color: var(--oro); }
+.t6-fila:disabled { cursor: default; }
+.t6-fila--va { border-color: #5fd08a; background: rgba(95, 208, 138, .14); }
+.t6-fila--mal { border-color: #ff8a78; background: rgba(222, 75, 57, .14); }
+.t6-num { font-weight: 800; font-size: .85rem; color: #cfc4ef; }
+.t6-puesto { aspect-ratio: 5 / 7; }
+.t6-hueco { display: grid; place-items: center; border: 1px dashed rgba(255, 255, 255, .22); border-radius: 4px; font-size: .62rem; font-weight: 800; }
+.t6-hueco--sexto { border-color: #ff8a78; background: rgba(222, 75, 57, .12); color: #ff8a78; }
+.t6-suma { display: grid; justify-items: center; font-weight: 800; font-size: .95rem; line-height: 1; }
+.t6-suma small { font-size: .7rem; }
+.t6-respuesta { display: grid; gap: 8px; margin-top: 12px; padding: 12px; border-radius: 12px; }
+.t6-respuesta p { margin: 0; line-height: 1.4; }
+.t6-respuesta b { color: var(--oro-claro); }
+.t6-respuesta--bien { background: rgba(95, 208, 138, .14); }
+.t6-respuesta--mal { background: rgba(222, 75, 57, .16); }
+.t6-llevadas { font-size: .88rem; color: #cfc4ef; }
+.t6-respuesta .boton { justify-self: center; }
+
+/* Modos y Ronda con rivales (spec 061) */
+.t6-modos { justify-content: flex-start; gap: 6px; margin: 0 0 12px; }
+.t6-inicio { display: grid; gap: 10px; }
+.t6-inicio p { margin: 0; line-height: 1.45; color: #f4eefe; }
+.t6-etiqueta { font-weight: 700; color: var(--oro-claro) !important; }
+.t6-rivales { justify-content: flex-start; gap: 6px; }
+.t6-inicio > .boton { justify-self: start; }
+.t6-marcador { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.t6-jugador { padding: 3px 9px; border-radius: 999px; border: 1px solid var(--color); background: rgba(255, 255, 255, .05); font-size: .82rem; color: #f4eefe; }
+.t6-jugador b { color: var(--color); }
+.t6-jugador--gana { background: rgba(242, 193, 78, .18); }
+.t6-volteadas { display: flex; gap: 6px; overflow-x: auto; margin: 0 0 10px; padding: 4px 2px; }
+.t6-volteada { flex: none; width: 46px; margin: 0; text-align: center; opacity: 1; transition: opacity .3s, transform .3s; }
+.t6-volteada svg { display: block; width: 100%; height: auto; }
+.t6-volteada figcaption { font-size: .66rem; font-weight: 700; margin-top: 2px; }
+.t6-volteada--puesta { opacity: .45; }
+.t6-volteada--actual { opacity: 1; transform: translateY(-3px); }
+.t6-fila--toca { border-color: var(--oro); animation: t6-latido 1s ease-in-out infinite; }
+@keyframes t6-latido { 50% { background: rgba(242, 193, 78, .16); } }
+.t6-puesto--nueva { animation: t6-entra .45s ease-out; }
+@keyframes t6-entra { from { transform: translateY(-14px) scale(1.15); opacity: 0; } }
+.t6-aviso { min-height: 2.8em; margin: 10px 0; line-height: 1.4; font-size: .95rem; color: #f4eefe; }
+.t6-aviso b { color: var(--oro-claro); }
+.t6-mano { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.t6-mano-carta { padding: 0; border: 2px solid transparent; border-radius: 7px; background: none; cursor: pointer; transition: transform .15s; }
+.t6-mano-carta svg { display: block; width: 100%; height: auto; }
+.t6-mano-carta--elegida { border-color: var(--oro); transform: translateY(-6px); }
+.t6-mano-carta:disabled { opacity: .5; cursor: default; }
+.t6-botones { display: flex; justify-content: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.t6-botones button:disabled { opacity: .45; }
+.t6-fin { display: grid; gap: 10px; justify-items: center; text-align: center; padding: 12px; border-radius: 12px; background: rgba(242, 193, 78, .1); }
+.t6-fin p { margin: 0; line-height: 1.45; }
+@media (prefers-reduced-motion: reduce) { .t6-puesto--nueva, .t6-fila--toca { animation: none; } }
+
+/* Variantes de fans (spec 065) */
+.t6-variantes { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin: 0 0 10px; padding-bottom: 2px; }
+.t6-variantes .chip { flex: none; }
+.t6-regla-variante { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 10px; padding: 8px; border-radius: 12px; background: rgba(255, 255, 255, .05); }
+.t6-regla-variante img { flex: none; width: 52px; border-radius: 6px; }
+.t6-regla-variante p { margin: 0; font-size: .88rem; line-height: 1.4; color: #e6defa; }
+.t6-regla-variante b { color: var(--oro-claro); }
+.t6-fila--variante { grid-template-columns: 30px repeat(6, minmax(0, 1fr)) 26px; }
+.t6-marca { display: grid; place-items: center; height: 100%; min-height: 34px; border-radius: 6px; font-size: .56rem; font-weight: 800; letter-spacing: .02em; writing-mode: vertical-rl; transform: rotate(180deg); }
+.t6-marca--par { background: #f1cf3f; color: #3a2266; }
+.t6-marca--impar { background: #8a5cc7; color: #fff; }
+.t6-marca--montana { writing-mode: horizontal-tb; transform: none; background: #2f6fb0; color: #fff; font-size: .78rem; }
+.t6-vaca { display: block; }
+.t6-vaca img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 4px; box-shadow: 0 0 0 2px #e98ad6; }
+.t6-mia { position: relative; }
+.t6-vale { position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); padding: 1px 6px; border-radius: 999px; background: var(--oro); color: var(--noche); font-size: .7rem; font-weight: 800; white-space: nowrap; }
+.t6-turno > div { display: grid; gap: 6px; }
+.t6-voltear { justify-self: start; }
+.t6-voltear--si { color: var(--oro-claro); font-weight: 800; }
+.t6-volteada { position: relative; }
+.t6-volteada .t6-vale { bottom: 14px; font-size: .62rem; }
+.t6-inicio .t6-variantes { margin: 0; }
+
+/* Retos del Búfalo (spec 065) */
+.t6-modos { flex-wrap: wrap; }
+.t6-etiqueta-chica { margin: 0 0 4px; font-size: .78rem; color: #cfc4ef; }
+.t6-jugada { padding: 0; border: 2px solid transparent; border-radius: 8px; background: none; color: inherit; }
+.t6-jugada:disabled { cursor: default; }
+.t6-jugada--toca { border-color: var(--oro); cursor: pointer; animation: t6-latido 1s ease-in-out infinite; }
+.t6-quien { display: block; font-size: .66rem; font-weight: 800; margin-top: 2px; }
+.t6-especiales { display: grid; gap: 8px; }
+.t6-especial { display: flex; gap: 10px; align-items: center; padding: 8px; border: 2px solid var(--borde-suave, rgba(255,255,255,.12)); border-radius: 12px; background: rgba(255, 255, 255, .05); color: #f4eefe; text-align: left; cursor: pointer; }
+.t6-especial:active { border-color: var(--oro); }
+.t6-especial img { flex: none; width: 58px; border-radius: 6px; }
+.t6-especial > span > b { display: block; color: var(--oro-claro); }
+.t6-especial small b { color: var(--oro-claro); }
+.t6-especial small { display: block; font-size: .82rem; line-height: 1.35; color: #e6defa; }
+.t6-elegir-mesa { display: grid; gap: 6px; margin-top: 10px; }
+.t6-elegir-mesa div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.t6-elegir-mesa span { width: 48px; font-size: .78rem; color: #cfc4ef; }
+.t6-mini { min-width: 40px; padding: 6px 8px; border: 2px solid var(--oro); border-radius: 8px; background: #fbfaff; color: #3a2266; font-weight: 800; cursor: pointer; }
+.t6-mini--grande { min-width: 56px; font-size: 1.1rem; }
+.t6-huecos { display: grid; gap: 6px; margin-top: 10px; }
+.t6-huecos .boton { justify-self: start; }
+.t6-marcador-bufalo { display: flex; gap: 10px; flex-wrap: wrap; margin: 0; }
+.t6-marcador-bufalo span { padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, .08); }
+.t6-pasos { margin: 0; padding-left: 18px; font-size: .88rem; line-height: 1.45; color: #e6defa; }

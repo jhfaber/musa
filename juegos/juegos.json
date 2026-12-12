@@ -1,0 +1,1327 @@
+{
+  "_ayuda": "Juegos de Musa en el orden del inicio. Cada uno vive en juegos/<id>/: se cargan sus .css y .js (o, si tiene entrada, ese módulo ES, que importa el resto) y el service worker guarda todos sus archivos para usarlos sin Internet. Los juegos con tipo \"reglas\" no llevan JS: su reglas.json lo lee el visor de comun/reglas.js (spec 008). \"categorias\" (spec 011): los tipos de juego de la portada; cada juego tiene de 1 a 3 (spec 028), solo cuando tenga mucho sentido. Una categoría con \"aparte\": true (All-afters) no entra en \"Todos\": sus juegos exclusivos solo se ven al abrirla o al buscarlos. \"imagen\" (spec 023): la portada del juego en la portada de Musa, un .webp de 360×480 dentro de su carpeta (también va en \"archivos\" para usarla sin Internet); \"imagen_origen\" dice de dónde salió (decisión 0007). Sin imagen se ve un color con la inicial. \"etiquetas\": false (spec 030): al abrir el juego no se muestran sus categorías (Risk, pantalla minimalista). Spec 044: una categoría puede traer \"subcategorias\" (se abre en filas), \"materiales\" y \"siempre\" (lo que se lleva a cualquier evento) para 🎒 Materiales; sus juegos dicen su \"subcategoria\" y sus \"materiales\" ([] = no necesita nada). \"video\" es un TikTok (id, url y el recorte \"imagen\", que va en \"archivos\"); sin video, \"buscar\" es lo que se busca en TikTok (decisión 0008).",
+  "categorias": [
+    {
+      "id": "party",
+      "nombre": "Party",
+      "emoji": "🎉",
+      "descripcion": "Para grupos grandes, rápidos de explicar y de reírse"
+    },
+    {
+      "id": "estrategia",
+      "nombre": "Estrategia",
+      "emoji": "♟️",
+      "descripcion": "Se gana pensando a largo plazo"
+    },
+    {
+      "id": "cartas",
+      "nombre": "Cartas",
+      "emoji": "🃏",
+      "descripcion": "Se juegan con una baraja"
+    },
+    {
+      "id": "deduccion",
+      "nombre": "Deducción y engaño",
+      "emoji": "🕵️",
+      "descripcion": "Roles ocultos: mentir y descubrir al otro"
+    },
+    {
+      "id": "all-afters",
+      "nombre": "All-afters",
+      "emoji": "🪩",
+      "descripcion": "Ideas para los eventos de All-afters",
+      "aparte": true,
+      "subcategorias": [
+        {
+          "id": "destreza",
+          "nombre": "Destreza",
+          "emoji": "🎈"
+        },
+        {
+          "id": "carreras",
+          "nombre": "Carreras y triqui",
+          "emoji": "🏁"
+        },
+        {
+          "id": "adivinar",
+          "nombre": "Adivinar",
+          "emoji": "🎭"
+        },
+        {
+          "id": "mente-rapida",
+          "nombre": "Mente rápida",
+          "emoji": "⚡"
+        },
+        {
+          "id": "risas",
+          "nombre": "Risas y picante",
+          "emoji": "😂"
+        }
+      ],
+      "materiales": [
+        {
+          "id": "vasos",
+          "nombre": "Vasos plásticos"
+        },
+        {
+          "id": "cinta",
+          "nombre": "Cinta adhesiva"
+        },
+        {
+          "id": "bombas",
+          "nombre": "Bombas"
+        },
+        {
+          "id": "pelotas",
+          "nombre": "Pelotas de ping pong"
+        },
+        {
+          "id": "papeles",
+          "nombre": "Papeles de dos colores"
+        },
+        {
+          "id": "marcadores",
+          "nombre": "Papelitos y marcadores"
+        },
+        {
+          "id": "serpentina",
+          "nombre": "Serpentina en spray"
+        },
+        {
+          "id": "chaquetas",
+          "nombre": "Chaquetas"
+        },
+        {
+          "id": "mesa",
+          "nombre": "Mesa larga"
+        },
+        {
+          "id": "parlante",
+          "nombre": "Parlante y lista de canciones"
+        },
+        {
+          "id": "baraja",
+          "nombre": "Baraja de póker o UNO"
+        },
+        {
+          "id": "cartas-spot-it",
+          "nombre": "Cartas de Spot it / Dobble"
+        },
+        {
+          "id": "piensa-pierde",
+          "nombre": "Juego El que piensa pierde"
+        },
+        {
+          "id": "discos",
+          "nombre": "Discos, monedas o tapas"
+        },
+        {
+          "id": "agua",
+          "nombre": "Agua"
+        },
+        {
+          "id": "manteles",
+          "nombre": "Manteles o toallas"
+        },
+        {
+          "id": "celular",
+          "nombre": "Celular"
+        },
+        {
+          "id": "trago",
+          "nombre": "Trago"
+        }
+      ],
+      "siempre": [
+        "Tijeras",
+        "Bolsas de basura",
+        "Servilletas o trapo",
+        "Cinta de repuesto"
+      ]
+    }
+  ],
+  "juegos": [
+    {
+      "id": "dixit",
+      "categorias": [
+        "party"
+      ],
+      "archivos": [
+        "dixit.css",
+        "dixit.js",
+        "categorias.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "https://upload.wikimedia.org/wikipedia/en/7/7b/Dixitgame.jpg"
+    },
+    {
+      "id": "risk",
+      "categorias": [
+        "estrategia"
+      ],
+      "etiquetas": false,
+      "entrada": "risk.js",
+      "archivos": [
+        "risk.css",
+        "risk.js",
+        "almacen.js",
+        "efectos.js",
+        "logica/reglas.js",
+        "logica/dados.js",
+        "logica/mapas.js",
+        "logica/historial.js",
+        "vistas/piezas.js",
+        "vistas/tablero.js",
+        "vistas/cuenta.js",
+        "vistas/preparar.js",
+        "vistas/fin.js",
+        "vistas/equipo.js",
+        "vistas/escuela.js",
+        "vistas/simulador.js",
+        "vistas/ajustes.js",
+        "vistas/ganadores.js",
+        "vistas/aviso.js",
+        "vistas/emblemas.js",
+        "img/guerreros.webp",
+        "img/dragones.webp",
+        "img/arqueros.webp",
+        "img/reyes.webp",
+        "img/no-muertos.webp",
+        "img/magos.webp",
+        "img/orcos.webp",
+        "img/jinetes.webp",
+        "img/trolls.webp",
+        "img/enanos.webp",
+        "img/todos.webp",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "Foto del tablero que mandó John (img/portadas/risk.webp)"
+    },
+    {
+      "id": "risk-lotr",
+      "tipo": "reglas",
+      "nombre": "Risk El Señor de los Anillos",
+      "simbolo": "💍",
+      "descripcion": "Risk en la Tierra Media (LOTR) · Bien contra Mal",
+      "categorias": [
+        "estrategia"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "Foto de la caja que mandó John (img/portadas/risk-lotr.webp)"
+    },
+    {
+      "id": "cacho",
+      "tipo": "reglas",
+      "nombre": "Cacho",
+      "simbolo": "🎲",
+      "descripcion": "Dados y mentiras: apuesta cantidad y palo o di ¡dudo!",
+      "categorias": [
+        "deduccion"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Perudo.jpg/330px-Perudo.jpg"
+    },
+    {
+      "id": "charada",
+      "tipo": "reglas",
+      "nombre": "Charada",
+      "simbolo": "🎭",
+      "descripcion": "Mímica · 4 o más jugadores",
+      "categorias": [
+        "party",
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "Foto de la caja que mandó John (img/portadas/charada.webp)",
+      "subcategoria": "adivinar",
+      "materiales": [
+        "marcadores",
+        "celular"
+      ],
+      "buscar": "charadas mímica juego con amigos"
+    },
+    {
+      "id": "codenames-pictures",
+      "tipo": "reglas",
+      "nombre": "Codenames Pictures",
+      "simbolo": "🕵️",
+      "descripcion": "Pistas con imágenes · 2 equipos",
+      "categorias": [
+        "party",
+        "deduccion"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Codenames_board_game.jpg/330px-Codenames_board_game.jpg"
+    },
+    {
+      "id": "el-que-piensa-pierde",
+      "tipo": "reglas",
+      "nombre": "El que piensa pierde",
+      "simbolo": "🧠",
+      "descripcion": "Palabras a toda velocidad · 2 a 5",
+      "categorias": [
+        "party",
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "Foto de la caja que mandó John (img/portadas/el-que-piensa-pierde.png)",
+      "subcategoria": "mente-rapida",
+      "materiales": [
+        "piensa-pierde"
+      ],
+      "buscar": "el que piensa pierde juego"
+    },
+    {
+      "id": "ghost-blitz",
+      "tipo": "reglas",
+      "nombre": "Ghost Blitz",
+      "simbolo": "👻",
+      "descripcion": "Agarra la figura correcta · reflejos",
+      "categorias": [
+        "party"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Geistesblitz_03.jpg/330px-Geistesblitz_03.jpg"
+    },
+    {
+      "id": "mente-vacuna",
+      "categorias": [
+        "party"
+      ],
+      "entrada": "mente-vacuna.js",
+      "archivos": [
+        "mente-vacuna.css",
+        "mente-vacuna.js",
+        "almacen.js",
+        "efectos.js",
+        "logica/bolsa.js",
+        "vistas/preguntas.js",
+        "reglas.json",
+        "preguntas/indice.json",
+        "preguntas/sobre-ti.json",
+        "preguntas/del-grupo.json",
+        "preguntas/cultura-general.json",
+        "preguntas/deporte.json",
+        "preguntas/datos-locos.json",
+        "preguntas/deduccion.json",
+        "preguntas/comida.json",
+        "preguntas/cine-musica.json",
+        "preguntas/miedos-y-manias.json",
+        "preguntas/viajes.json",
+        "preguntas/infancia.json",
+        "preguntas/colombia.json",
+        "preguntas/animales.json",
+        "preguntas/tecnologia.json",
+        "preguntas/trabajo.json",
+        "preguntas/fiestas.json",
+        "preguntas/cuatro-opciones.json",
+        "preguntas/picantes.json",
+        "preguntas/posiciones.json",
+        "preguntas/fantasias.json",
+        "preguntas/filosoficas.json",
+        "preguntas/en-pareja.json",
+        "preguntas/misterios.json",
+        "preguntas/dilemas.json",
+        "preguntas/redes-y-citas.json",
+        "preguntas/plata.json",
+        "preguntas/familia.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "Foto de la caja que mandó John (img/portadas/mente-vacuna.png)"
+    },
+    {
+      "id": "monopoly-dados-y-tragos",
+      "tipo": "reglas",
+      "nombre": "Monopoly Dados y Tragos",
+      "simbolo": "🍹",
+      "descripcion": "Monopoly para adultos · los tragos son el dinero",
+      "categorias": [
+        "party"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "Foto de la caja que mandó John (img/portadas/monopoly-dados-y-tragos.webp)"
+    },
+    {
+      "id": "monopoly-superbanco",
+      "tipo": "reglas",
+      "nombre": "Monopoly Superbanco Electrónico",
+      "simbolo": "💳",
+      "descripcion": "Monopoly con tarjetas y unidad bancaria",
+      "categorias": [
+        "estrategia"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "Foto del tablero que mandó John (img/portadas/monopoly-superbanco.webp)"
+    },
+    {
+      "id": "pictionary-adultos",
+      "tipo": "reglas",
+      "nombre": "Pictionary Solo para adultos",
+      "simbolo": "✏️",
+      "descripcion": "Dibuja y adivina · edición atrevida",
+      "categorias": [
+        "party"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "Foto de la caja que mandó John (img/portadas/pictionary-adultos.png)"
+    },
+    {
+      "id": "poker",
+      "tipo": "reglas",
+      "nombre": "Póker",
+      "simbolo": "🃏",
+      "descripcion": "Texas Hold'em · ranking de manos",
+      "categorias": [
+        "cartas",
+        "estrategia",
+        "deduccion"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "Imagen que mandó John (img/portadas/poker.webp)"
+    },
+    {
+      "id": "secret-hitler",
+      "tipo": "reglas",
+      "nombre": "Secret Hitler",
+      "simbolo": "🗳️",
+      "descripcion": "Roles ocultos · engaño y votación",
+      "categorias": [
+        "deduccion",
+        "party"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "Foto de la caja que mandó John (img/portadas/secret-hitler.webp)"
+    },
+    {
+      "id": "uno-no-mercy",
+      "tipo": "reglas",
+      "nombre": "Uno No Mercy",
+      "simbolo": "😈",
+      "descripcion": "Uno sin piedad: robos que se acumulan",
+      "categorias": [
+        "cartas",
+        "party"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "Foto de la caja que mandó John (img/portadas/uno-no-mercy.webp)"
+    },
+    {
+      "id": "uno-normal",
+      "tipo": "reglas",
+      "nombre": "Uno Normal",
+      "simbolo": "🟥",
+      "descripcion": "El clásico de cartas de colores",
+      "categorias": [
+        "cartas",
+        "party"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "Imagen que mandó John (img/portadas/uno-normal.png)"
+    },
+    {
+      "id": "uno-super-mario",
+      "tipo": "reglas",
+      "nombre": "Uno Super Mario",
+      "simbolo": "🍄",
+      "descripcion": "Uno con la carta Superestrella",
+      "categorias": [
+        "cartas",
+        "party"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "Foto de la caja que mandó John (img/portadas/uno-super-mario.png)"
+    },
+    {
+      "id": "rummi-q-cartas",
+      "tipo": "reglas",
+      "nombre": "Rummi-Q Cartas",
+      "simbolo": "🎴",
+      "descripcion": "Escaleras y grupos de colores · 2 a 4",
+      "categorias": [
+        "cartas",
+        "estrategia"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "Foto de la caja que mandó John (img/portadas/rummi-q-cartas.png)"
+    },
+    {
+      "id": "trio",
+      "tipo": "reglas",
+      "nombre": "Trio",
+      "simbolo": "🥑",
+      "descripcion": "Memoria y suerte: junta tres cartas iguales · 3 a 6",
+      "categorias": [
+        "cartas",
+        "estrategia"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp",
+        "equipos.svg"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "Foto de la caja que mandó John (img/portadas/trio.webp)"
+    },
+    {
+      "id": "toma-6",
+      "tipo": "reglas",
+      "nombre": "Toma 6",
+      "simbolo": "🐮",
+      "descripcion": "No seas el que pone la sexta carta · 2 a 10",
+      "categorias": [
+        "cartas",
+        "party"
+      ],
+      "archivos": [
+        "reglas.json",
+        "practica.js",
+        "practica.css",
+        "logica/ronda.js",
+        "logica/variantes.js",
+        "logica/bufalo.js",
+        "vista-bufalo.js",
+        "vista-ronda.js",
+        "vista-pregunta.js",
+        "vista-mesa.js",
+        "dibujo.js",
+        "logica/filas.js",
+        "dibujos/mesa-inicio.svg",
+        "dibujos/ejemplo-colocar.svg",
+        "dibujos/fila-llena.svg",
+        "dibujos/carta-baja.svg",
+        "dibujos/trampa-45.svg",
+        "dibujos/trampa-62.svg",
+        "dibujos/carta-7.svg",
+        "dibujos/carta-15.svg",
+        "dibujos/carta-20.svg",
+        "dibujos/carta-33.svg",
+        "dibujos/carta-55.svg",
+        "cartas/bufalo-alto.webp",
+        "cartas/bufalo-cambia.webp",
+        "cartas/bufalo-empuja.webp",
+        "cartas/bufalo-mete.webp",
+        "cartas/bufalo-toma-7.webp",
+        "cartas/fans-montana.webp",
+        "cartas/fans-par.webp",
+        "cartas/fans-vaca.webp",
+        "cartas/hoja-bufalo.webp",
+        "cartas/bufalo-primera.webp",
+        "cartas/bufalo-ultima.webp",
+        "cartas/bufalo-ordena.webp",
+        "cartas/fans-dedos.webp",
+        "cartas/numero-95.webp",
+        "cartas/numero-101.webp",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "Foto de la caja que mandó John (img/portadas/toma-6.webp)",
+      "buscar": "cómo jugar Toma 6"
+    },
+    {
+      "id": "cabo",
+      "tipo": "reglas",
+      "nombre": "Cabo",
+      "simbolo": "🙈",
+      "descripcion": "Memoria y faroles: la suma más baja gana · 2 a 4",
+      "categorias": [
+        "cartas",
+        "estrategia"
+      ],
+      "archivos": [
+        "reglas.json",
+        "practica.js",
+        "practica.css",
+        "logica/mano.js",
+        "logica/rival.js",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "Foto de la caja que mandó John (img/portadas/cabo.webp)"
+    },
+    {
+      "id": "zombie-kittens",
+      "tipo": "reglas",
+      "nombre": "Zombie Kittens",
+      "simbolo": "🧟",
+      "descripcion": "Gatitos zombi · el último en pie",
+      "categorias": [
+        "cartas",
+        "party"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "https://upload.wikimedia.org/wikipedia/en/a/a6/Exploding_Kittens.png"
+    },
+    {
+      "id": "bomba-y-chaqueta",
+      "tipo": "reglas",
+      "nombre": "Bomba y chaqueta",
+      "simbolo": "🎈",
+      "descripcion": "Ponte la chaqueta sin que caiga la bomba",
+      "categorias": [
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp",
+        "video.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "Recorte de https://www.tiktok.com/@evaneramagic/video/7406899058029235502",
+      "subcategoria": "destreza",
+      "materiales": [
+        "bombas",
+        "chaquetas"
+      ],
+      "video": {
+        "id": "7406899058029235502",
+        "url": "https://www.tiktok.com/@evaneramagic/video/7406899058029235502",
+        "imagen": "video.webp"
+      }
+    },
+    {
+      "id": "triqui-vaso",
+      "tipo": "reglas",
+      "nombre": "Triqui volteando el vaso",
+      "simbolo": "🥤",
+      "descripcion": "Si el vaso queda parado, pones tu X o tu O",
+      "categorias": [
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp",
+        "video.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "Recorte de https://www.tiktok.com/@thesmilyfam/video/7441404397864684830",
+      "subcategoria": "destreza",
+      "materiales": [
+        "vasos",
+        "cinta",
+        "marcadores"
+      ],
+      "video": {
+        "id": "7441404397864684830",
+        "url": "https://www.tiktok.com/@thesmilyfam/video/7441404397864684830",
+        "imagen": "video.webp"
+      }
+    },
+    {
+      "id": "spot-it",
+      "tipo": "reglas",
+      "nombre": "Spot it / Dobble",
+      "simbolo": "🔍",
+      "descripcion": "Encuentra la figura que se repite",
+      "categorias": [
+        "all-afters",
+        "party"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp",
+        "video.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "Recorte de https://www.tiktok.com/@uncuartodejuegos/video/7342931422216277253",
+      "subcategoria": "mente-rapida",
+      "materiales": [
+        "cartas-spot-it"
+      ],
+      "video": {
+        "id": "7342931422216277253",
+        "url": "https://www.tiktok.com/@uncuartodejuegos/video/7342931422216277253",
+        "imagen": "video.webp"
+      }
+    },
+    {
+      "id": "triqui-botellas",
+      "tipo": "reglas",
+      "nombre": "Triqui con botellas",
+      "simbolo": "🍾",
+      "descripcion": "Triqui gigante con cinta y papeles de colores · 2 equipos",
+      "categorias": [
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp",
+        "video.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Tic_tac_toe.svg/330px-Tic_tac_toe.svg.png",
+      "subcategoria": "carreras",
+      "materiales": [
+        "cinta",
+        "papeles"
+      ],
+      "video": {
+        "id": "7183806292874530091",
+        "url": "https://www.tiktok.com/@jess.kelsey/video/7183806292874530091",
+        "imagen": "video.webp"
+      }
+    },
+    {
+      "id": "musicologo",
+      "tipo": "reglas",
+      "nombre": "Musicólogo",
+      "simbolo": "🎵",
+      "descripcion": "Adivina la canción · equipos",
+      "categorias": [
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Mads_Clausen%2C_karaoke%2C_new_york%2C_H%C3%A4ng_me_p%C3%A5_party_-_Silja_Symphony_-_20240917_-_27.jpg/500px-Mads_Clausen%2C_karaoke%2C_new_york%2C_H%C3%A4ng_me_p%C3%A5_party_-_Silja_Symphony_-_20240917_-_27.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subcategoria": "adivinar",
+      "materiales": [
+        "parlante"
+      ],
+      "buscar": "adivina la canción juego con amigos"
+    },
+    {
+      "id": "torre-de-vasos",
+      "tipo": "reglas",
+      "nombre": "Torre de vasos",
+      "simbolo": "🥤",
+      "descripcion": "Baja la pirámide sin tumbar la pelota",
+      "categorias": [
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp",
+        "video.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Sport-Stacking.jpg/330px-Sport-Stacking.jpg",
+      "subcategoria": "destreza",
+      "materiales": [
+        "vasos",
+        "pelotas"
+      ],
+      "video": {
+        "id": "7504572455906757910",
+        "url": "https://www.tiktok.com/@alfredandjulianagames/video/7504572455906757910",
+        "imagen": "video.webp"
+      }
+    },
+    {
+      "id": "salta-triqui",
+      "tipo": "reglas",
+      "nombre": "Salta triqui",
+      "simbolo": "🦘",
+      "descripcion": "Carrera de saltos y triqui en el piso · 2 equipos",
+      "categorias": [
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp",
+        "video.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Hopscotch_in_California.jpg/330px-Hopscotch_in_California.jpg",
+      "subcategoria": "carreras",
+      "materiales": [
+        "cinta",
+        "papeles"
+      ],
+      "video": {
+        "id": "7324730139332463904",
+        "url": "https://www.tiktok.com/@dalyexercise/video/7324730139332463904",
+        "imagen": "video.webp"
+      }
+    },
+    {
+      "id": "pasa-la-bomba",
+      "tipo": "reglas",
+      "nombre": "Pasa la bomba",
+      "simbolo": "💦",
+      "descripcion": "Lleva una bomba de agua de mantel a mantel · equipos de 4",
+      "categorias": [
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "https://commons.wikimedia.org/wiki/File:Hands_holding_water_balloons.jpg (CC0)",
+      "subcategoria": "carreras",
+      "materiales": [
+        "bombas",
+        "agua",
+        "manteles"
+      ],
+      "buscar": "pasar globo de agua con sábanas en parejas juego"
+    },
+    {
+      "id": "llena-la-bomba",
+      "tipo": "reglas",
+      "nombre": "Llena la bomba",
+      "simbolo": "🎈",
+      "descripcion": "Apila vasos usando solo bombas infladas",
+      "categorias": [
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp",
+        "video.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Congrats_bqt.jpg/330px-Congrats_bqt.jpg",
+      "subcategoria": "destreza",
+      "materiales": [
+        "vasos",
+        "bombas"
+      ],
+      "video": {
+        "id": "7200453464583916846",
+        "url": "https://www.tiktok.com/@evaneramagic/video/7200453464583916846",
+        "imagen": "video.webp"
+      }
+    },
+    {
+      "id": "sopla-la-bomba",
+      "tipo": "reglas",
+      "nombre": "Sopla la bomba",
+      "simbolo": "💨",
+      "descripcion": "Infla la bomba para tumbar el vaso",
+      "categorias": [
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp",
+        "video.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/InflatableBalloons.jpg/330px-InflatableBalloons.jpg",
+      "subcategoria": "destreza",
+      "materiales": [
+        "vasos",
+        "bombas"
+      ],
+      "video": {
+        "id": "7557057301564214550",
+        "url": "https://www.tiktok.com/@alfredandjulianagames/video/7557057301564214550",
+        "imagen": "video.webp"
+      }
+    },
+    {
+      "id": "serpentinas",
+      "tipo": "reglas",
+      "nombre": "Serpentinas",
+      "simbolo": "🎊",
+      "descripcion": "Tumba las bolas del vaso con serpentina",
+      "categorias": [
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json"
+      ],
+      "subcategoria": "destreza",
+      "materiales": [
+        "vasos",
+        "pelotas",
+        "serpentina"
+      ],
+      "buscar": "serpentina en spray vasos juego fiesta"
+    },
+    {
+      "id": "tortazos",
+      "tipo": "reglas",
+      "nombre": "Tortazos",
+      "simbolo": "💦",
+      "descripcion": "Agua en la boca y poses ridículas: el que se ríe pierde",
+      "categorias": [
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json",
+        "video.webp"
+      ],
+      "subcategoria": "risas",
+      "materiales": [
+        "vasos",
+        "agua"
+      ],
+      "video": {
+        "id": "7266408092588363040",
+        "url": "https://www.tiktok.com/@paz_padilla1/video/7266408092588363040",
+        "imagen": "video.webp"
+      }
+    },
+    {
+      "id": "beer-pong",
+      "tipo": "reglas",
+      "nombre": "Beer pong",
+      "simbolo": "🍺",
+      "descripcion": "Mete la bola en los vasos del otro equipo · 2 equipos",
+      "categorias": [
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp",
+        "video.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Beer_pong_cups.jpg/500px-Beer_pong_cups.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subcategoria": "destreza",
+      "materiales": [
+        "vasos",
+        "pelotas",
+        "mesa",
+        "trago"
+      ],
+      "video": {
+        "id": "7254650619636501765",
+        "url": "https://www.tiktok.com/@beerpongkings_ok/video/7254650619636501765",
+        "imagen": "video.webp"
+      }
+    },
+    {
+      "id": "pura-mierda",
+      "tipo": "reglas",
+      "nombre": "Pura mierda",
+      "simbolo": "💩",
+      "descripcion": "Apuesta cuántos nombres sabes de un tema · equipos",
+      "categorias": [
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json"
+      ],
+      "subcategoria": "mente-rapida",
+      "materiales": [],
+      "buscar": "juego cuántos nombres puedes decir te creo no te creo"
+    },
+    {
+      "id": "charadas-random",
+      "tipo": "reglas",
+      "nombre": "Charadas con palabras random",
+      "simbolo": "🤪",
+      "descripcion": "Mímica con palabras al azar · equipos",
+      "categorias": [
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Game_of_Charades_-_01.jpg/330px-Game_of_Charades_-_01.jpg",
+      "subcategoria": "adivinar",
+      "materiales": [],
+      "buscar": "charadas palabras divertidas con amigos"
+    },
+    {
+      "id": "contacto",
+      "tipo": "reglas",
+      "nombre": "Contacto",
+      "simbolo": "🤝",
+      "descripcion": "Desbloquea la palabra letra por letra",
+      "categorias": [
+        "all-afters",
+        "party",
+        "deduccion"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Scrabble-letters-modern-nederlands.jpg/500px-Scrabble-letters-modern-nederlands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subcategoria": "adivinar",
+      "materiales": [],
+      "buscar": "juego contacto palabras con amigos"
+    },
+    {
+      "id": "cafe-o-tinto",
+      "tipo": "reglas",
+      "nombre": "Café o tinto",
+      "simbolo": "☕",
+      "descripcion": "Adivina la palabra eligiendo entre dos opciones",
+      "categorias": [
+        "all-afters",
+        "deduccion"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/A_small_cup_of_coffee.JPG/500px-A_small_cup_of_coffee.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subcategoria": "adivinar",
+      "materiales": [],
+      "buscar": "juego adivinar palabra secreta con amigos"
+    },
+    {
+      "id": "palabra-entremetida",
+      "tipo": "reglas",
+      "nombre": "Palabra entremetida",
+      "simbolo": "🍍",
+      "descripcion": "Repite una palabra loca después de cada palabra",
+      "categorias": [
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/AnanasComosusOnPlant.jpg/500px-AnanasComosusOnPlant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subcategoria": "mente-rapida",
+      "materiales": [],
+      "buscar": "juego de palabras para fiesta con amigos"
+    },
+    {
+      "id": "punta-palabra",
+      "tipo": "reglas",
+      "nombre": "Punta palabra",
+      "simbolo": "🔤",
+      "descripcion": "Palabras en cadena con la última sílaba · 2 o más",
+      "categorias": [
+        "party",
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "https://commons.wikimedia.org/wiki/File:Scrabble_gameplay_in_Lithuanian.jpg (CC BY-SA 4.0)",
+      "subcategoria": "mente-rapida",
+      "materiales": [],
+      "buscar": "juego punta palabra última sílaba"
+    },
+    {
+      "id": "pregunta-consignada",
+      "tipo": "reglas",
+      "nombre": "Pregunta consignada",
+      "simbolo": "😏",
+      "descripcion": "Preguntas que terminan con una consigna atrevida",
+      "categorias": [
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/TruthOrDare.png/500px-TruthOrDare.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subcategoria": "risas",
+      "materiales": [],
+      "buscar": "juego de preguntas picantes con amigos"
+    },
+    {
+      "id": "conteo-perfecto",
+      "tipo": "reglas",
+      "nombre": "Conteo perfecto",
+      "simbolo": "🔢",
+      "descripcion": "Cuenten hasta el final sin chocarse",
+      "categorias": [
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Children%27s_number_blocks_being_used_for_learning_to_count_-_51069936953.jpg/330px-Children%27s_number_blocks_being_used_for_learning_to_count_-_51069936953.jpg",
+      "subcategoria": "mente-rapida",
+      "materiales": [],
+      "buscar": "juego contar en grupo sin repetir número"
+    },
+    {
+      "id": "simon-dice",
+      "tipo": "reglas",
+      "nombre": "Simón dice (al revés)",
+      "simbolo": "🙃",
+      "descripcion": "Haz lo contrario de lo que dice el director",
+      "categorias": [
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Simon_Says_%286101891636%29.jpg/500px-Simon_Says_%286101891636%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "subcategoria": "mente-rapida",
+      "materiales": [],
+      "buscar": "simón dice al revés juego"
+    },
+    {
+      "id": "quien-es-mas-probable",
+      "tipo": "reglas",
+      "nombre": "¿Quién es más probable que…?",
+      "simbolo": "👉",
+      "descripcion": "A la cuenta de 3, todos señalan",
+      "categorias": [
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json"
+      ],
+      "subcategoria": "risas",
+      "materiales": [],
+      "buscar": "quién es más probable que juego con amigos"
+    },
+    {
+      "id": "quien-soy-yo",
+      "tipo": "reglas",
+      "nombre": "¿Quién soy yo?",
+      "simbolo": "🤳",
+      "descripcion": "Celular en la frente: adivina qué eres",
+      "categorias": [
+        "all-afters",
+        "party",
+        "deduccion"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "Imagen que mandó John (img/portadas/quien-soy-yo.png)",
+      "subcategoria": "adivinar",
+      "materiales": [
+        "celular"
+      ],
+      "buscar": "quién soy yo juego celular en la frente"
+    },
+    {
+      "id": "linea-mortal",
+      "tipo": "reglas",
+      "nombre": "Línea mortal",
+      "simbolo": "🎯",
+      "descripcion": "Lanza y acércate a la línea sin pasarte",
+      "categorias": [
+        "all-afters"
+      ],
+      "archivos": [
+        "reglas.json"
+      ],
+      "subcategoria": "destreza",
+      "materiales": [
+        "cinta",
+        "discos"
+      ],
+      "buscar": "juego lanzar moneda más cerca de la línea"
+    },
+    {
+      "id": "minijuegos",
+      "tipo": "reglas",
+      "nombre": "Minijuegos",
+      "simbolo": "🃏",
+      "descripcion": "Saca una carta y se activa un minijuego · 3 o más",
+      "categorias": [
+        "all-afters",
+        "party"
+      ],
+      "archivos": [
+        "reglas.json",
+        "portada.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/AcetoFive.JPG/330px-AcetoFive.JPG",
+      "subcategoria": "risas",
+      "materiales": [
+        "baraja"
+      ],
+      "buscar": "juego de cartas minijuegos para fiesta"
+    },
+    {
+      "id": "saboteur",
+      "tipo": "reglas",
+      "nombre": "Saboteur",
+      "simbolo": "⛏️",
+      "descripcion": "Roles ocultos: buscadores de oro contra saboteadores · 3 a 10",
+      "categorias": [
+        "deduccion",
+        "party"
+      ],
+      "archivos": [
+        "logica/mesa.js",
+        "logica/mina.js",
+        "mazo.js",
+        "portada.webp",
+        "practica-dibujo.js",
+        "practica-rivales.js",
+        "practica.css",
+        "practica.js",
+        "reglas.json",
+        "saboteadores.js",
+        "cartas/accion-atrapado.webp",
+        "cartas/accion-cambio-manos.webp",
+        "cartas/accion-cambio-sombreros.webp",
+        "cartas/accion-derrumbe.webp",
+        "cartas/accion-inspeccion.webp",
+        "cartas/accion-libertad.webp",
+        "cartas/accion-mapa-tesoro.webp",
+        "cartas/accion-quita-las-manos.webp",
+        "cartas/accion-robo.webp",
+        "cartas/aniversario-10-pepitas.webp",
+        "cartas/camino-cofre-bifurcacion.webp",
+        "cartas/camino-cofre-callejones.webp",
+        "cartas/camino-cofre-cruz.webp",
+        "cartas/camino-cofre-curva-2.webp",
+        "cartas/camino-cofre-curva-roca.webp",
+        "cartas/camino-cofre-curva.webp",
+        "cartas/camino-cofre-recto.webp",
+        "cartas/camino-cofre-t.webp",
+        "cartas/camino-cristales.webp",
+        "cartas/camino-curva-roca-negra.webp",
+        "cartas/camino-curva-roca.webp",
+        "cartas/camino-curva-rosa.webp",
+        "cartas/camino-curva.webp",
+        "cartas/camino-escalera-3.webp",
+        "cartas/camino-escalera-4.webp",
+        "cartas/camino-escalera.webp",
+        "cartas/camino-puerta-azul.webp",
+        "cartas/camino-puerta-verde.webp",
+        "cartas/camino-recto-rocas.webp",
+        "cartas/camino-sin-salida.webp",
+        "cartas/camino-t-adorno.webp",
+        "cartas/camino-t-detalle-rojo.webp",
+        "cartas/camino-t-rocas.webp",
+        "cartas/cofre-descartar-5.webp",
+        "cartas/cofre-empuja-meta.webp",
+        "cartas/cofre-mano-pequena.webp",
+        "cartas/cofre-mas-uno.webp",
+        "cartas/cofre-mirar-enano.webp",
+        "cartas/cofre-pepita.webp",
+        "cartas/cofre-revolver-descarte.webp",
+        "cartas/cofre-robar-3.webp",
+        "cartas/cofre-robar-a-otro.webp",
+        "cartas/cofre-sin-mapas.webp",
+        "cartas/dorso-aniversario-10.webp",
+        "cartas/dorso-caminos-cofre.webp",
+        "cartas/dorso-normal.webp",
+        "cartas/enano-aprovechado.webp",
+        "cartas/enano-buscador-azul.webp",
+        "cartas/enano-buscador-base.webp",
+        "cartas/enano-buscador-verde.webp",
+        "cartas/enano-geologo.webp",
+        "cartas/enano-jefe.webp",
+        "cartas/enano-saboteador-amarillo.webp",
+        "cartas/enano-saboteador-base.webp",
+        "cartas/enano-saboteador-rojo.webp",
+        "cartas/especial-2017-cambio-metas.webp",
+        "cartas/especial-2018-tesoro-hallado.webp",
+        "cartas/especial-2019-veto.webp",
+        "cartas/especial-2020-cambio-sentido.webp",
+        "cartas/especial-2021-maestro-artesano.webp",
+        "cartas/especial-2022-explorador.webp",
+        "cartas/especial-2023-desvio.webp",
+        "cartas/especial-2024.webp",
+        "cartas/especial-2025.webp",
+        "cartas/especial-enano-codicioso.webp",
+        "cartas/especial-promo-bombilla.webp",
+        "cartas/fichas-oro-marcadores.webp",
+        "cartas/meta-arana.webp",
+        "cartas/meta-dragon.webp",
+        "cartas/meta-oro-2.webp",
+        "cartas/meta-oro.webp",
+        "cartas/meta-roca-negra-2.webp",
+        "cartas/meta-roca-negra.webp",
+        "cartas/meta-saco-2.webp",
+        "cartas/meta-saco-de-oro.webp",
+        "cartas/oro-dorso.webp",
+        "cartas/peaje-enano-1.webp",
+        "cartas/peaje-enano-2.webp",
+        "cartas/postal-disfraces.webp",
+        "cartas/postal-fiesta.webp",
+        "cartas/reparacion-carretilla.webp",
+        "cartas/reparacion-linterna-carretilla.webp",
+        "cartas/reparacion-linterna.webp",
+        "cartas/reparacion-pico-carretilla.webp",
+        "cartas/reparacion-pico-linterna.webp",
+        "cartas/reparacion-pico.webp",
+        "cartas/s2-camino-a.webp",
+        "cartas/s2-camino-arco.webp",
+        "cartas/s2-camino-b.webp",
+        "cartas/s2-camino-flecha.webp",
+        "cartas/sabotaje-carretilla.webp",
+        "cartas/sabotaje-linterna.webp",
+        "cartas/sabotaje-pico.webp"
+      ],
+      "imagen": "portada.webp",
+      "imagen_origen": "Foto de la caja que mandó John (img/portadas/saboteur.webp)",
+      "buscar": "cómo jugar Saboteur juego de cartas"
+    }
+  ]
+}

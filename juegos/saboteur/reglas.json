@@ -1,0 +1,3466 @@
+{
+  "jugadores": "3 a 12",
+  "duracion": "30 min",
+  "pestanas": [
+    {
+      "id": "como-jugar",
+      "nombre": "Cómo jugar",
+      "secciones": [
+        {
+          "t": "👉 Tu turno",
+          "ampliable": true,
+          "p": [
+            "En tu turno haces **una acción** y **un camino**, en el orden que quieras (o solo una de las dos). 🏠"
+          ],
+          "partes": [
+            {
+              "t": "⚡ Una acción (elige una)",
+              "tipo": "destaca",
+              "fila": [
+                {
+                  "img": "cartas/sabotaje-pico.webp",
+                  "pie": "🃏 Juega 1 carta de acción"
+                },
+                {
+                  "img": "cartas/reparacion-pico.webp",
+                  "pie": "🔧 Descarta 2: te quitas 1 traba"
+                },
+                {
+                  "img": "cartas/accion-derrumbe.webp",
+                  "pie": "💥 Descarta 3: derrumbas 1 camino"
+                }
+              ],
+              "p": [
+                "**Carta de acción:** romper, reparar, mapa, derrumbe… (mira la pestaña **Cartas**).",
+                "**Descarta 2:** te quitas un sabotaje de enfrente (pico, linterna o carretilla roto).",
+                "**Descarta 3:** quitas un camino de la mina, como con la carta Derrumbe."
+              ]
+            },
+            {
+              "t": "🛤️ Y un camino",
+              "tipo": "agrega",
+              "fila": [
+                {
+                  "img": "cartas/camino-t-rocas.webp",
+                  "pie": "Pon 1 camino"
+                }
+              ],
+              "p": [
+                "Pégalo al túnel: **basta con que siga algún camino** que llegue al inicio. Los otros lados pueden no coincidir: por donde un túnel da contra roca, no se pasa. 🏠",
+                "Con una herramienta rota o **Atrapado** no puedes: **quítatelo primero** (con tu acción) y pon el camino en el mismo turno."
+              ]
+            },
+            {
+              "t": "🃏 Al terminar",
+              "p": [
+                "Robas **1 carta por cada carta que jugaste**. Lo que **descartaste no se repone**: la mano se va gastando.",
+                "¿Nada que hacer? Descarta 1 boca abajo y roba 1.",
+                "⏱️ ¿Alguien se demora? La mesa le dice **\"¡Saboteur!\"** y cuenta hasta 5: si no jugó, **pierde el turno**.",
+                "🧍 ¿Tienes enfrente el **muñeco** de un equipo? Solo tienes **10 segundos** para tu turno: lo que no alcances a jugar, lo pierdes."
+              ]
+            }
+          ]
+        },
+        {
+          "t": "La idea en 10 segundos",
+          "p": [
+            "Dos equipos de enanos, 🔵 **azules** y 🟢 **verdes**, cavan hacia el oro y **compiten**: gana el equipo que llegue con el túnel abierto para su color.",
+            "Cada uno dice de qué equipo es, pero **nadie enseña su carta**: si son impares, hay un **saboteador** escondido en algún bando que quiere que nadie llegue.",
+            "Cada ronda dura **15 minutos**. Juega las rondas que quieran: gana quien junte **más oro**. 🏠 *Así jugamos en casa.*",
+            "Va mejor **hasta 9 jugadores**; con 10 a 12 también se puede, pero la ronda se hace larga. 🏠"
+          ]
+        },
+        {
+          "n": 1,
+          "t": "Separa las cartas",
+          "modulo": "mazo.js",
+          "p": [
+            "Al mazo van los **caminos** del juego base y de **Saboteur 2** (los que tienen el 2): las **6 puertas**, las escaleras y puentes, y los caminos con **cristales** (aquí son caminos normales).",
+            "También las **acciones** del juego base y de Saboteur 2, menos el **Cambio de sombreros** (no sobran enanos para cambiar). Cuáles y cuántas de cada una, en **🃏 Armar el mazo** (abajo): como viene, sin **reparaciones**, **Libertad**, **Robo** ni **¡Quita las manos!** (las trabas se quitan descartando 2). 🏠",
+            "Guarda en la caja lo que tenga **un año** (2016 a 2025), **un cofre**, el **laurel 10** y las metas con **dragón, araña o sacos**. Los enanos y las fichas de oro van aparte."
+          ],
+          "fila": [
+            {
+              "img": "cartas/camino-puerta-azul.webp",
+              "pie": "Puertas: van",
+              "marca": "si"
+            },
+            {
+              "img": "cartas/camino-cristales.webp",
+              "pie": "Cristales: van",
+              "marca": "si"
+            },
+            {
+              "img": "cartas/accion-robo.webp",
+              "pie": "Acciones del 2: van",
+              "marca": "si"
+            },
+            {
+              "img": "cartas/accion-cambio-sombreros.webp",
+              "pie": "Cambio de sombreros: no",
+              "marca": "no"
+            },
+            {
+              "img": "cartas/especial-2019-veto.webp",
+              "pie": "Con año: no",
+              "marca": "no"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "t": "Reparte los enanos (en secreto)",
+          "modulo": "saboteadores.js",
+          "p": [
+            "Junta los enanos que dice el cuadro, revuélvelos y da **1 boca abajo** a cada uno. Cada quien mira el suyo **sin mostrarlo**.",
+            "Con número **par** no hay saboteador; con **impar**, hay uno (y con el máximo, dos). O elijan ustedes: **0 a 3 saboteadores**, abajo. 🏠",
+            "Tienes **5 enanos de cada color** (el manual dice 4): por eso alcanza para más gente."
+          ],
+          "fila": [
+            {
+              "img": "cartas/enano-buscador-azul.webp",
+              "pie": "Azul"
+            },
+            {
+              "img": "cartas/enano-buscador-verde.webp",
+              "pie": "Verde"
+            },
+            {
+              "img": "cartas/enano-saboteador-base.webp",
+              "pie": "Saboteador"
+            }
+          ],
+          "reparto": {
+            "columnas": [
+              "🔵 Azules",
+              "🟢 Verdes",
+              "🕵️ Saboteadores"
+            ],
+            "filas": [
+              [
+                "3",
+                "1",
+                "1",
+                "1"
+              ],
+              [
+                "4",
+                "2",
+                "2",
+                "0"
+              ],
+              [
+                "5",
+                "2",
+                "2",
+                "1"
+              ],
+              [
+                "6",
+                "3",
+                "3",
+                "0"
+              ],
+              [
+                "7",
+                "3",
+                "3",
+                "1"
+              ],
+              [
+                "8",
+                "4",
+                "4",
+                "0"
+              ],
+              [
+                "9",
+                "4",
+                "4",
+                "1"
+              ],
+              [
+                "10",
+                "5",
+                "5",
+                "0"
+              ],
+              [
+                "11",
+                "5",
+                "5",
+                "1"
+              ],
+              [
+                "12",
+                "5",
+                "5",
+                "2"
+              ]
+            ],
+            "nota": "🏠 Regla de la casa: dos equipos iguales y un saboteador cuando son impares."
+          }
+        },
+        {
+          "n": 3,
+          "t": "Di tu color (y puedes mentir)",
+          "p": [
+            "**Nadie enseña su enano** hasta que termina la ronda. 🏠",
+            "Cada uno dice en voz alta si es **azul** o **verde**, cuando quiera. Puede ser mentira: el **saboteador** dice un color para esconderse en ese bando.",
+            "Se puede **hablar de todo**: planes, qué cartas tienes, a quién romperle la herramienta. Lo que no se hace es **enseñar cartas**. Confiar o no en tu equipo es el juego.",
+            "La **Inspección** se mira en secreto: lo que cuentes después puede ser verdad… o no.",
+            "🧍 **Los muñecos:** cada equipo tiene una de las 2 figuras del peaje (🔵 una, 🟢 la otra) y la pone frente a quien crea que es el **saboteador**, **cuando quiera**. Se queda ahí hasta que la muevan. 🏠",
+            "Al señalado le toca jugar rápido: la mesa cuenta **10 segundos** en su turno. Si no termina, vale lo que alcanzó a jugar (y roba por eso) y **pierde lo que le faltaba**. Que te señalen no te obliga a enseñar tu enano."
+          ],
+          "fila": [
+            {
+              "img": "cartas/peaje-enano-1.webp",
+              "pie": "Muñeco de un equipo"
+            },
+            {
+              "img": "cartas/peaje-enano-2.webp",
+              "pie": "Muñeco del otro"
+            }
+          ]
+        },
+        {
+          "t": "Arma la mina",
+          "mesa": {
+            "columnas": 9,
+            "filas": 5,
+            "piezas": [
+              {
+                "c": 1,
+                "f": 3,
+                "img": "cartas/camino-escalera.webp",
+                "pie": "Carta de inicio"
+              },
+              {
+                "c": 2,
+                "f": 3,
+                "vacio": true
+              },
+              {
+                "c": 3,
+                "f": 3,
+                "vacio": true
+              },
+              {
+                "c": 4,
+                "f": 3,
+                "vacio": true
+              },
+              {
+                "c": 5,
+                "f": 3,
+                "vacio": true
+              },
+              {
+                "c": 6,
+                "f": 3,
+                "vacio": true
+              },
+              {
+                "c": 7,
+                "f": 3,
+                "vacio": true
+              },
+              {
+                "c": 8,
+                "f": 3,
+                "vacio": true
+              },
+              {
+                "c": 9,
+                "f": 1,
+                "emoji": "?",
+                "pie": "Meta boca abajo"
+              },
+              {
+                "c": 9,
+                "f": 3,
+                "emoji": "?",
+                "pie": "Meta boca abajo"
+              },
+              {
+                "c": 9,
+                "f": 5,
+                "emoji": "?",
+                "pie": "Meta boca abajo"
+              }
+            ],
+            "pie": "La **carta de inicio** a la izquierda. **7 cartas** más allá, las **3 metas boca abajo**, una encima de otra con un espacio entre ellas."
+          },
+          "p": [
+            "Revuelve las 3 metas sin mirarlas: **una tiene oro** y **dos tienen roca**."
+          ],
+          "fila": [
+            {
+              "img": "cartas/camino-escalera.webp",
+              "pie": "Carta de inicio"
+            },
+            {
+              "img": "cartas/meta-oro.webp",
+              "pie": "Meta con oro"
+            },
+            {
+              "img": "cartas/meta-roca-negra.webp",
+              "pie": "Meta con roca"
+            }
+          ],
+          "n": 4
+        },
+        {
+          "n": 5,
+          "t": "Reparte las cartas de la mano",
+          "p": [
+            "Revuelve los caminos (con las puertas) y las acciones: ese es el mazo, boca abajo.",
+            "Reparte **6 cartas** a cada uno, siempre, juegue la cantidad que juegue. 🏠 Más que en el clásico: hay de dónde escoger y el túnel avanza rápido.",
+            "Pon un reloj de **15 minutos** en un celular y empieza el más joven; se sigue a la izquierda."
+          ]
+        },
+        {
+          "n": 6,
+          "t": "En tu turno",
+          "p": [
+            "**Una acción y un camino**, como dice el cuadro **👉 Tu turno** de arriba.",
+            "**Puertas:** son caminos, pero solo las cruza su color. La **azul** deja pasar a los azules y le cierra el paso a los verdes (y al revés).",
+            "**Sabotajes:** mientras tengas uno enfrente no puedes poner caminos. Se quita con la reparación del mismo dibujo o **descartando 2**.",
+            "Si se acaba el mazo, ya nadie roba. Quien se queda **sin cartas** ya no juega, pero **sigue en su bando**: si su equipo gana (o si es el saboteador y gana), cobra igual."
+          ],
+          "fila": [
+            {
+              "img": "cartas/camino-puerta-azul.webp",
+              "pie": "Solo pasan los azules"
+            },
+            {
+              "img": "cartas/camino-puerta-verde.webp",
+              "pie": "Solo pasan los verdes"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "t": "⏱️ 15 minutos por ronda",
+          "p": [
+            "La ronda termina cuando el túnel **llega al oro**, cuando **suena el reloj** (se termina la vuelta) o cuando **nadie puede jugar**. 🏠",
+            "Sin oro al final, gana el **saboteador** (si no hay saboteador, nadie gana).",
+            "El tiempo es de todos: hablar mucho le regala minutos al saboteador."
+          ]
+        },
+        {
+          "n": 8,
+          "t": "¿Quién gana?",
+          "p": [
+            "**Llega al oro:** gana el equipo cuyas puertas deja pasar el túnel. Si no hay puertas en el camino, gana el **equipo de quien puso la última carta**.",
+            "Si la última carta la pone **el saboteador** y no hay puertas, ganan **los dos equipos** (y él pierde).",
+            "Si hay **puertas de los dos colores** en el camino (nadie pasa), gana el **saboteador**.",
+            "**Nadie llega** (se acaba el tiempo o las cartas): gana el **saboteador**."
+          ],
+          "fila": [
+            {
+              "img": "cartas/meta-oro.webp",
+              "pie": "Oro: gana un equipo"
+            },
+            {
+              "img": "cartas/enano-saboteador-base.webp",
+              "pie": "Nadie llega: gana el saboteador"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "t": "El oro",
+          "p": [
+            "Cada uno del **equipo ganador** se lleva **1 oro**. Nada de sacar al azar. 🏠",
+            "El **saboteador** que gana se lleva tantos oros como jugadores tiene **el equipo más grande**.",
+            "Las fichas de **2** son de cambio: dos de 1 se cambian por una de 2.",
+            "Los **Robos** se hacen al final, como en Saboteur 2. Estar **Atrapado** solo te frena mientras se juega: al final cobras igual. 🏠",
+            "Se juegan las rondas que quieran: gana quien tenga **más oro** cuando paren."
+          ],
+          "fila": [
+            {
+              "img": "cartas/fichas-oro-marcadores.webp",
+              "pie": "Fichas de oro"
+            }
+          ]
+        },
+        {
+          "t": "Dudas frecuentes",
+          "p": [
+            "**¿Puedo enseñar mi enano para probar que soy azul?** No. Nadie enseña su enano hasta el final: hay que confiar (o no).",
+            "**¿El saboteador puede cambiar el color que dijo?** Sí, si se atreve. También cualquiera puede mentir: decir otro color para engañar al rival.",
+            "**Soy saboteador y puedo poner la última carta, ¿me conviene?** No: sin puertas en el camino, ganan los dos equipos.",
+            "**Descarté tanto que me quedé sin cartas, ¿qué pasa?** Lo descartado no se repone, así que puede pasar. Ya no juegas, pero sigues en tu bando hasta el final de la ronda y cobras si gana.",
+            "**¿Mi camino tiene que encajar por todos los lados?** No: basta con que uno de sus túneles siga el túnel que llega al inicio. Por los lados que no coinciden simplemente no se pasa. 🏠",
+            "**Me dejaron Atrapado, ¿pierdo el oro?** No. Mientras estés Atrapado no puedes poner caminos (quítatelo con Libertad o descartando 2), pero si tu equipo gana, cobras. 🏠",
+            "**¿Sirven los cristales?** Aquí no hay Geólogo: son caminos normales.",
+            "**¿Y el juego de siempre?** Está en **Expansión y extras → Clásico**. Va mejor con pocos (unos 5)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practica",
+      "nombre": "Practica",
+      "modulo": "practica.js"
+    },
+    {
+      "id": "cartas",
+      "nombre": "Cartas",
+      "secciones": [
+        {
+          "t": "Cómo leer este catálogo",
+          "p": [
+            "**El número 2** en la esquina de abajo de una carta significa que es de **Saboteur 2** (la expansión). Las que no lo traen son del juego base. Es solo una marca para separar los mazos.",
+            "Toca la imagen de una carta para verla grande.",
+            "Usa los botones de arriba para ver solo un mazo o un tipo de carta."
+          ]
+        },
+        {
+          "t": "🛤️ Caminos",
+          "cartas": [
+            {
+              "nombre": "Carta de inicio",
+              "texto": "El cruce de cuatro caminos con la **escalera roja y la linterna**, sin el 2 en la esquina. De aquí salen todos los túneles: todo camino debe quedar conectado con ella. Se pone al principio de la ronda, en el centro.",
+              "emoji": "🪜",
+              "cant": "1",
+              "img": "cartas/camino-escalera.webp"
+            },
+            {
+              "nombre": "Metas",
+              "texto": "Tres cartas boca abajo, al fondo del tablero: una tiene el **oro** y las otras dos una **roca negra**. Nadie sabe cuál es cuál.",
+              "emoji": "🟫",
+              "cant": "3"
+            },
+            {
+              "nombre": "Caminos",
+              "texto": "Rectas, curvas, cruces y finales sin salida. En casa basta con que sigan el túnel por algún lado 🏠; en el clásico, todos los lados tienen que coincidir.",
+              "emoji": "🛤️",
+              "cant": "40"
+            },
+            {
+              "nombre": "Camino en T con rocas",
+              "texto": "Ejemplo de camino del juego base: tres salidas y un montón de rocas decorando el centro. Cuenta como camino normal.",
+              "emoji": "🛤️",
+              "img": "cartas/camino-t-rocas.webp"
+            },
+            {
+              "nombre": "Curva",
+              "texto": "Camino en curva. Hay muchas de este tipo en el mazo base.",
+              "emoji": "↪️",
+              "img": "cartas/camino-curva.webp"
+            },
+            {
+              "nombre": "Curva con roca",
+              "texto": "Curva con una roca dibujada arriba; sirve igual que cualquier curva.",
+              "emoji": "↪️",
+              "img": "cartas/camino-curva-roca.webp"
+            },
+            {
+              "nombre": "Curva con piedra negra",
+              "texto": "Otra curva, con una piedra oscura dibujada. Solo es decoración.",
+              "emoji": "↪️",
+              "img": "cartas/camino-curva-roca-negra.webp"
+            },
+            {
+              "nombre": "Camino sin salida",
+              "texto": "El camino llega de un lado y termina en el aro del fondo. Sirve para cerrar un túnel.",
+              "emoji": "🚧",
+              "img": "cartas/camino-sin-salida.webp"
+            },
+            {
+              "nombre": "Camino con adorno",
+              "texto": "Camino con un pequeño detalle dibujado arriba; funciona como un camino normal.",
+              "emoji": "🛤️",
+              "img": "cartas/camino-t-adorno.webp"
+            },
+            {
+              "nombre": "Camino en T con detalle rojo",
+              "texto": "Camino del juego base con un pequeño detalle rojo dibujado. Solo decoración.",
+              "emoji": "🛤️",
+              "img": "cartas/camino-t-detalle-rojo.webp"
+            },
+            {
+              "nombre": "Camino recto con rocas",
+              "texto": "Camino recto del juego base con rocas en el centro.",
+              "emoji": "🛤️",
+              "img": "cartas/camino-recto-rocas.webp"
+            },
+            {
+              "nombre": "Curva con detalle rosa",
+              "texto": "Curva del juego base con un detalle rosa dibujado.",
+              "emoji": "↪️",
+              "img": "cartas/camino-curva-rosa.webp"
+            },
+            {
+              "nombre": "Camino en cruz con rocas",
+              "texto": "Camino normal del juego base (no tiene el icono del cofre). Solo decoración.",
+              "emoji": "🛤️",
+              "img": "cartas/camino-cofre-bifurcacion.webp"
+            },
+            {
+              "nombre": "Curva con roca grande",
+              "texto": "Camino normal del juego base (no tiene el icono del cofre). Solo decoración.",
+              "emoji": "🛤️",
+              "img": "cartas/camino-cofre-callejones.webp"
+            }
+          ],
+          "grupo": "base",
+          "clase": "caminos"
+        },
+        {
+          "t": "⚠️ Acciones",
+          "cartas": [
+            {
+              "nombre": "Sabotaje: carretilla rota",
+              "texto": "Le rompes la **carretilla** a otro jugador: la pones **boca arriba** frente a él y, mientras la tenga, **no puede poner caminos** (sí puede jugar acciones o pasar). Se quita con una **reparación de carretilla** (verde, con la carretilla) o una doble que tenga la carretilla. También se quita **descartando 2 cartas** (regla de la casa).",
+              "emoji": "🛒",
+              "img": "cartas/sabotaje-carretilla.webp"
+            },
+            {
+              "nombre": "Sabotaje: linterna rota",
+              "texto": "Le rompes la **linterna** a otro jugador: la pones **boca arriba** frente a él y, mientras la tenga, **no puede poner caminos** (sí puede jugar acciones o pasar). Se quita con una **reparación de linterna** (verde, con la linterna) o una doble que tenga la linterna. También se quita **descartando 2 cartas** (regla de la casa). Si ya tiene una linterna rota, no le puedes poner otra.",
+              "emoji": "🏮",
+              "img": "cartas/sabotaje-linterna.webp"
+            },
+            {
+              "nombre": "Sabotaje: pico roto",
+              "texto": "Le rompes el **pico** a otro jugador: lo pones **boca arriba** frente a él y, mientras lo tenga, **no puede poner caminos** (sí puede jugar acciones o pasar). Se quita con una **reparación de pico** (verde, con el pico) o una doble que tenga el pico. También se quita **descartando 2 cartas** (regla de la casa). Si ya tiene un pico roto, no le puedes poner otro.",
+              "emoji": "⛏️",
+              "img": "cartas/sabotaje-pico.webp"
+            },
+            {
+              "nombre": "Reparación: carretilla",
+              "texto": "Símbolo verde de carretilla. Quita una **carretilla rota** a cualquier jugador (a ti también) para que vuelva a poner caminos. No arregla pico ni linterna.",
+              "emoji": "🛒",
+              "img": "cartas/reparacion-carretilla.webp"
+            },
+            {
+              "nombre": "Reparación: linterna",
+              "texto": "Símbolo verde de linterna. Quita una **linterna rota** a cualquier jugador (a ti también) para que vuelva a poner caminos. No arregla pico ni carretilla.",
+              "emoji": "🏮",
+              "img": "cartas/reparacion-linterna.webp"
+            },
+            {
+              "nombre": "Reparación: pico",
+              "texto": "Símbolo verde de pico. Quita un **pico roto** a cualquier jugador (a ti también) para que vuelva a poner caminos. No arregla linterna ni carretilla.",
+              "emoji": "⛏️",
+              "img": "cartas/reparacion-pico.webp"
+            },
+            {
+              "nombre": "Reparación doble: pico y carretilla",
+              "corto": "Repara pico y carretilla",
+              "texto": "Tiene 2 símbolos: eliges uno y quitas **solo un** sabotaje (de pico o de carretilla).",
+              "emoji": "🔧",
+              "img": "cartas/reparacion-pico-carretilla.webp"
+            },
+            {
+              "nombre": "Reparación doble: pico y linterna",
+              "corto": "Repara pico y linterna",
+              "texto": "Tiene 2 símbolos: quitas un sabotaje de pico **o** de linterna, no los dos.",
+              "emoji": "🔧",
+              "img": "cartas/reparacion-pico-linterna.webp"
+            },
+            {
+              "nombre": "Reparación doble: linterna y carretilla",
+              "corto": "Repara linterna y carretilla",
+              "texto": "Tiene 2 símbolos: quitas un sabotaje de linterna **o** de carretilla, no los dos.",
+              "emoji": "🔧",
+              "img": "cartas/reparacion-linterna-carretilla.webp"
+            },
+            {
+              "nombre": "Derrumbe",
+              "texto": "Quita 1 carta de camino de la red (no el inicio ni las metas). El hueco se puede rellenar. Con Saboteur 2 también puede quitar una **escalera**: es una carta de camino.",
+              "emoji": "💥",
+              "img": "cartas/accion-derrumbe.webp"
+            },
+            {
+              "nombre": "Mapa del tesoro",
+              "texto": "El pergamino con la ruta del tesoro (círculos grises en el borde: no hace daño ni ayuda a nadie, solo información). Miras en secreto 1 meta boca abajo y la dejas donde estaba, sin que vean cuál es.",
+              "emoji": "🗺️",
+              "img": "cartas/accion-mapa-tesoro.webp"
+            }
+          ],
+          "grupo": "base",
+          "clase": "acciones"
+        },
+        {
+          "t": "👷 Enanos",
+          "cartas": [
+            {
+              "nombre": "Buscador de oro",
+              "texto": "El minero de la vela en el sombrero (sin el 2: es del juego base). Quiere conectar la carta de inicio con el oro. Juega limpio.",
+              "emoji": "⛏️",
+              "img": "cartas/enano-buscador-base.webp"
+            },
+            {
+              "nombre": "Saboteador",
+              "texto": "El enano de la camisa azul con el pico en alto (juego base). Quiere que el oro no se alcance. Se disfraza de buscador.",
+              "emoji": "🕵️",
+              "img": "cartas/enano-saboteador-base.webp"
+            }
+          ],
+          "grupo": "base",
+          "clase": "enanos"
+        },
+        {
+          "t": "🎯 Metas y oro",
+          "cartas": [
+            {
+              "nombre": "Oro",
+              "texto": "Termina la ronda y ganan los buscadores.",
+              "emoji": "🥇",
+              "img": "cartas/meta-oro.webp"
+            },
+            {
+              "nombre": "Roca negra",
+              "texto": "No pasa nada; la ronda sigue.",
+              "emoji": "⚫",
+              "img": "cartas/meta-roca-negra.webp"
+            },
+            {
+              "nombre": "Cartas de oro (dorso)",
+              "texto": "El dorso de las cartas de oro: al terminar la ronda cada buscador toma una. Las pepitas de cada carta son secretas hasta el final.",
+              "emoji": "🪙",
+              "img": "cartas/oro-dorso.webp"
+            }
+          ],
+          "grupo": "base",
+          "clase": "metas"
+        },
+        {
+          "t": "🎴 Dorsos: cómo distinguir los mazos",
+          "cartas": [
+            {
+              "nombre": "Dorso normal",
+              "texto": "Dorso gris liso con martillo y pico. Es el de las cartas de camino y acción del juego base y de Saboteur 2: **los dos mazos comparten dorso** y por eso vienen mezclados.",
+              "emoji": "🎴",
+              "img": "cartas/dorso-normal.webp"
+            },
+            {
+              "nombre": "Dorso oscuro",
+              "texto": "Solo lo traen los 7 caminos de los cofres. Al ser casi negro, se distinguen a simple vista del mazo.",
+              "emoji": "⚫",
+              "img": "cartas/dorso-caminos-cofre.webp"
+            },
+            {
+              "nombre": "Dorso dorado \"10\"",
+              "texto": "Dorso con martillo y pico dorados y el laurel \"10\". **No viene en el manual**: parece una edición de aniversario, no se mezcla en el mazo normal.",
+              "emoji": "🏅",
+              "img": "cartas/dorso-aniversario-10.webp"
+            },
+            {
+              "nombre": "Camino con pepitas y \"10\"",
+              "texto": "Frente de carta con dos pepitas y el laurel \"10\". **Efecto sin confirmar**: el manual no la menciona.",
+              "emoji": "🏅",
+              "img": "cartas/aniversario-10-pepitas.webp"
+            }
+          ],
+          "grupo": "base",
+          "clase": "otros"
+        },
+        {
+          "t": "🪜 Caminos de Saboteur 2",
+          "cartas": [
+            {
+              "nombre": "Escalera",
+              "texto": "La escalera inclinada sobre un hueco (lleva el **2**). Cuenta como un **túnel directo a la carta de inicio**, como una segunda entrada a la mina: siempre está conectada, aunque un derrumbe corte el camino que llevaba hasta ella. También queda conectada con **todas las demás escaleras**. Se pone junto a cualquier camino (sin necesidad de que ese camino llegue al inicio), nunca junto a una meta; en el clásico, además, sus lados deben coincidir con los de al lado (en casa no hace falta 🏠). Un **Derrumbe** sí la puede quitar.",
+              "emoji": "🪜",
+              "cant": "4",
+              "img": "cartas/camino-escalera-3.webp"
+            },
+            {
+              "nombre": "Escalera (otra versión)",
+              "texto": "La escalera vertical bajando por un hueco (con el **2**). Cuenta como un **túnel directo a la carta de inicio**, como una segunda entrada a la mina: siempre está conectada, aunque un derrumbe corte el camino que llevaba hasta ella. También queda conectada con **todas las demás escaleras**. Se pone junto a cualquier camino (sin necesidad de que ese camino llegue al inicio), nunca junto a una meta; en el clásico, además, sus lados deben coincidir con los de al lado (en casa no hace falta 🏠). Un **Derrumbe** sí la puede quitar.",
+              "emoji": "🪜",
+              "img": "cartas/camino-escalera-4.webp"
+            },
+            {
+              "nombre": "Puerta verde",
+              "texto": "La puerta verde (lleva el **2**). Solo la abren los buscadores **verdes**; a los azules les bloquea el camino. El Jefe, el Aprovechado y los Geólogos pasan siempre.",
+              "emoji": "🚪",
+              "cant": "3 por color",
+              "img": "cartas/camino-puerta-verde.webp"
+            },
+            {
+              "nombre": "Puerta azul",
+              "texto": "La puerta azul (lleva el **2**). Solo la abren los buscadores **azules**; a los verdes les bloquea el camino. El Jefe, el Aprovechado y los Geólogos pasan siempre.",
+              "emoji": "🚪",
+              "cant": "3",
+              "img": "cartas/camino-puerta-azul.webp"
+            },
+            {
+              "nombre": "Puente",
+              "texto": "Dos caminos que se **cruzan sin conectarse**: no se puede girar ahí. Al menos uno de los dos debe conectar con la carta de inicio.",
+              "emoji": "🌉",
+              "cant": "2"
+            },
+            {
+              "nombre": "Curva doble",
+              "texto": "Dos curvas **sin conexión** entre sí. Al menos una de las dos debe conectar con la carta de inicio.",
+              "emoji": "〰️",
+              "cant": "2"
+            },
+            {
+              "nombre": "Cristales",
+              "texto": "Carta de camino con cristales azules (lleva un **2** en la esquina). No cambia el camino: solo le importa al **Geólogo**, que cobra una pepita por cada cristal visible.",
+              "emoji": "💎",
+              "img": "cartas/camino-cristales.webp"
+            },
+            {
+              "nombre": "Caminos de Saboteur 2 (con el 2)",
+              "corto": "Camino 2",
+              "texto": "Cuatro cartas de camino de la expansión (curvas, rectos y cruces con el 2 en la esquina). Entre ellas están el **puente** y la **curva doble**; aún no sé cuál es cuál, dime y los separo.",
+              "emoji": "🛤️",
+              "img": "cartas/s2-camino-a.webp"
+            },
+            {
+              "nombre": "Camino de Saboteur 2 (curva)",
+              "corto": "Camino 2: curva",
+              "texto": "Camino de la expansión con una curva larga.",
+              "emoji": "🛤️",
+              "img": "cartas/s2-camino-b.webp"
+            },
+            {
+              "nombre": "Camino de Saboteur 2 (con flecha)",
+              "corto": "Camino 2: flecha",
+              "texto": "Camino de la expansión con un cruce y una flecha dibujada.",
+              "emoji": "🛤️",
+              "img": "cartas/s2-camino-flecha.webp"
+            },
+            {
+              "nombre": "Camino de Saboteur 2 (con arco)",
+              "corto": "Camino 2: arco",
+              "texto": "Camino de la expansión: un tramo horizontal y un arco abajo.",
+              "emoji": "🛤️",
+              "img": "cartas/s2-camino-arco.webp"
+            }
+          ],
+          "grupo": "s2",
+          "clase": "caminos"
+        },
+        {
+          "t": "🎭 Acciones de Saboteur 2",
+          "cartas": [
+            {
+              "nombre": "Robo",
+              "texto": "La mano que saca una pepita de la bolsa. La pones frente a ti; al final de la ronda, con el tesoro repartido, robas **1 pepita** a otro jugador. No sirve si estás Atrapado.",
+              "emoji": "🦹",
+              "cant": "4",
+              "img": "cartas/accion-robo.webp"
+            },
+            {
+              "nombre": "¡Quita las manos!",
+              "texto": "La mano que dice «alto». Quita 1 carta de **Robo** boca arriba de la mesa.",
+              "emoji": "✋",
+              "cant": "3",
+              "img": "cartas/accion-quita-las-manos.webp"
+            },
+            {
+              "nombre": "Atrapado",
+              "texto": "La puerta cerrada con el enano tras los barrotes. Se la pones a otro jugador: no puede jugar caminos y, si sigue así al final, no cobra nada ni puede robar.",
+              "emoji": "⛓️",
+              "cant": "3",
+              "img": "cartas/accion-atrapado.webp"
+            },
+            {
+              "nombre": "Libertad",
+              "texto": "La puerta abierta. Quita 1 carta de **Atrapado** de la mesa (a ti o a otro jugador) para que pueda volver a jugar caminos.",
+              "emoji": "🕊️",
+              "cant": "4",
+              "img": "cartas/accion-libertad.webp"
+            },
+            {
+              "nombre": "Inspección",
+              "texto": "El ojo sobre un enano. Miras en secreto la carta de enano de otro jugador y luego descartas la carta.",
+              "emoji": "🔍",
+              "cant": "2",
+              "img": "cartas/accion-inspeccion.webp"
+            },
+            {
+              "nombre": "Cambio de sombreros",
+              "texto": "El enano que cambia de sombrero. Eliges a un jugador (tú también): cambia su enano por el de arriba del mazo de enanos sin usar.",
+              "emoji": "🎩",
+              "cant": "2",
+              "img": "cartas/accion-cambio-sombreros.webp"
+            },
+            {
+              "nombre": "Cambio de manos",
+              "texto": "Las manos que intercambian cartas. Cambias toda tu mano con otro jugador, tenga las cartas que tenga; el otro jugador roba 1 carta al final de tu turno.",
+              "emoji": "🔄",
+              "cant": "2",
+              "img": "cartas/accion-cambio-manos.webp"
+            }
+          ],
+          "grupo": "s2",
+          "clase": "acciones"
+        },
+        {
+          "t": "👷 Enanos de Saboteur 2",
+          "cartas": [
+            {
+              "nombre": "Saboteador de camisa amarilla (Saboteur 2)",
+              "corto": "Saboteador amarillo",
+              "texto": "Saboteador de Saboteur 2 (camisa amarilla, con el 2 en la esquina). Gana si **nadie llega al oro**: estorba con sabotajes, derrumbes y caminos sin salida sin que se note.",
+              "emoji": "🕵️",
+              "cant": "3 en total",
+              "img": "cartas/enano-saboteador-amarillo.webp"
+            },
+            {
+              "nombre": "Saboteador de camisa roja (Saboteur 2)",
+              "corto": "Saboteador rojo",
+              "texto": "Saboteador de Saboteur 2 (camisa roja, con el 2 en la esquina). Gana si **nadie llega al oro**: estorba con sabotajes, derrumbes y caminos sin salida sin que se note.",
+              "emoji": "🕵️",
+              "img": "cartas/enano-saboteador-rojo.webp"
+            },
+            {
+              "nombre": "Buscador verde (Saboteur 2)",
+              "texto": "Compite contra el equipo azul. Su equipo gana si el camino llega al oro sin puertas azules que lo bloqueen.",
+              "emoji": "🟢",
+              "cant": "4",
+              "img": "cartas/enano-buscador-verde.webp"
+            },
+            {
+              "nombre": "Buscador azul (Saboteur 2)",
+              "texto": "Compite contra el equipo verde. Su equipo gana si el camino llega al oro sin puertas verdes que lo bloqueen.",
+              "emoji": "🔵",
+              "cant": "4",
+              "img": "cartas/enano-buscador-azul.webp"
+            },
+            {
+              "nombre": "Jefe (Saboteur 2)",
+              "texto": "El viejo de la pipa. Construye para los dos equipos y gana con el que gane. Cobra 1 pepita menos que el resto.",
+              "emoji": "👑",
+              "cant": "1",
+              "img": "cartas/enano-jefe.webp"
+            },
+            {
+              "nombre": "Aprovechado (Saboteur 2)",
+              "texto": "El que duerme sobre el libro. Siempre va con el grupo ganador, pero cobra 2 pepitas menos.",
+              "emoji": "💰",
+              "cant": "1",
+              "img": "cartas/enano-aprovechado.webp"
+            },
+            {
+              "nombre": "Geólogo (Saboteur 2)",
+              "texto": "El que mira un cristal. Solo quiere cristales: cobra una pepita por cada cristal visible al final.",
+              "emoji": "💎",
+              "cant": "2",
+              "img": "cartas/enano-geologo.webp"
+            }
+          ],
+          "grupo": "s2",
+          "clase": "enanos"
+        },
+        {
+          "t": "🏆 Cartas especiales del mundial",
+          "cartas": [
+            {
+              "nombre": "Enano codicioso",
+              "texto": "Gana solo si **él** conecta el inicio con el oro: cobra 4. Si no, nada.",
+              "emoji": "🤑",
+              "cant": "2",
+              "img": "cartas/especial-enano-codicioso.webp"
+            },
+            {
+              "nombre": "Cambio de metas",
+              "texto": "Tomas 2 metas boca abajo sin verlas, decides si las cambias, y las devuelves.",
+              "emoji": "🔀",
+              "img": "cartas/especial-2017-cambio-metas.webp"
+            },
+            {
+              "nombre": "Tesoro hallado",
+              "texto": "En vez de robar, miras las 5 de arriba del descarte y te quedas con 1.",
+              "emoji": "🏺",
+              "img": "cartas/especial-2018-tesoro-hallado.webp"
+            },
+            {
+              "nombre": "Veto",
+              "texto": "Reacción: anulas la carta que otro jugador acaba de jugar. Los dos pierden esa carta.",
+              "emoji": "🛑",
+              "img": "cartas/especial-2019-veto.webp"
+            },
+            {
+              "nombre": "Cambio de sentido",
+              "texto": "El orden de turnos se invierte el resto de la ronda.",
+              "emoji": "↩️",
+              "img": "cartas/especial-2020-cambio-sentido.webp"
+            },
+            {
+              "nombre": "Maestro artesano",
+              "texto": "Reparación con 3 símbolos: quita 1 sabotaje de cualquier tipo.",
+              "emoji": "🛠️",
+              "img": "cartas/especial-2021-maestro-artesano.webp"
+            },
+            {
+              "nombre": "Explorador",
+              "texto": "Juegas 2 caminos seguidos este turno; luego robas 2.",
+              "emoji": "🧭",
+              "img": "cartas/especial-2022-explorador.webp"
+            },
+            {
+              "nombre": "Desvío",
+              "texto": "Mueves la última carta de camino jugada a otro sitio válido de la red.",
+              "emoji": "🧩",
+              "img": "cartas/especial-2023-desvio.webp"
+            },
+            {
+              "nombre": "2024",
+              "texto": "Carta especial que **no aparece en el manual**. Por los iconos: un pico con pepitas arriba, y abajo una carta con el signo de prohibido que pasa de un jugador a otro. Efecto por confirmar.",
+              "emoji": "🃏",
+              "img": "cartas/especial-2024.webp"
+            },
+            {
+              "nombre": "2025",
+              "texto": "Carta especial que **no aparece en el manual**. Por los iconos: un ojo mirando un abanico de cartas, parece que sirve para mirar cartas de otro jugador. Efecto por confirmar.",
+              "emoji": "🃏",
+              "img": "cartas/especial-2025.webp"
+            },
+            {
+              "nombre": "Bombilla (sin año)",
+              "texto": "Carta con un enano pensando y el icono de una bombilla. **No aparece en el manual**; efecto por confirmar.",
+              "emoji": "💡",
+              "img": "cartas/especial-promo-bombilla.webp"
+            }
+          ],
+          "grupo": "especiales",
+          "clase": "acciones"
+        },
+        {
+          "t": "🎯 Metas nuevas (mini)",
+          "cartas": [
+            {
+              "nombre": "Saco de oro +1",
+              "texto": "Quien la descubre toma de inmediato las pepitas que marca (esta dice **+1**; otras traen +2).",
+              "emoji": "💰",
+              "img": "cartas/meta-saco-de-oro.webp"
+            },
+            {
+              "nombre": "Dragón",
+              "texto": "Quien la descubre paga de inmediato lo que marca (**−1** pepita), si tiene.",
+              "emoji": "🐉",
+              "img": "cartas/meta-dragon.webp"
+            },
+            {
+              "nombre": "Araña gigante",
+              "texto": "La ronda termina al instante y ganan los saboteadores.",
+              "emoji": "🕷️",
+              "img": "cartas/meta-arana.webp"
+            },
+            {
+              "nombre": "Oro (otra versión)",
+              "texto": "Otra carta de meta con el oro, en un pasillo horizontal. Termina la ronda con victoria de los buscadores.",
+              "emoji": "🥇",
+              "img": "cartas/meta-oro-2.webp"
+            },
+            {
+              "nombre": "Roca negra (otra versión)",
+              "texto": "Otra meta con la roca negra: no pasa nada y la ronda sigue.",
+              "emoji": "⚫",
+              "img": "cartas/meta-roca-negra-2.webp"
+            },
+            {
+              "nombre": "Saco de oro +2",
+              "texto": "El saco doble: quien la descubre toma de inmediato **2** pepitas.",
+              "emoji": "💰",
+              "img": "cartas/meta-saco-2.webp"
+            }
+          ],
+          "grupo": "minis",
+          "clase": "metas"
+        },
+        {
+          "t": "📦 Cofres del tesoro (mini)",
+          "cartas": [
+            {
+              "nombre": "Cómo se usan los cofres",
+              "texto": "No determinan el camino: son **premios sorpresa**. Los 10 cofres (dorso café con martillos) se barajan; 4 se ponen en la red, cada uno tapado por un camino de dorso oscuro. Quien conecta ese camino con el inicio recibe el efecto del cofre. El camino se queda en su sitio y sigue sirviendo.",
+              "emoji": "💡"
+            },
+            {
+              "nombre": "Pepita de oro",
+              "texto": "Tomas 1 pepita.",
+              "emoji": "🪙",
+              "img": "cartas/cofre-pepita.webp"
+            },
+            {
+              "nombre": "Sin mapas",
+              "texto": "Desde ahora nadie puede usar Mapas del tesoro para mirar metas.",
+              "emoji": "🚫",
+              "img": "cartas/cofre-sin-mapas.webp"
+            },
+            {
+              "nombre": "Mano más pequeña",
+              "texto": "No robas al final de tu turno y tienes 1 carta menos el resto de la ronda.",
+              "emoji": "➖",
+              "img": "cartas/cofre-mano-pequena.webp"
+            },
+            {
+              "nombre": "+1 carta",
+              "texto": "Robas 1 carta extra al final de tu turno y, el resto de la ronda, juegas con 1 carta más que los demás.",
+              "emoji": "➕",
+              "img": "cartas/cofre-mas-uno.webp"
+            },
+            {
+              "nombre": "Empuja una meta",
+              "texto": "Mueves 1 meta boca abajo un espacio más lejos de la carta de inicio (la flecha amarilla): el camino al oro se alarga.",
+              "emoji": "➡️",
+              "img": "cartas/cofre-empuja-meta.webp"
+            },
+            {
+              "nombre": "Robar a otro",
+              "texto": "Al final de tu turno no robas del mazo: tomas 1 carta de la mano de otro jugador. Ese jugador queda con 1 carta menos.",
+              "emoji": "🫳",
+              "img": "cartas/cofre-robar-a-otro.webp"
+            },
+            {
+              "nombre": "Robar 3, quedarte 1",
+              "texto": "Al final de tu turno robas 3 cartas, las miras, te quedas con 1 (flecha verde) y descartas 2 (flecha roja).",
+              "emoji": "3️⃣",
+              "img": "cartas/cofre-robar-3.webp"
+            },
+            {
+              "nombre": "Mirar un enano",
+              "texto": "El ojo junto al dorso rojo de un enano: miras en secreto la carta de enano de otro jugador.",
+              "emoji": "👁️",
+              "img": "cartas/cofre-mirar-enano.webp"
+            },
+            {
+              "nombre": "Descartar 5",
+              "texto": "Mandas las 5 cartas de arriba del mazo al descarte, boca abajo.",
+              "emoji": "🗑️",
+              "img": "cartas/cofre-descartar-5.webp"
+            },
+            {
+              "nombre": "Revolver el descarte",
+              "texto": "Lo revuelves, robas 5 de ahí y te quedas con 1; no robas otra del mazo.",
+              "emoji": "♻️",
+              "img": "cartas/cofre-revolver-descarte.webp"
+            },
+            {
+              "nombre": "Camino de cofre: T",
+              "texto": "Camino con el **cofre en la esquina** y el **dorso oscuro**. Va boca abajo tapando un cofre; al conectarlo con el inicio, lo giras, tomas el cofre de abajo y haces su efecto.",
+              "emoji": "📦",
+              "cant": "7 en total",
+              "img": "cartas/camino-cofre-t.webp"
+            },
+            {
+              "nombre": "Camino de cofre: cruz",
+              "texto": "Cruce de cuatro caminos con el cofre en la esquina. Mismo uso.",
+              "emoji": "📦",
+              "img": "cartas/camino-cofre-cruz.webp"
+            },
+            {
+              "nombre": "Camino de cofre: curva",
+              "texto": "Curva con el cofre en la esquina y el dorso oscuro.",
+              "emoji": "📦",
+              "img": "cartas/camino-cofre-curva-2.webp"
+            },
+            {
+              "nombre": "Camino de cofre: curva con roca",
+              "texto": "Otra curva, con una roca dibujada. También con el cofre en la esquina.",
+              "emoji": "📦",
+              "img": "cartas/camino-cofre-curva-roca.webp"
+            },
+            {
+              "nombre": "Camino de cofre (curva)",
+              "texto": "Camino con el cofre en una esquina. Dorso oscuro y cofre en la esquina: va boca abajo tapando un cofre.",
+              "emoji": "📦",
+              "img": "cartas/camino-cofre-curva.webp"
+            },
+            {
+              "nombre": "Camino de cofre (recto)",
+              "texto": "Otro de los caminos de los cofres: recto, con el cofre en la esquina.",
+              "emoji": "📦",
+              "img": "cartas/camino-cofre-recto.webp"
+            }
+          ],
+          "grupo": "minis",
+          "clase": "otros"
+        },
+        {
+          "t": "🚧 Peaje del túnel (mini): las piezas",
+          "cartas": [
+            {
+              "nombre": "Enano del peaje: el de la linterna",
+              "corto": "Peaje: linterna",
+              "texto": "Figura de cartón con base. Descartas 1 carta de tu mano boca abajo y lo pones en el **extremo abierto** de un camino: nadie puede poner cartas ahí. Para seguir, hay que pagarte **1 pieza de oro**; luego se quita.",
+              "emoji": "🧍",
+              "cant": "2 figuras",
+              "img": "cartas/peaje-enano-1.webp"
+            },
+            {
+              "nombre": "Enano del peaje: el del bastón",
+              "corto": "Peaje: bastón",
+              "texto": "La segunda figura. Cada una se puede usar una vez por ronda, y al ponerla no robas carta ese turno. Se acompañan de 2 marcadores que dejas frente a ti.",
+              "emoji": "🧍",
+              "img": "cartas/peaje-enano-2.webp"
+            }
+          ],
+          "grupo": "minis",
+          "clase": "otros"
+        },
+        {
+          "t": "🖼️ Postales grandes (minis)",
+          "cartas": [
+            {
+              "nombre": "Departamento de disfraces (postal)",
+              "corto": "Postal de disfraces",
+              "texto": "La tarjeta grande con sombreros, bolsas y un pico: **no es adorno**, es una pieza de juego. Se coloca en la red al preparar la ronda. El **primer jugador que la conecte con la carta de inicio** debe cambiar su carta de enano de inmediato (en la base, por la que se apartó al repartir; en Saboteur 2, robando la de arriba del mazo de enanos).",
+              "emoji": "🎭",
+              "img": "cartas/postal-disfraces.webp"
+            },
+            {
+              "nombre": "Fiesta del túnel (postal)",
+              "texto": "La tarjeta grande con banderines, guitarra y botellas. También se pone en la red. El **primer jugador que la conecte con el inicio** recoge **todas** las cartas de enano sin mirarlas, las revuelve y las reparte boca abajo: todos reciben un enano nuevo.",
+              "emoji": "🎉",
+              "img": "cartas/postal-fiesta.webp"
+            }
+          ],
+          "grupo": "minis",
+          "clase": "otros"
+        },
+        {
+          "t": "🪙 Fichas hexagonales",
+          "cartas": [
+            {
+              "nombre": "Piezas de oro y marcadores",
+              "texto": "Siete fichas hexagonales. Las **cinco oscuras** con una pepita y un número son las **piezas de oro** (valores distintos): sirven para repartir el tesoro y para pagar en el Peaje o los Cofres. Las dos de color, **una verde y una azul**, con un enano dentro, parecen los **marcadores del Peaje del túnel** (los que dejas frente a ti al poner un enano). El manual no las describe una por una: esto último es mi lectura.",
+              "emoji": "🪙",
+              "img": "cartas/fichas-oro-marcadores.webp"
+            }
+          ],
+          "grupo": "minis",
+          "clase": "otros"
+        }
+      ],
+      "filtros": [
+        {
+          "id": "base",
+          "nombre": "Juego base"
+        },
+        {
+          "id": "s2",
+          "nombre": "Saboteur 2"
+        },
+        {
+          "id": "especiales",
+          "nombre": "Especiales"
+        },
+        {
+          "id": "minis",
+          "nombre": "Minis"
+        },
+        {
+          "id": "todas",
+          "nombre": "Todas"
+        }
+      ],
+      "filtros2": [
+        {
+          "id": "todos",
+          "nombre": "Todo"
+        },
+        {
+          "id": "caminos",
+          "nombre": "Caminos"
+        },
+        {
+          "id": "acciones",
+          "nombre": "Acciones"
+        },
+        {
+          "id": "enanos",
+          "nombre": "Enanos"
+        },
+        {
+          "id": "metas",
+          "nombre": "Metas y oro"
+        },
+        {
+          "id": "otros",
+          "nombre": "Otras"
+        }
+      ]
+    },
+    {
+      "id": "extras",
+      "nombre": "Expansión y extras",
+      "secciones": [
+        {
+          "t": "Elige un modo",
+          "p": [
+            "Cada modo de **Saboteur 2** parte del **clásico** (el primero de la lista) y te dice qué **quitar** y qué **agregar**. Mejor uno solo por partida."
+          ]
+        },
+        {
+          "t": "El clásico"
+        },
+        {
+          "t": "⛏️ Clásico: buscadores contra saboteadores",
+          "corta": "El juego de siempre · mejor con unos 5",
+          "nivel": "Fácil · mejor con unos 5",
+          "marca": "oficial",
+          "frase": "Casi todos son **buscadores** y unos pocos **saboteadores** en secreto. Se juegan 3 rondas. Va bien en grupos chicos; con más gente, mejor el juego por equipos de **Cómo jugar**.",
+          "partes": [
+            {
+              "t": "La idea en 10 segundos",
+              "p": [
+                "Son **enanos mineros** cavando un túnel hacia el oro. Casi todos quieren llegar (**buscadores**), pero unos pocos son **saboteadores** en secreto y quieren impedirlo.",
+                "Nadie sabe quién es quién. Se juegan **3 rondas** y gana quien junte **más oro**."
+              ]
+            },
+            {
+              "t": "1. Separa las cartas",
+              "p": [
+                "Para jugar, usa solo las cartas **sin marcas especiales**.",
+                "Guarda en la caja todas las que tengan **un 2** en la esquina de abajo, **un año** (2016 a 2025), **un cofre**, el **laurel 10**, y las metas con **dragón, araña o sacos**: son para más adelante.",
+                "Las de **dorso gris** van al mazo; los enanos y el oro van aparte."
+              ],
+              "fila": [
+                {
+                  "img": "cartas/camino-curva.webp",
+                  "pie": "Sin marca: va",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/sabotaje-pico.webp",
+                  "pie": "Sin marca: va",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/camino-puerta-verde.webp",
+                  "pie": "Con 2: no",
+                  "marca": "no"
+                },
+                {
+                  "img": "cartas/especial-2019-veto.webp",
+                  "pie": "Con año: no",
+                  "marca": "no"
+                },
+                {
+                  "img": "cartas/camino-cofre-t.webp",
+                  "pie": "Con cofre: no",
+                  "marca": "no"
+                },
+                {
+                  "img": "cartas/meta-dragon.webp",
+                  "pie": "Dragón: no",
+                  "marca": "no"
+                }
+              ]
+            },
+            {
+              "t": "2. Reparte los enanos (en secreto)",
+              "p": [
+                "Usa los enanos **sin el 2**. Siempre se mete **una carta de enano más** que jugadores: así sobra una y **nadie sabe cuántos saboteadores hay** de verdad.",
+                "Revuélvelas y da **1 boca abajo** a cada uno. Cada quien mira la suya **sin mostrarla**. La que sobra se aparta **sin que nadie la mire**: puede ser un saboteador… o no."
+              ],
+              "fila": [
+                {
+                  "img": "cartas/enano-buscador-base.webp",
+                  "pie": "Buscador: quiere el oro"
+                },
+                {
+                  "img": "cartas/enano-saboteador-base.webp",
+                  "pie": "Saboteador: lo impide"
+                }
+              ],
+              "reparto": {
+                "columnas": [
+                  "Cartas de enano",
+                  "🕵️ Saboteadores",
+                  "⛏️ Buscadores"
+                ],
+                "filas": [
+                  [
+                    "3",
+                    "4",
+                    "1",
+                    "3"
+                  ],
+                  [
+                    "4",
+                    "5",
+                    "1",
+                    "4"
+                  ],
+                  [
+                    "5",
+                    "6",
+                    "2",
+                    "4"
+                  ],
+                  [
+                    "6",
+                    "7",
+                    "2",
+                    "5"
+                  ],
+                  [
+                    "7",
+                    "8",
+                    "3",
+                    "5"
+                  ],
+                  [
+                    "8",
+                    "9",
+                    "3",
+                    "6"
+                  ],
+                  [
+                    "9",
+                    "10",
+                    "3",
+                    "7"
+                  ],
+                  [
+                    "10",
+                    "11 (todas)",
+                    "4",
+                    "7"
+                  ]
+                ]
+              }
+            },
+            {
+              "t": "3. Arma la mina",
+              "mesa": {
+                "columnas": 9,
+                "filas": 5,
+                "piezas": [
+                  {
+                    "c": 1,
+                    "f": 3,
+                    "img": "cartas/camino-escalera.webp",
+                    "pie": "Carta de inicio"
+                  },
+                  {
+                    "c": 2,
+                    "f": 3,
+                    "vacio": true
+                  },
+                  {
+                    "c": 3,
+                    "f": 3,
+                    "vacio": true
+                  },
+                  {
+                    "c": 4,
+                    "f": 3,
+                    "vacio": true
+                  },
+                  {
+                    "c": 5,
+                    "f": 3,
+                    "vacio": true
+                  },
+                  {
+                    "c": 6,
+                    "f": 3,
+                    "vacio": true
+                  },
+                  {
+                    "c": 7,
+                    "f": 3,
+                    "vacio": true
+                  },
+                  {
+                    "c": 8,
+                    "f": 3,
+                    "vacio": true
+                  },
+                  {
+                    "c": 9,
+                    "f": 1,
+                    "emoji": "?",
+                    "pie": "Meta boca abajo"
+                  },
+                  {
+                    "c": 9,
+                    "f": 3,
+                    "emoji": "?",
+                    "pie": "Meta boca abajo"
+                  },
+                  {
+                    "c": 9,
+                    "f": 5,
+                    "emoji": "?",
+                    "pie": "Meta boca abajo"
+                  }
+                ],
+                "pie": "La **carta de inicio** a la izquierda. **7 cartas** más allá, las **3 metas boca abajo**, una encima de otra con un espacio entre ellas."
+              },
+              "p": [
+                "Revuelve las 3 metas sin mirarlas: **una tiene oro** y **dos tienen roca**."
+              ],
+              "fila": [
+                {
+                  "img": "cartas/camino-escalera.webp",
+                  "pie": "Carta de inicio"
+                },
+                {
+                  "img": "cartas/meta-oro.webp",
+                  "pie": "Meta con oro"
+                },
+                {
+                  "img": "cartas/meta-roca-negra.webp",
+                  "pie": "Meta con roca"
+                }
+              ]
+            },
+            {
+              "t": "4. Reparte las cartas de la mano",
+              "p": [
+                "Revuelve los **caminos** y las **acciones**: ese es el mazo, boca abajo.",
+                "Deja espacio para el **descarte** (boca abajo). Empieza el más joven y se sigue a la izquierda."
+              ],
+              "reparto": [
+                {
+                  "etiqueta": "📘 Manual",
+                  "columnas": [
+                    "Cartas a cada uno"
+                  ],
+                  "filas": [
+                    [
+                      "3 a 5",
+                      "6"
+                    ],
+                    [
+                      "6 o 7",
+                      "5"
+                    ],
+                    [
+                      "8 a 10",
+                      "4"
+                    ]
+                  ],
+                  "nota": "Así lo dice el manual (juego base, de 3 a 10). Con más cartas o más jugadores, toca el tamaño de tu mazo."
+                },
+                {
+                  "etiqueta": "67 cartas",
+                  "columnas": [
+                    "Cartas a cada uno",
+                    "Quedan en el mazo"
+                  ],
+                  "filas": [
+                    [
+                      "3",
+                      "6",
+                      "49"
+                    ],
+                    [
+                      "4",
+                      "6",
+                      "43"
+                    ],
+                    [
+                      "5",
+                      "6",
+                      "37"
+                    ],
+                    [
+                      "6",
+                      "6",
+                      "31"
+                    ],
+                    [
+                      "7",
+                      "6",
+                      "25"
+                    ],
+                    [
+                      "8",
+                      "6",
+                      "19"
+                    ],
+                    [
+                      "9",
+                      "5",
+                      "22"
+                    ],
+                    [
+                      "10",
+                      "4",
+                      "27"
+                    ],
+                    [
+                      "11",
+                      "4",
+                      "23"
+                    ],
+                    [
+                      "12",
+                      "4",
+                      "19"
+                    ]
+                  ],
+                  "nota": "🏠 Regla de la casa para un mazo de **67 cartas** (caminos y acciones del juego base): la mano más grande hasta **6**, dejando en el mazo por lo menos **2 cartas por jugador**, y nunca menos de **4**. Si además apartas las 10 cartas de Saboteur 2, al mazo le quedan 10 menos."
+                },
+                {
+                  "etiqueta": "80 cartas",
+                  "columnas": [
+                    "Cartas a cada uno",
+                    "Quedan en el mazo"
+                  ],
+                  "filas": [
+                    [
+                      "3",
+                      "6",
+                      "62"
+                    ],
+                    [
+                      "4",
+                      "6",
+                      "56"
+                    ],
+                    [
+                      "5",
+                      "6",
+                      "50"
+                    ],
+                    [
+                      "6",
+                      "6",
+                      "44"
+                    ],
+                    [
+                      "7",
+                      "6",
+                      "38"
+                    ],
+                    [
+                      "8",
+                      "6",
+                      "32"
+                    ],
+                    [
+                      "9",
+                      "6",
+                      "26"
+                    ],
+                    [
+                      "10",
+                      "6",
+                      "20"
+                    ],
+                    [
+                      "11",
+                      "5",
+                      "25"
+                    ],
+                    [
+                      "12",
+                      "4",
+                      "32"
+                    ]
+                  ],
+                  "nota": "🏠 Regla de la casa para un mazo de **80 cartas** (caminos y acciones): la mano más grande hasta **6**, dejando en el mazo por lo menos **2 cartas por jugador**, y nunca menos de **4**. Si además apartas las 10 cartas de Saboteur 2, al mazo le quedan 10 menos."
+                },
+                {
+                  "etiqueta": "97 cartas",
+                  "columnas": [
+                    "Cartas a cada uno",
+                    "Quedan en el mazo"
+                  ],
+                  "filas": [
+                    [
+                      "3",
+                      "6",
+                      "79"
+                    ],
+                    [
+                      "4",
+                      "6",
+                      "73"
+                    ],
+                    [
+                      "5",
+                      "6",
+                      "67"
+                    ],
+                    [
+                      "6",
+                      "6",
+                      "61"
+                    ],
+                    [
+                      "7",
+                      "6",
+                      "55"
+                    ],
+                    [
+                      "8",
+                      "6",
+                      "49"
+                    ],
+                    [
+                      "9",
+                      "6",
+                      "43"
+                    ],
+                    [
+                      "10",
+                      "6",
+                      "37"
+                    ],
+                    [
+                      "11",
+                      "6",
+                      "31"
+                    ],
+                    [
+                      "12",
+                      "6",
+                      "25"
+                    ]
+                  ],
+                  "nota": "🏠 Regla de la casa para un mazo de **97 cartas** (juego base y Saboteur 2 mezclados): la mano más grande hasta **6**, dejando en el mazo por lo menos **2 cartas por jugador**, y nunca menos de **4**. Si además apartas las 10 cartas de Saboteur 2, al mazo le quedan 10 menos."
+                }
+              ]
+            },
+            {
+              "t": "5. En tu turno: haz UNA de estas",
+              "fila": [
+                {
+                  "img": "cartas/camino-t-rocas.webp",
+                  "pie": "1. Pon un camino"
+                },
+                {
+                  "img": "cartas/sabotaje-pico.webp",
+                  "pie": "2. Usa una acción"
+                },
+                {
+                  "img": "cartas/reparacion-pico.webp",
+                  "pie": "3. Descarta 2 y quítate 1 traba"
+                },
+                {
+                  "img": "cartas/dorso-normal.webp",
+                  "pie": "4. Pasa: descarta 1 boca abajo"
+                }
+              ],
+              "p": [
+                "**Camino:** pégalo a la red; los caminos de **todos los lados** deben encajar y quedar **conectados con la carta de inicio**.",
+                "**Acción:** mira el paso 6, Las cartas de acción.",
+                "**Descarta 2 y quítate 1 traba:** si tienes un sabotaje enfrente (pico, linterna o carretilla roto), descarta 2 cartas y quítalo. Luego robas solo 1: sigues la ronda con **una carta menos**. 🏠 *Regla de la casa.*",
+                "**Pasar:** si no puedes o no quieres jugar.",
+                "Después **robas 1 carta** del mazo (si queda). Si se acaba el mazo, ya nadie roba."
+              ]
+            },
+            {
+              "t": "6. Las cartas de acción",
+              "cartas": [
+                {
+                  "nombre": "Sabotaje (herramienta rota)",
+                  "texto": "Se la pones **boca arriba** a otro jugador: mientras la tenga, **no puede poner caminos**. Las 3 herramientas (pico, carretilla y linterna) bloquean **lo mismo**; lo que cambia es **qué carta la arregla**: cada una necesita su propia reparación. Por eso a un jugador le pueden romper hasta las 3 a la vez (nunca la misma dos veces) y tendrá que repararlas todas. También se quita **descartando 2 cartas** (regla de la casa).",
+                  "img": "cartas/sabotaje-pico.webp",
+                  "emoji": "🔨"
+                },
+                {
+                  "nombre": "Reparación",
+                  "texto": "Quita **un sabotaje con el mismo dibujo** (a ti o a otro). Las de 2 dibujos arreglan solo uno de los dos.",
+                  "img": "cartas/reparacion-pico.webp",
+                  "emoji": "🔧"
+                },
+                {
+                  "nombre": "Derrumbe",
+                  "texto": "Quitas **una carta de camino** de la red (no el inicio ni las metas). Ideal para cortar el túnel. Con Saboteur 2 también puede quitar una **escalera**.",
+                  "img": "cartas/accion-derrumbe.webp",
+                  "emoji": "💥"
+                },
+                {
+                  "nombre": "Mapa del tesoro",
+                  "texto": "Miras **en secreto** una meta y la dejas donde estaba. Así sabes dónde está el oro.",
+                  "img": "cartas/accion-mapa-tesoro.webp",
+                  "emoji": "🗺️"
+                }
+              ]
+            },
+            {
+              "t": "7. ¿Quién gana la ronda?",
+              "fila": [
+                {
+                  "img": "cartas/meta-oro.webp",
+                  "pie": "Llegan al oro: ganan los buscadores"
+                },
+                {
+                  "img": "cartas/meta-roca-negra.webp",
+                  "pie": "Roca: sigue la ronda"
+                }
+              ],
+              "p": [
+                "Cuando un camino llega a una meta conectado con el inicio, **se voltea**. Si es **oro**, termina la ronda y ganan los **buscadores**.",
+                "Si es **roca**, la ronda sigue.",
+                "Si **nadie puede jugar más** cartas y no llegaron al oro, ganan los **saboteadores**."
+              ]
+            },
+            {
+              "t": "8. Reparte el oro y juega 3 rondas",
+              "fila": [
+                {
+                  "img": "cartas/oro-dorso.webp",
+                  "pie": "Cartas de oro (secretas)"
+                }
+              ],
+              "p": [
+                "**Ganan los buscadores:** quien llegó al oro saca tantas cartas de oro como buscadores hubo, se queda 1 y pasa las demás a sus compañeros (hacia la derecha).",
+                "**Ganan los saboteadores:** cada uno recibe pepitas según cuántos saboteadores ganaron (mira el cuadro).",
+                "Se reparten **nuevos enanos** y **nuevas cartas**, y otra ronda. Después de la **3.ª ronda**, gana quien sume **más pepitas**."
+              ],
+              "reparto": {
+                "primera": "🏆 Saboteadores que ganan",
+                "columnas": [
+                  "Pepitas a cada uno"
+                ],
+                "filas": [
+                  [
+                    "1",
+                    "4"
+                  ],
+                  [
+                    "2 o 3",
+                    "3"
+                  ],
+                  [
+                    "4",
+                    "2"
+                  ]
+                ]
+              }
+            },
+            {
+              "t": "Dudas frecuentes",
+              "p": [
+                "**¿Me pueden poner varios sabotajes?** Sí, hasta tres a la vez: uno de **pico**, uno de **linterna** y uno de **carretilla**. Lo que no se puede es ponerle a alguien un pico roto si ya tiene un pico roto enfrente. Para volver a poner caminos tiene que **repararlos todos**.",
+                "**¿Pico, linterna y carretilla rotos hacen cosas distintas?** No: los tres hacen lo mismo, **no dejan poner caminos**. La diferencia está en **cómo se arreglan**: un pico roto solo se quita con una reparación de pico, una linterna con una de linterna, y así. Por eso hay tres: si te rompen dos herramientas distintas necesitas **dos reparaciones distintas**, y es más difícil volver a cavar. Las reparaciones dobles sirven para cualquiera de sus dos dibujos (pero arreglan solo una).",
+                "**Me pusieron un sabotaje, ¿qué hago?** Mientras lo tengas no puedes poner caminos. Hay dos formas de quitarlo: con una **reparación del mismo dibujo** (la de pico quita el pico roto, la de linterna la linterna…), o **descartando 2 cartas** en tu turno: quitas 1 traba y robas 1, así que sigues con una carta menos 🏠. Mientras tanto puedes jugar acciones o pasar.",
+                "**¿Y si el mazo se acaba?** Nadie roba; se sigue jugando con lo que hay en la mano. Si te quedas sin cartas, te saltan.",
+                "**¿Puedo girar un camino?** Puedes ponerlo al revés (girado de cabeza), pero siempre en vertical como los demás, nunca acostado.",
+                "**Con 3 o 4 jugadores** puede no haber saboteador. Para que sea más difícil, usa el **enano saboteado**: quien tenga un sabotaje frente a él al final **no cobra** oro.",
+                "Las cartas de oro se guardan **boca abajo**; nadie sabe cuánto lleva el otro."
+              ]
+            }
+          ]
+        },
+        {
+          "t": "Saboteur 2, por partes"
+        },
+        {
+          "t": "🔵🟢 Equipos, como dice Saboteur 2",
+          "corta": "Las reglas del manual: 3 saboteadores y fichas según cuántos ganan",
+          "nivel": "Media · mejor con 5 o más",
+          "marca": "casa",
+          "combina": "Juego base",
+          "frase": "Los saboteadores siguen. Los buscadores se parten en dos equipos, azules y verdes, que compiten por el oro.",
+          "partes": [
+            {
+              "t": "➖ Quita del juego base",
+              "tipo": "quita",
+              "fila": [
+                {
+                  "img": "cartas/enano-buscador-base.webp",
+                  "pie": "Buscadores",
+                  "marca": "no"
+                },
+                {
+                  "img": "cartas/oro-dorso.webp",
+                  "pie": "Cartas de oro",
+                  "marca": "no"
+                }
+              ],
+              "p": [
+                "Los **buscadores** del juego base.",
+                "Las **cartas de oro**.",
+                "Los **saboteadores se quedan**: deja **3** (el resto se guarda)."
+              ]
+            },
+            {
+              "t": "➕ Agrega",
+              "tipo": "agrega",
+              "fila": [
+                {
+                  "img": "cartas/enano-buscador-azul.webp",
+                  "pie": "4 azules",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/enano-buscador-verde.webp",
+                  "pie": "4 verdes",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/camino-puerta-azul.webp",
+                  "pie": "3 puertas azules",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/camino-puerta-verde.webp",
+                  "pie": "3 puertas verdes",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/fichas-oro-marcadores.webp",
+                  "pie": "Fichas de oro",
+                  "marca": "si"
+                }
+              ],
+              "p": [
+                "**4 buscadores azules** y **4 verdes** (con el **2**), en lugar de los buscadores.",
+                "Las **6 puertas** (3 azules y 3 verdes), revueltas con los caminos.",
+                "Las **fichas hexagonales de oro**."
+              ]
+            },
+            {
+              "t": "Prepara",
+              "p": [
+                "**1.** Arma la mina como siempre: carta de inicio y 3 metas boca abajo.",
+                "**2.** Junta los **8 buscadores de colores** con los **3 saboteadores** (11 cartas), revuélvelas, da **1 boca abajo** a cada jugador y aparta las que sobren sin mirarlas.",
+                "**3.** Revuelve las puertas con el mazo y reparte la mano como en el juego base:"
+              ],
+              "reparto": {
+                "columnas": [
+                  "Cartas a cada uno"
+                ],
+                "filas": [
+                  [
+                    "3 a 5",
+                    "6"
+                  ],
+                  [
+                    "6 o 7",
+                    "5"
+                  ],
+                  [
+                    "8 a 10",
+                    "4"
+                  ]
+                ]
+              }
+            },
+            {
+              "t": "Qué cambia al jugar",
+              "p": [
+                "Quedan **tres bandos**, y nadie sabe quién es de cuál:",
+                "🔵 **Azules** y 🟢 **verdes:** quieren llegar al oro, pero solo gana **un** equipo.",
+                "🕵️ **Saboteadores:** como siempre, quieren que nadie llegue.",
+                "**Las puertas** son caminos, pero solo las cruza su color: la **azul** deja pasar a los azules y le cierra el paso a los verdes (y al revés)."
+              ]
+            },
+            {
+              "t": "Quién gana y el oro",
+              "p": [
+                "**Si el túnel llega al oro:** gana el equipo de quien puso la última carta, **siempre que** el camino desde el inicio no pase por una puerta del otro color.",
+                "Si sí pasa por una puerta del otro color, gana el **otro** equipo.",
+                "Si la última carta la pone un **saboteador** (o el Jefe, el Aprovechado o un Geólogo, si juegan) y ninguna puerta bloquea el camino, **ganan los dos equipos**.",
+                "Si hay puertas **de los dos colores** (nadie puede pasar), ganan los saboteadores. *(Regla de la casa: en el juego oficial ahí gana el Jefe o el Aprovechado.)*",
+                "**Si no llega al oro:** ganan los saboteadores.",
+                "**Oro:** cada ganador recibe fichas según cuántos ganaron (mira el cuadro). Se juegan **3 rondas**."
+              ],
+              "reparto": {
+                "primera": "🏆 Ganadores",
+                "columnas": [
+                  "Fichas a cada uno"
+                ],
+                "filas": [
+                  [
+                    "1",
+                    "5"
+                  ],
+                  [
+                    "2",
+                    "4"
+                  ],
+                  [
+                    "3",
+                    "3"
+                  ],
+                  [
+                    "4",
+                    "2"
+                  ],
+                  [
+                    "5 o más",
+                    "1"
+                  ]
+                ]
+              }
+            },
+            {
+              "t": "Las cartas, una por una",
+              "cartas": [
+                {
+                  "nombre": "Buscador azul (Saboteur 2)",
+                  "texto": "Compite contra el equipo verde. Su equipo gana si el camino llega al oro sin puertas verdes que lo bloqueen.",
+                  "emoji": "🔵",
+                  "cant": "4",
+                  "img": "cartas/enano-buscador-azul.webp"
+                },
+                {
+                  "nombre": "Buscador verde (Saboteur 2)",
+                  "texto": "Compite contra el equipo azul. Su equipo gana si el camino llega al oro sin puertas azules que lo bloqueen.",
+                  "emoji": "🟢",
+                  "cant": "4",
+                  "img": "cartas/enano-buscador-verde.webp"
+                },
+                {
+                  "nombre": "Puerta azul",
+                  "texto": "La puerta azul (lleva el **2**). Solo la abren los buscadores **azules**; a los verdes les bloquea el camino. El Jefe, el Aprovechado y los Geólogos pasan siempre.",
+                  "emoji": "🚪",
+                  "cant": "3",
+                  "img": "cartas/camino-puerta-azul.webp"
+                },
+                {
+                  "nombre": "Puerta verde",
+                  "texto": "La puerta verde (lleva el **2**). Solo la abren los buscadores **verdes**; a los azules les bloquea el camino. El Jefe, el Aprovechado y los Geólogos pasan siempre.",
+                  "emoji": "🚪",
+                  "cant": "3 por color",
+                  "img": "cartas/camino-puerta-verde.webp"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "🃏 Acciones nuevas",
+          "corta": "Robar, encerrar, espiar",
+          "nivel": "Fácil",
+          "marca": "casa",
+          "combina": "Juego base",
+          "frase": "Siete cartas de acción más para hacerse trampas entre jugadores. Los caminos y el objetivo no cambian.",
+          "partes": [
+            {
+              "t": "➖ Quita del juego base",
+              "tipo": "quita",
+              "p": [
+                "**Nada.** El juego base queda completo."
+              ]
+            },
+            {
+              "t": "➕ Agrega",
+              "tipo": "agrega",
+              "fila": [
+                {
+                  "img": "cartas/accion-robo.webp",
+                  "pie": "Robo",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/accion-quita-las-manos.webp",
+                  "pie": "¡Quita las manos!",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/accion-atrapado.webp",
+                  "pie": "Atrapado",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/accion-libertad.webp",
+                  "pie": "Libertad",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/accion-inspeccion.webp",
+                  "pie": "Inspección",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/accion-cambio-sombreros.webp",
+                  "pie": "Cambio de sombreros",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/accion-cambio-manos.webp",
+                  "pie": "Cambio de manos",
+                  "marca": "si"
+                }
+              ],
+              "p": [
+                "Las acciones con el **2**. Puedes meter todas o solo algunas, pero cada pareja va junta: **Robo** con **¡Quita las manos!** y **Atrapado** con **Libertad**."
+              ]
+            },
+            {
+              "t": "Prepara",
+              "p": [
+                "Revuelve las acciones nuevas con el mazo y reparte como siempre."
+              ]
+            },
+            {
+              "t": "Qué cambia al jugar",
+              "p": [
+                "Cada carta se juega como un sabotaje: en tu turno, en vez de poner un camino.",
+                "**Robo** con el juego base *(regla de la casa)*: al final de la ronda, con el oro repartido, te llevas **1 carta de oro al azar** del jugador que elijas. Con el modo por equipos se lleva **1 ficha**.",
+                "**Cambio de sombreros** con el juego base *(regla de la casa)*: el enano nuevo sale de las cartas de enano que **sobraron al repartir**."
+              ]
+            },
+            {
+              "t": "Las cartas, una por una",
+              "cartas": [
+                {
+                  "nombre": "Robo",
+                  "texto": "La mano que saca una pepita de la bolsa. La pones frente a ti; al final de la ronda, con el tesoro repartido, robas **1 pepita** a otro jugador. No sirve si estás Atrapado.",
+                  "emoji": "🦹",
+                  "cant": "4",
+                  "img": "cartas/accion-robo.webp"
+                },
+                {
+                  "nombre": "¡Quita las manos!",
+                  "texto": "La mano que dice «alto». Quita 1 carta de **Robo** boca arriba de la mesa.",
+                  "emoji": "✋",
+                  "cant": "3",
+                  "img": "cartas/accion-quita-las-manos.webp"
+                },
+                {
+                  "nombre": "Atrapado",
+                  "texto": "La puerta cerrada con el enano tras los barrotes. Se la pones a otro jugador: no puede jugar caminos y, si sigue así al final, no cobra nada ni puede robar.",
+                  "emoji": "⛓️",
+                  "cant": "3",
+                  "img": "cartas/accion-atrapado.webp"
+                },
+                {
+                  "nombre": "Libertad",
+                  "texto": "La puerta abierta. Quita 1 carta de **Atrapado** de la mesa (a ti o a otro jugador) para que pueda volver a jugar caminos.",
+                  "emoji": "🕊️",
+                  "cant": "4",
+                  "img": "cartas/accion-libertad.webp"
+                },
+                {
+                  "nombre": "Inspección",
+                  "texto": "El ojo sobre un enano. Miras en secreto la carta de enano de otro jugador y luego descartas la carta.",
+                  "emoji": "🔍",
+                  "cant": "2",
+                  "img": "cartas/accion-inspeccion.webp"
+                },
+                {
+                  "nombre": "Cambio de sombreros",
+                  "texto": "El enano que cambia de sombrero. Eliges a un jugador (tú también): cambia su enano por el de arriba del mazo de enanos sin usar.",
+                  "emoji": "🎩",
+                  "cant": "2",
+                  "img": "cartas/accion-cambio-sombreros.webp"
+                },
+                {
+                  "nombre": "Cambio de manos",
+                  "texto": "Las manos que intercambian cartas. Cambias toda tu mano con otro jugador, tenga las cartas que tenga; el otro jugador roba 1 carta al final de tu turno.",
+                  "emoji": "🔄",
+                  "cant": "2",
+                  "img": "cartas/accion-cambio-manos.webp"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "🪜 Caminos especiales",
+          "corta": "Escaleras y puentes",
+          "nivel": "Fácil",
+          "marca": "casa",
+          "combina": "Juego base",
+          "frase": "Escaleras que conectan de lejos con la carta de inicio, y caminos que se cruzan sin unirse.",
+          "partes": [
+            {
+              "t": "➖ Quita del juego base",
+              "tipo": "quita",
+              "p": [
+                "**Nada.** El juego base queda completo."
+              ]
+            },
+            {
+              "t": "➕ Agrega",
+              "tipo": "agrega",
+              "fila": [
+                {
+                  "img": "cartas/camino-escalera-3.webp",
+                  "pie": "Escalera",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/camino-escalera-4.webp",
+                  "pie": "Escalera",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/s2-camino-a.webp",
+                  "pie": "Camino 2",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/s2-camino-b.webp",
+                  "pie": "Camino 2",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/s2-camino-flecha.webp",
+                  "pie": "Camino 2",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/s2-camino-arco.webp",
+                  "pie": "Camino 2",
+                  "marca": "si"
+                }
+              ],
+              "p": [
+                "Las **escaleras** y los caminos con el **2** (puente y curva doble), revueltos con los caminos.",
+                "Las de **cristales** son caminos normales: mételas o déjalas fuera. Las **puertas** no van aquí (son del modo por equipos)."
+              ]
+            },
+            {
+              "t": "Prepara",
+              "p": [
+                "Revuelve estas cartas con el mazo y reparte como siempre."
+              ]
+            },
+            {
+              "t": "Qué cambia al jugar",
+              "p": [
+                "**Escalera: una segunda entrada a la mina.** Imagina que baja desde la superficie: la escalera queda **conectada con la carta de inicio** sin importar lo que haya en medio, y también con **todas las demás escaleras**.",
+                "**Dónde se pone:** junto a cualquier camino ya puesto, aunque ese camino no llegue al inicio. Nunca junto a una meta. Sus lados deben coincidir con las cartas de al lado, como siempre.",
+                "**Con 2 o más escaleras:** todas están unidas entre sí. Es como si el túnel saltara de una a otra.",
+                "**Para qué sirve:** rodear un derrumbe o un callejón sin salida que puso un saboteador, o empezar un túnel nuevo más cerca de las metas. Ojo: también la puede usar un saboteador para abrir un camino falso.",
+                "**Puente y curva doble:** dos caminos en una carta que **no se tocan**. Al ponerla, al menos uno de los dos tiene que conectar con el inicio."
+              ]
+            },
+            {
+              "t": "Escaleras y derrumbes",
+              "p": [
+                "**Un derrumbe que corta el túnel no le afecta a la escalera:** ella sigue conectada al inicio, y con ella todo lo que esté unido a ella.",
+                "**Pero un Derrumbe sí puede quitar la escalera misma:** es una carta de camino como cualquier otra. Al quitarla se pierde esa entrada, y los caminos que solo seguían conectados gracias a ella quedan sueltos.",
+                "La **carta de inicio** no se puede derrumbar, aunque tenga una escalera dibujada.",
+                "El hueco que deja un derrumbe se puede volver a llenar con otra carta, también con otra escalera."
+              ]
+            },
+            {
+              "t": "Ejemplo 1: el derrumbe corta, la escalera salva",
+              "p": [
+                "El túnel iba Inicio → A → B → C. Un saboteador hace un **derrumbe en B** (💥).",
+                "Sin escalera, C quedaría suelto y no se podría seguir cavando desde ahí.",
+                "Pero hay una **escalera pegada a C** (🪜): C sigue conectado, y desde la escalera se sigue hacia las metas."
+              ],
+              "mesa": {
+                "columnas": 8,
+                "filas": 1,
+                "piezas": [
+                  {
+                    "c": 1,
+                    "f": 1,
+                    "img": "cartas/camino-escalera.webp",
+                    "pie": "Inicio"
+                  },
+                  {
+                    "c": 2,
+                    "f": 1,
+                    "emoji": "A",
+                    "pie": "A"
+                  },
+                  {
+                    "c": 3,
+                    "f": 1,
+                    "emoji": "💥",
+                    "pie": "Derrumbe en B"
+                  },
+                  {
+                    "c": 4,
+                    "f": 1,
+                    "emoji": "C",
+                    "pie": "C"
+                  },
+                  {
+                    "c": 5,
+                    "f": 1,
+                    "emoji": "🪜",
+                    "pie": "Escalera"
+                  },
+                  {
+                    "c": 6,
+                    "f": 1,
+                    "emoji": "➡️",
+                    "pie": "Sigue el túnel"
+                  },
+                  {
+                    "c": 7,
+                    "f": 1,
+                    "vacio": true
+                  },
+                  {
+                    "c": 8,
+                    "f": 1,
+                    "emoji": "?",
+                    "pie": "Meta"
+                  }
+                ],
+                "pie": "A sigue unido al inicio por un lado; C sigue conectado por la escalera."
+              }
+            },
+            {
+              "t": "Ejemplo 2: dos escaleras lejos",
+              "p": [
+                "Arriba, alguien puso una **escalera** (🪜¹) junto a B.",
+                "Abajo, un derrumbe (💥) había dejado **suelto a D**. Otro jugador pone una **escalera pegada a D** (🪜²).",
+                "D vuelve a estar conectado, y las dos escaleras quedan **unidas entre sí** aunque no haya camino entre ellas: el túnel \"salta\" de una a otra.",
+                "Recuerda: una escalera siempre se pone **pegada a un camino** que ya esté en la mesa, nunca sola ni junto a una meta."
+              ],
+              "mesa": {
+                "columnas": 8,
+                "filas": 3,
+                "piezas": [
+                  {
+                    "c": 1,
+                    "f": 2,
+                    "img": "cartas/camino-escalera.webp",
+                    "pie": "Inicio"
+                  },
+                  {
+                    "c": 2,
+                    "f": 2,
+                    "emoji": "A",
+                    "pie": "A"
+                  },
+                  {
+                    "c": 2,
+                    "f": 1,
+                    "emoji": "B",
+                    "pie": "B"
+                  },
+                  {
+                    "c": 3,
+                    "f": 1,
+                    "emoji": "🪜",
+                    "pie": "Escalera 1"
+                  },
+                  {
+                    "c": 2,
+                    "f": 3,
+                    "emoji": "C",
+                    "pie": "C"
+                  },
+                  {
+                    "c": 3,
+                    "f": 3,
+                    "emoji": "💥",
+                    "pie": "Derrumbe"
+                  },
+                  {
+                    "c": 4,
+                    "f": 3,
+                    "emoji": "D",
+                    "pie": "D"
+                  },
+                  {
+                    "c": 5,
+                    "f": 3,
+                    "emoji": "🪜",
+                    "pie": "Escalera 2"
+                  },
+                  {
+                    "c": 6,
+                    "f": 3,
+                    "emoji": "➡️",
+                    "pie": "Sigue"
+                  },
+                  {
+                    "c": 8,
+                    "f": 1,
+                    "emoji": "?",
+                    "pie": "Meta"
+                  },
+                  {
+                    "c": 8,
+                    "f": 2,
+                    "emoji": "?",
+                    "pie": "Meta"
+                  },
+                  {
+                    "c": 8,
+                    "f": 3,
+                    "emoji": "?",
+                    "pie": "Meta"
+                  }
+                ],
+                "pie": "D, suelto por el derrumbe, vuelve a estar conectado gracias a la escalera 2."
+              }
+            },
+            {
+              "t": "Ejemplo 3: derrumbe sobre la escalera",
+              "p": [
+                "Como en el ejemplo 1, B ya estaba derrumbado y C solo seguía conectado por la escalera.",
+                "Ahora otro jugador hace un **derrumbe sobre la escalera**: la quita.",
+                "C y todo lo que venía después **quedan sueltos**: nadie puede poner caminos pegados a ellos hasta que alguien rellene B o ponga otra escalera."
+              ],
+              "mesa": {
+                "columnas": 8,
+                "filas": 1,
+                "piezas": [
+                  {
+                    "c": 1,
+                    "f": 1,
+                    "img": "cartas/camino-escalera.webp",
+                    "pie": "Inicio"
+                  },
+                  {
+                    "c": 2,
+                    "f": 1,
+                    "emoji": "A",
+                    "pie": "A"
+                  },
+                  {
+                    "c": 3,
+                    "f": 1,
+                    "emoji": "💥",
+                    "pie": "Derrumbe en B"
+                  },
+                  {
+                    "c": 4,
+                    "f": 1,
+                    "emoji": "C",
+                    "pie": "C suelto"
+                  },
+                  {
+                    "c": 5,
+                    "f": 1,
+                    "emoji": "💥",
+                    "pie": "Escalera derrumbada"
+                  },
+                  {
+                    "c": 6,
+                    "f": 1,
+                    "emoji": "✖️",
+                    "pie": "Suelto"
+                  },
+                  {
+                    "c": 7,
+                    "f": 1,
+                    "vacio": true
+                  },
+                  {
+                    "c": 8,
+                    "f": 1,
+                    "emoji": "?",
+                    "pie": "Meta"
+                  }
+                ],
+                "pie": "Sin la escalera, C queda desconectado."
+              }
+            },
+            {
+              "t": "Las cartas, una por una",
+              "cartas": [
+                {
+                  "nombre": "Escalera",
+                  "texto": "La escalera inclinada sobre un hueco (lleva el **2**). Cuenta como un **túnel directo a la carta de inicio**, como una segunda entrada a la mina: siempre está conectada, aunque un derrumbe corte el camino que llevaba hasta ella. También queda conectada con **todas las demás escaleras**. Se pone junto a cualquier camino (sin necesidad de que ese camino llegue al inicio), nunca junto a una meta, y sus lados deben coincidir con los de al lado como cualquier carta. Un **Derrumbe** sí la puede quitar.",
+                  "emoji": "🪜",
+                  "cant": "4",
+                  "img": "cartas/camino-escalera-3.webp"
+                },
+                {
+                  "nombre": "Escalera (otra versión)",
+                  "texto": "La escalera vertical bajando por un hueco (con el **2**). Cuenta como un **túnel directo a la carta de inicio**, como una segunda entrada a la mina: siempre está conectada, aunque un derrumbe corte el camino que llevaba hasta ella. También queda conectada con **todas las demás escaleras**. Se pone junto a cualquier camino (sin necesidad de que ese camino llegue al inicio), nunca junto a una meta, y sus lados deben coincidir con los de al lado como cualquier carta. Un **Derrumbe** sí la puede quitar.",
+                  "emoji": "🪜",
+                  "img": "cartas/camino-escalera-4.webp"
+                },
+                {
+                  "nombre": "Puente",
+                  "texto": "Dos caminos que se **cruzan sin conectarse**: no se puede girar ahí. Al menos uno de los dos debe conectar con la carta de inicio.",
+                  "emoji": "🌉",
+                  "cant": "2"
+                },
+                {
+                  "nombre": "Curva doble",
+                  "texto": "Dos curvas **sin conexión** entre sí. Al menos una de las dos debe conectar con la carta de inicio.",
+                  "emoji": "〰️",
+                  "cant": "2"
+                },
+                {
+                  "nombre": "Caminos de Saboteur 2 (con el 2)",
+                  "corto": "Camino 2",
+                  "texto": "Cuatro cartas de camino de la expansión (curvas, rectos y cruces con el 2 en la esquina). Entre ellas están el **puente** y la **curva doble**; aún no sé cuál es cuál, dime y los separo.",
+                  "emoji": "🛤️",
+                  "img": "cartas/s2-camino-a.webp"
+                },
+                {
+                  "nombre": "Camino de Saboteur 2 (curva)",
+                  "corto": "Camino 2: curva",
+                  "texto": "Camino de la expansión con una curva larga.",
+                  "emoji": "🛤️",
+                  "img": "cartas/s2-camino-b.webp"
+                },
+                {
+                  "nombre": "Camino de Saboteur 2 (con flecha)",
+                  "corto": "Camino 2: flecha",
+                  "texto": "Camino de la expansión con un cruce y una flecha dibujada.",
+                  "emoji": "🛤️",
+                  "img": "cartas/s2-camino-flecha.webp"
+                },
+                {
+                  "nombre": "Camino de Saboteur 2 (con arco)",
+                  "corto": "Camino 2: arco",
+                  "texto": "Camino de la expansión: un tramo horizontal y un arco abajo.",
+                  "emoji": "🛤️",
+                  "img": "cartas/s2-camino-arco.webp"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "👑 Jefe y Aprovechado",
+          "corta": "Ganan con quien gane · necesita equipos",
+          "nivel": "Media",
+          "marca": "casa",
+          "combina": "Necesita el modo por equipos",
+          "frase": "Dos enanos sin equipo fijo: ganan con quien gane, pero cobran menos.",
+          "partes": [
+            {
+              "t": "➖ Quita del juego base",
+              "tipo": "quita",
+              "p": [
+                "Lo mismo que el **modo por equipos** (los enanos y las cartas de oro del juego base)."
+              ]
+            },
+            {
+              "t": "➕ Agrega",
+              "tipo": "agrega",
+              "fila": [
+                {
+                  "img": "cartas/enano-jefe.webp",
+                  "pie": "Jefe",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/enano-aprovechado.webp",
+                  "pie": "Aprovechado",
+                  "marca": "si"
+                }
+              ],
+              "p": [
+                "Todo lo del **modo por equipos**, y además el **Jefe** y el **Aprovechado** en el mazo de enanos (13 cartas)."
+              ]
+            },
+            {
+              "t": "Prepara",
+              "p": [
+                "Igual que el modo por equipos, revolviendo **13 cartas de enano** en vez de 11."
+              ]
+            },
+            {
+              "t": "Qué cambia al jugar",
+              "p": [
+                "**Jefe:** construye para azules y verdes y gana con el equipo que gane, pero recibe **1 ficha menos**.",
+                "**Aprovechado:** siempre está con el grupo ganador (buscadores o saboteadores), pero recibe **2 fichas menos**."
+              ]
+            },
+            {
+              "t": "Quién gana y el oro",
+              "p": [
+                "Como en el modo por equipos, con un cambio: **si hay puertas de los dos colores** (ningún equipo puede pasar): si juega el Jefe y **no** el Aprovechado, gana el Jefe solo (**4 fichas**); si juega el Aprovechado y **no** el Jefe, gana el Aprovechado solo (**3 fichas**). Ya no ganan los saboteadores en ese caso.",
+                "Si juegan **los dos** y las puertas bloquean a ambos equipos, el manual no dice qué pasa. *(Regla de la casa: gana el Jefe con 4 fichas y el Aprovechado recibe 3.)*",
+                "Si la ronda termina **sin conexión y sin saboteadores en juego**, gana el Aprovechado: **3 fichas**."
+              ]
+            },
+            {
+              "t": "Las cartas, una por una",
+              "cartas": [
+                {
+                  "nombre": "Jefe (Saboteur 2)",
+                  "texto": "El viejo de la pipa. Construye para los dos equipos y gana con el que gane. Cobra 1 pepita menos que el resto.",
+                  "emoji": "👑",
+                  "cant": "1",
+                  "img": "cartas/enano-jefe.webp"
+                },
+                {
+                  "nombre": "Aprovechado (Saboteur 2)",
+                  "texto": "El que duerme sobre el libro. Siempre va con el grupo ganador, pero cobra 2 pepitas menos.",
+                  "emoji": "💰",
+                  "cant": "1",
+                  "img": "cartas/enano-aprovechado.webp"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "💎 Geólogo",
+          "corta": "Aparte · más complejo · necesita equipos",
+          "nivel": "Difícil · agrega complejidad",
+          "marca": "casa",
+          "combina": "Necesita el modo por equipos",
+          "frase": "Un enano que no busca oro: va por su cuenta y cobra por los cristales que queden en la mina.",
+          "partes": [
+            {
+              "t": "Ojo antes de usarlo",
+              "p": [
+                "Es la pieza que **más complejidad** agrega y **menos diversión** da: el Geólogo va por su propio camino, buscando cristales, y no le importa quién llegue al oro. Mejor dejarlo fuera hasta que todos conozcan bien lo demás."
+              ]
+            },
+            {
+              "t": "➖ Quita del juego base",
+              "tipo": "quita",
+              "p": [
+                "Lo mismo que el **modo por equipos**."
+              ]
+            },
+            {
+              "t": "➕ Agrega",
+              "tipo": "agrega",
+              "fila": [
+                {
+                  "img": "cartas/enano-geologo.webp",
+                  "pie": "2 Geólogos",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/camino-cristales.webp",
+                  "pie": "Cristales",
+                  "marca": "si"
+                }
+              ],
+              "p": [
+                "Todo lo del **modo por equipos**, más los **2 Geólogos** en el mazo de enanos y las cartas con **cristales** en el mazo de caminos."
+              ]
+            },
+            {
+              "t": "Prepara",
+              "p": [
+                "Igual que el modo por equipos, con los Geólogos entre las cartas de enano y los cristales revueltos con los caminos."
+              ]
+            },
+            {
+              "t": "Qué cambia al jugar",
+              "p": [
+                "Los cristales no cambian los caminos: solo se cuentan al final. Las puertas no frenan al Geólogo.",
+                "Al terminar la ronda, el Geólogo recibe **1 ficha por cada cristal** que se vea en la mina, gane quien gane. Con **2 Geólogos** se reparten (si es impar, se redondea hacia abajo)."
+              ]
+            },
+            {
+              "t": "Las cartas, una por una",
+              "cartas": [
+                {
+                  "nombre": "Geólogo (Saboteur 2)",
+                  "texto": "El que mira un cristal. Solo quiere cristales: cobra una pepita por cada cristal visible al final.",
+                  "emoji": "💎",
+                  "cant": "2",
+                  "img": "cartas/enano-geologo.webp"
+                },
+                {
+                  "nombre": "Cristales",
+                  "texto": "Carta de camino con cristales azules (lleva un **2** en la esquina). No cambia el camino: solo le importa al **Geólogo**, que cobra una pepita por cada cristal visible.",
+                  "emoji": "💎",
+                  "img": "cartas/camino-cristales.webp"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "🧰 Saboteur 2 completo",
+          "corta": "Todo junto, como el manual",
+          "nivel": "Difícil · mejor con 7 a 12",
+          "marca": "oficial",
+          "combina": "Todas las piezas",
+          "frase": "Todo junto, como dice el manual: equipos, Jefe, Aprovechado, Geólogos, acciones y caminos nuevos.",
+          "partes": [
+            {
+              "t": "➖ Quita del juego base",
+              "tipo": "quita",
+              "fila": [
+                {
+                  "img": "cartas/enano-buscador-base.webp",
+                  "pie": "Buscadores",
+                  "marca": "no"
+                },
+                {
+                  "img": "cartas/oro-dorso.webp",
+                  "pie": "Cartas de oro",
+                  "marca": "no"
+                }
+              ],
+              "p": [
+                "Los **buscadores** del juego base y las **cartas de oro**.",
+                "Los **saboteadores se quedan**: deja **3**. (La caja trae saboteadores con el 2; son el mismo rol, usa los que quieras.)",
+                "Se guardan también las especiales (con año), los cofres, las metas nuevas y el laurel 10."
+              ]
+            },
+            {
+              "t": "➕ Agrega",
+              "tipo": "agrega",
+              "fila": [
+                {
+                  "img": "cartas/enano-buscador-azul.webp",
+                  "pie": "Azules",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/enano-buscador-verde.webp",
+                  "pie": "Verdes",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/enano-jefe.webp",
+                  "pie": "Jefe",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/enano-geologo.webp",
+                  "pie": "Geólogo",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/fichas-oro-marcadores.webp",
+                  "pie": "Fichas de oro",
+                  "marca": "si"
+                }
+              ],
+              "p": [
+                "**Todas las cartas con el 2** (caminos, puertas, acciones), revueltas con los caminos y acciones del juego base.",
+                "Los enanos con el **2**: 4 azules, 4 verdes, Jefe, Aprovechado y 2 Geólogos. Con los 3 saboteadores son **15 cartas de enano**.",
+                "Las **fichas hexagonales de oro**. Cada carta está explicada en su modo, en la lista."
+              ]
+            },
+            {
+              "t": "Prepara",
+              "p": [
+                "**1.** Arma la mina igual que en el juego base: carta de inicio y 3 metas boca abajo.",
+                "**2.** Revuelve el mazo de caminos y acciones y **aparta 10 cartas boca abajo** sin mirarlas (no se usan esta ronda).",
+                "**3.** Reparte **6 cartas** a cada jugador, sin importar cuántos sean.",
+                "**4.** Revuelve las **15 cartas de enano**, da 1 boca abajo a cada uno y aparta los que sobren sin mirarlos."
+              ]
+            },
+            {
+              "t": "Tu turno",
+              "p": [
+                "Haz **una** de estas y luego roba lo que corresponda:",
+                "**Pon 1 camino** o **juega 1 acción** → robas 1.",
+                "**Descarta 2 cartas** para quitarte una traba que tengas enfrente (un sabotaje, Atrapado…) → robas 1. Te quedas con una carta menos.",
+                "**Pasa** descartando de 1 a 3 cartas boca abajo → robas las mismas."
+              ]
+            },
+            {
+              "t": "Quién gana y el oro",
+              "p": [
+                "La ronda termina al conectar la carta de inicio con la meta del oro, o cuando nadie tiene cartas para jugar.",
+                "El grupo ganador incluye al Jefe y al Aprovechado si están en juego. Cada enano recibe fichas según cuántos sean (mira el cuadro).",
+                "El Jefe y el Aprovechado reciben 1 o 2 menos que el resto. El oro se guarda **boca abajo** y se puede cambiar por otras fichas del mismo valor.",
+                "Después se hacen los **Robos**, empezando por el último jugador que jugó uno y siguiendo a la izquierda. Los Atrapados al final no cuentan para el grupo ganador, no reciben oro ni pueden robar.",
+                "Nueva ronda: se rearma todo (volviendo a meter las 10 cartas apartadas, revolviendo y apartando otras 10) y se reparten **6 cartas** nuevas. Empieza el jugador a la izquierda del que jugó la última carta. Tras la **tercera ronda** gana quien tenga más oro; con empate, comparten."
+              ],
+              "reparto": {
+                "primera": "🏆 Ganadores",
+                "columnas": [
+                  "Fichas a cada uno"
+                ],
+                "filas": [
+                  [
+                    "1",
+                    "5"
+                  ],
+                  [
+                    "2",
+                    "4"
+                  ],
+                  [
+                    "3",
+                    "3"
+                  ],
+                  [
+                    "4",
+                    "2"
+                  ],
+                  [
+                    "5 o más",
+                    "1"
+                  ]
+                ]
+              }
+            },
+            {
+              "t": "Detalles de los roles",
+              "p": [
+                "**Buscadores azules (4) y verdes (4):** compiten entre sí. Ganas si **tu equipo** crea la conexión y el camino **no está bloqueado por una puerta**.",
+                "**Ganan los dos equipos** si la conexión la crea alguien que no es buscador (el Jefe, el Aprovechado, un Geólogo o un saboteador) y ninguna puerta bloquea el camino.",
+                "**Saboteadores (3):** como siempre, ganan si no hay conexión al oro al terminar la ronda.",
+                "**Jefe (1):** construyes para azules y verdes; ganas con el equipo que gane. Al repartir recibes **1 pepita menos**. Ganas solo si hay conexión pero ningún equipo puede llegar por las puertas y no hay Aprovechado: recibes **4 pepitas**.",
+                "**Aprovechado (1):** siempre estás con el grupo ganador (buscadores o saboteadores). Recibes **2 pepitas menos**. Ganas solo si hay conexión pero ningún equipo puede llegar por las puertas, o si la ronda termina sin saboteadores y sin conexión: recibes **3 pepitas**.",
+                "**Geólogo (2):** solo te importan los **cristales**. Al final de la ronda recibes tantas pepitas como cristales visibles haya en la red. Con 2 geólogos, se reparten (si es impar, se redondea hacia abajo). Los cristales no afectan los caminos.",
+                "**Caso especial:** un equipo también gana si el **otro** equipo creó la conexión pero su camino está bloqueado por una puerta."
+              ]
+            }
+          ]
+        },
+        {
+          "t": "Minis"
+        },
+        {
+          "t": "🎭 Departamento de disfraces",
+          "nivel": "Fácil",
+          "frase": "Una postal en la mina: quien llega a ella cambia de rol en secreto.",
+          "partes": [
+            {
+              "t": "➖ Quita del juego base",
+              "tipo": "quita",
+              "p": [
+                "**Nada.** El juego base queda completo."
+              ]
+            },
+            {
+              "t": "➕ Agrega",
+              "tipo": "agrega",
+              "fila": [
+                {
+                  "img": "cartas/postal-disfraces.webp",
+                  "pie": "La postal (cara de disfraces)",
+                  "marca": "si"
+                }
+              ],
+              "p": [
+                "La **postal grande**, por la cara de los sombreros y disfraces. Es la misma postal que la Fiesta del túnel: cada juego usa una cara."
+              ]
+            },
+            {
+              "t": "Prepara",
+              "p": [
+                "Al **armar la mina**, antes de repartir. Va en la **fila del medio**, entre la carta de inicio y la meta del centro, cerca de las metas (ocupa el lugar de unas 2 cartas). Los caminos se conectan a ella como a cualquier carta."
+              ],
+              "mesa": {
+                "columnas": 9,
+                "filas": 5,
+                "piezas": [
+                  {
+                    "c": 1,
+                    "f": 3,
+                    "img": "cartas/camino-escalera.webp",
+                    "pie": "Inicio"
+                  },
+                  {
+                    "c": 2,
+                    "f": 3,
+                    "vacio": true
+                  },
+                  {
+                    "c": 3,
+                    "f": 3,
+                    "vacio": true
+                  },
+                  {
+                    "c": 4,
+                    "f": 3,
+                    "vacio": true
+                  },
+                  {
+                    "c": 7,
+                    "f": 3,
+                    "vacio": true
+                  },
+                  {
+                    "c": 8,
+                    "f": 3,
+                    "vacio": true
+                  },
+                  {
+                    "c": 9,
+                    "f": 1,
+                    "emoji": "?",
+                    "pie": "Meta"
+                  },
+                  {
+                    "c": 9,
+                    "f": 3,
+                    "emoji": "?",
+                    "pie": "Meta"
+                  },
+                  {
+                    "c": 9,
+                    "f": 5,
+                    "emoji": "?",
+                    "pie": "Meta"
+                  },
+                  {
+                    "c": 5,
+                    "f": 3,
+                    "ancho": 2,
+                    "img": "cartas/postal-disfraces.webp",
+                    "pie": "Postal"
+                  }
+                ],
+                "pie": "Dibujo aproximado, según el manual (pág. 21)."
+              }
+            },
+            {
+              "t": "Cómo funciona",
+              "p": [
+                "El **primer jugador** que conecte un camino con la postal (y esa conexión llegue a la carta de inicio) **cambia su carta de enano en ese momento**.",
+                "Con el juego base: la cambia por la carta de enano que **sobró al repartir** (nadie la había visto).",
+                "Con Saboteur 2: roba la de arriba del mazo de enanos que sobraron y pone la suya debajo.",
+                "No le dice a nadie qué le salió: sigue jugando con su rol nuevo."
+              ]
+            },
+            {
+              "t": "Qué cambia al jugar",
+              "p": [
+                "Solo cambia **quien llega**. Si era buscador puede volverse saboteador (o seguir igual): desde ahí juega para su nuevo bando y los demás no lo saben."
+              ]
+            }
+          ],
+          "corta": "Una postal: quien llega cambia de rol"
+        },
+        {
+          "t": "🎉 Fiesta del túnel",
+          "nivel": "Fácil",
+          "frase": "Una postal en la mina: quien llega a ella hace que todos cambien de rol.",
+          "partes": [
+            {
+              "t": "➖ Quita del juego base",
+              "tipo": "quita",
+              "p": [
+                "**Nada.** El juego base queda completo."
+              ]
+            },
+            {
+              "t": "➕ Agrega",
+              "tipo": "agrega",
+              "fila": [
+                {
+                  "img": "cartas/postal-fiesta.webp",
+                  "pie": "La postal (cara de la fiesta)",
+                  "marca": "si"
+                }
+              ],
+              "p": [
+                "La **misma postal grande**, por la cara de la fiesta (banderines y guitarra)."
+              ]
+            },
+            {
+              "t": "Prepara",
+              "p": [
+                "Al **armar la mina**. Va **una fila más abajo** que el camino del medio, entre el inicio y las metas (ocupa el lugar de unas 2 cartas)."
+              ],
+              "mesa": {
+                "columnas": 9,
+                "filas": 5,
+                "piezas": [
+                  {
+                    "c": 1,
+                    "f": 3,
+                    "img": "cartas/camino-escalera.webp",
+                    "pie": "Inicio"
+                  },
+                  {
+                    "c": 2,
+                    "f": 3,
+                    "vacio": true
+                  },
+                  {
+                    "c": 3,
+                    "f": 3,
+                    "vacio": true
+                  },
+                  {
+                    "c": 4,
+                    "f": 3,
+                    "vacio": true
+                  },
+                  {
+                    "c": 5,
+                    "f": 3,
+                    "vacio": true
+                  },
+                  {
+                    "c": 6,
+                    "f": 3,
+                    "vacio": true
+                  },
+                  {
+                    "c": 7,
+                    "f": 3,
+                    "vacio": true
+                  },
+                  {
+                    "c": 8,
+                    "f": 3,
+                    "vacio": true
+                  },
+                  {
+                    "c": 9,
+                    "f": 1,
+                    "emoji": "?",
+                    "pie": "Meta"
+                  },
+                  {
+                    "c": 9,
+                    "f": 3,
+                    "emoji": "?",
+                    "pie": "Meta"
+                  },
+                  {
+                    "c": 9,
+                    "f": 5,
+                    "emoji": "?",
+                    "pie": "Meta"
+                  },
+                  {
+                    "c": 1,
+                    "f": 4,
+                    "vacio": true
+                  },
+                  {
+                    "c": 2,
+                    "f": 4,
+                    "vacio": true
+                  },
+                  {
+                    "c": 3,
+                    "f": 4,
+                    "vacio": true
+                  },
+                  {
+                    "c": 6,
+                    "f": 4,
+                    "vacio": true
+                  },
+                  {
+                    "c": 7,
+                    "f": 4,
+                    "vacio": true
+                  },
+                  {
+                    "c": 8,
+                    "f": 4,
+                    "vacio": true
+                  },
+                  {
+                    "c": 4,
+                    "f": 4,
+                    "ancho": 2,
+                    "img": "cartas/postal-fiesta.webp",
+                    "pie": "Postal"
+                  }
+                ],
+                "pie": "Dibujo aproximado, según el manual (pág. 21)."
+              }
+            },
+            {
+              "t": "Cómo funciona",
+              "p": [
+                "El **primer jugador** que conecte un camino con la postal **recoge las cartas de enano de todos** sin mirarlas.",
+                "Las revuelve y reparte una a cada uno, boca abajo. Cada quien mira la suya en secreto.",
+                "La ronda sigue con los roles nuevos."
+              ]
+            },
+            {
+              "t": "Qué cambia al jugar",
+              "p": [
+                "**Cambian todos**: nadie sabe ya quién es quién. El que venía saboteando puede ser ahora buscador."
+              ]
+            }
+          ],
+          "corta": "Una postal: todos cambian de rol"
+        },
+        {
+          "t": "🎯 Metas nuevas",
+          "nivel": "Media",
+          "frase": "Cambias las 3 metas por unas con sorpresas: sacos de oro, dragón y araña.",
+          "partes": [
+            {
+              "t": "➖ Quita del juego base",
+              "tipo": "quita",
+              "fila": [
+                {
+                  "img": "cartas/meta-roca-negra.webp",
+                  "pie": "Metas de roca",
+                  "marca": "no"
+                }
+              ],
+              "p": [
+                "Las **2 metas de roca** del juego base (la del oro se queda)."
+              ]
+            },
+            {
+              "t": "➕ Agrega",
+              "tipo": "agrega",
+              "fila": [
+                {
+                  "img": "cartas/meta-saco-de-oro.webp",
+                  "pie": "Saco +1",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/meta-saco-2.webp",
+                  "pie": "Saco +2",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/meta-dragon.webp",
+                  "pie": "Dragón",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/meta-arana.webp",
+                  "pie": "Araña",
+                  "marca": "si"
+                }
+              ],
+              "p": [
+                "Las **8 metas nuevas** y las **piezas de oro** de Saboteur 2."
+              ]
+            },
+            {
+              "t": "Prepara",
+              "p": [
+                "Al **armar la mina**: en lugar de las 3 metas normales, toma la del **oro** y **4 al azar** de las otras 7, revuélvelas y ponlas boca abajo al final de la mina (como en el manual). Las 3 que sobran se guardan para la siguiente ronda."
+              ]
+            },
+            {
+              "t": "Cómo funciona",
+              "p": [
+                "Al llegar a una meta, la volteas y la pones en la red como siempre. Luego haces su efecto:",
+                "**Saco de oro:** tomas de inmediato 1 o 2 piezas de oro, según la carta.",
+                "**Dragón:** pagas de inmediato 1 pieza de oro, si tienes.",
+                "**Araña gigante:** la ronda termina ya y ganan los **saboteadores**.",
+                "Las otras metas son las de siempre: **rocas negras** (sin efecto) y el **oro** (termina la ronda, ganan los buscadores).",
+                "Si una carta nueva conecta el inicio con **2 metas** a la vez, volteas 1, haces su efecto y después volteas la otra (tú eliges el orden)."
+              ]
+            },
+            {
+              "t": "Qué cambia al jugar",
+              "p": [
+                "Llegar a una meta ya no es solo oro o roca: puede darte oro, quitártelo o **terminar la ronda a favor de los saboteadores** (la araña)."
+              ]
+            }
+          ],
+          "corta": "Dragón, araña, sacos de oro"
+        },
+        {
+          "t": "📦 Cofres del tesoro",
+          "nivel": "Media",
+          "frase": "Premios escondidos bajo algunos caminos: quien los destapa recibe un efecto sorpresa.",
+          "partes": [
+            {
+              "t": "➖ Quita del juego base",
+              "tipo": "quita",
+              "p": [
+                "**Nada.** El juego base queda completo."
+              ]
+            },
+            {
+              "t": "➕ Agrega",
+              "tipo": "agrega",
+              "fila": [
+                {
+                  "img": "cartas/dorso-caminos-cofre.webp",
+                  "pie": "Camino de cofre (dorso oscuro)",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/camino-cofre-t.webp",
+                  "pie": "Camino de cofre",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/cofre-pepita.webp",
+                  "pie": "Un cofre",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/cofre-mas-uno.webp",
+                  "pie": "Otro cofre",
+                  "marca": "si"
+                }
+              ],
+              "p": [
+                "Los **10 cofres** (dorso café) y los **7 caminos de cofre** (dorso oscuro, con un cofre en la esquina)."
+              ]
+            },
+            {
+              "t": "Prepara",
+              "p": [
+                "Al **armar la mina**: revuelve aparte los cofres y los caminos de cofre. Pon **4 cofres** donde quieras entre el inicio y las metas (no pegados entre sí) y tapa cada uno con un camino de cofre **boca abajo**.",
+                "Lo que sobra se guarda para la siguiente ronda."
+              ]
+            },
+            {
+              "t": "Cómo funciona",
+              "p": [
+                "Cuando conectas un camino de cofre boca abajo con la carta de inicio, lo levantas junto con el cofre que tapa.",
+                "Devuelves el camino a su lugar, **boca arriba**, y haces lo que dice el cofre (la lista está en la pestaña Cartas, filtro Minis)."
+              ]
+            },
+            {
+              "t": "Qué cambia al jugar",
+              "p": [
+                "Ir por caminos con cofres da premios (oro, cartas extra, mirar enanos…) pero también castigos. Vale la pena desviarse… a veces."
+              ]
+            }
+          ],
+          "corta": "Premios escondidos en la mina"
+        },
+        {
+          "t": "🚧 Peaje del túnel",
+          "nivel": "Difícil",
+          "frase": "Pones un enano en la punta de un túnel: quien quiera seguir por ahí te paga 1 de oro.",
+          "partes": [
+            {
+              "t": "➖ Quita del juego base",
+              "tipo": "quita",
+              "p": [
+                "**Nada.** El juego base queda completo."
+              ]
+            },
+            {
+              "t": "➕ Agrega",
+              "tipo": "agrega",
+              "fila": [
+                {
+                  "img": "cartas/peaje-enano-1.webp",
+                  "pie": "Enano del peaje",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/peaje-enano-2.webp",
+                  "pie": "Enano del peaje",
+                  "marca": "si"
+                },
+                {
+                  "img": "cartas/fichas-oro-marcadores.webp",
+                  "pie": "Oro y marcadores",
+                  "marca": "si"
+                }
+              ],
+              "p": [
+                "Los **2 enanos de cartón** (con su base), los **2 marcadores** hexagonales (verde y azul) y las **piezas de oro**.",
+                "Cada jugador empieza con **1 pieza de oro**."
+              ]
+            },
+            {
+              "t": "Prepara",
+              "p": [
+                "Los enanos y sus marcadores quedan **a un lado de la mesa** hasta que alguien los use."
+              ]
+            },
+            {
+              "t": "Cómo funciona",
+              "p": [
+                "En tu turno, **en lugar de** poner un camino o jugar una acción, puedes descartar 1 carta boca abajo para poner un enano en el **extremo abierto** de un camino (donde iría la siguiente carta).",
+                "Pones el **marcador** de ese enano frente a ti para saber que es tuyo.",
+                "Nadie puede poner cartas en ese lugar mientras el enano esté ahí.",
+                "Quien quiera poner un camino ahí te **paga 1 de oro**; entonces se quita el enano y su marcador (ya no se usa esa ronda). Otro jugador puede pagar por él.",
+                "Ese turno **no robas** carta: te quedas con una menos el resto de la ronda.",
+                "Cada enano se usa **una vez por ronda**. En la siguiente ronda vuelven a estar disponibles."
+              ]
+            },
+            {
+              "t": "Qué cambia al jugar",
+              "p": [
+                "Puedes ganar oro **aunque no llegues al tesoro**, cobrando peajes. Y el túnel se vuelve más caro para los demás."
+              ]
+            },
+            {
+              "t": "Dónde va el enano",
+              "p": [
+                "El enano **no va encima de una carta**: se para en un **espacio vacío** de la mesa, justo donde iría la siguiente carta de un camino (el \"extremo abierto\").",
+                "Ese espacio queda **cerrado**: nadie puede poner una carta ahí mientras el enano esté.",
+                "Para construir ahí, quien quiera paga **1 oro** al dueño del enano, **quita el enano** y pone su camino en ese espacio. Es decir, el camino **reemplaza** al enano."
+              ],
+              "mesa": {
+                "columnas": 8,
+                "filas": 1,
+                "piezas": [
+                  {
+                    "c": 1,
+                    "f": 1,
+                    "img": "cartas/camino-escalera.webp",
+                    "pie": "Inicio"
+                  },
+                  {
+                    "c": 2,
+                    "f": 1,
+                    "emoji": "A",
+                    "pie": "A"
+                  },
+                  {
+                    "c": 3,
+                    "f": 1,
+                    "emoji": "B",
+                    "pie": "B"
+                  },
+                  {
+                    "c": 4,
+                    "f": 1,
+                    "emoji": "🚧",
+                    "pie": "Enano del peaje en un espacio vacío"
+                  },
+                  {
+                    "c": 5,
+                    "f": 1,
+                    "vacio": true
+                  },
+                  {
+                    "c": 6,
+                    "f": 1,
+                    "vacio": true
+                  },
+                  {
+                    "c": 7,
+                    "f": 1,
+                    "vacio": true
+                  },
+                  {
+                    "c": 8,
+                    "f": 1,
+                    "emoji": "?",
+                    "pie": "Meta"
+                  }
+                ],
+                "pie": "El túnel llega hasta B; el enano espera en el espacio siguiente."
+              }
+            },
+            {
+              "t": "Dudas frecuentes",
+              "p": [
+                "**¿Quién pone el enano?** Cualquier jugador, en su turno: es su jugada (en vez de poner un camino o una acción). Gana el primero que lo use.",
+                "**¿Cuánto cuesta ponerlo?** No cuesta oro: cuesta **una carta**. Descartas 1 y ese turno no robas, así que sigues la ronda con una carta menos.",
+                "**¿Cuántos enanos hay por ronda?** Máximo **2**, porque la caja trae 2 y cada uno se usa una vez por ronda. Pueden ser de jugadores distintos o los dos del mismo.",
+                "**¿Puedo moverlo después?** No. Se queda en ese espacio hasta que alguien paga para construir ahí.",
+                "**¿Qué pasa cuando alguien paga?** Le da 1 oro al dueño del enano, el enano y su marcador **salen por el resto de la ronda** y en ese espacio se pone el camino.",
+                "**¿Y si nadie paga?** El enano se queda ahí toda la ronda. Los demás pueden cavar por otro camino sin pagar.",
+                "**¿Puedo ponerlo junto a la carta de inicio?** Sí, también es un extremo abierto, pero casi no sirve: el inicio tiene 4 salidas y se rodea fácil. Conviene esperar a que el túnel se angoste cerca de las metas.",
+                "**¿Puede pagar otro por mí?** Sí: puedes pedirle a otro jugador que pague el oro por ti.",
+                "**¿Cuándo vuelven los enanos?** En la ronda siguiente están los 2 disponibles otra vez. Desde la 2.ª ronda también se puede pagar con el oro ganado antes.",
+                "**¿Le conviene al saboteador?** Puede servirle: frena la construcción y le da oro aunque pierda la ronda. Pero le cuesta una carta, solo bloquea un extremo y hay máximo 2 por ronda."
+              ]
+            }
+          ],
+          "corta": "Cobra por dejar pasar"
+        },
+        {
+          "t": "Cartas especiales"
+        },
+        {
+          "t": "🏆 Cartas especiales del mundial",
+          "nivel": "Fácil a media",
+          "frase": "Cartas sueltas con un año (2016 a 2023): cada una agrega un efecto nuevo.",
+          "partes": [
+            {
+              "t": "➖ Quita del juego base",
+              "tipo": "quita",
+              "p": [
+                "Nada, salvo el **Enano codicioso**: reemplaza a un buscador entre las cartas de enano."
+              ]
+            },
+            {
+              "t": "➕ Agrega",
+              "tipo": "agrega",
+              "p": [
+                "Las cartas con un **año** en la esquina. Empieza con **una o dos** (por ejemplo Cambio de sentido o Explorador)."
+              ]
+            },
+            {
+              "t": "Prepara",
+              "p": [
+                "Al **armar el mazo**: se mezclan con los caminos y acciones y se roban como cualquier carta.",
+                "El **Enano codicioso** es distinto: reemplaza a un buscador entre las cartas de enano."
+              ]
+            },
+            {
+              "t": "Las cartas",
+              "cartas": [
+                {
+                  "nombre": "Enano codicioso (2016)",
+                  "texto": "Solo con la base. Al preparar, cambia **1 buscador** por el Enano codicioso y reparte los enanos como siempre. Ganas la ronda **solo si tú** creaste la conexión de la carta de inicio al oro: recibes **4 pepitas**. Si no, te quedas sin nada esa ronda. La segunda carta solo se usa en la variante de torneo (más abajo).",
+                  "img": "cartas/especial-enano-codicioso.webp",
+                  "emoji": "🏆"
+                },
+                {
+                  "nombre": "Cambio de metas (2017)",
+                  "texto": "Eliges 2 metas boca abajo y las tomas **sin ver su frente**. Decides si las cambias de sitio o no, y las vuelves a poner.",
+                  "img": "cartas/especial-2017-cambio-metas.webp",
+                  "emoji": "🏆"
+                },
+                {
+                  "nombre": "Tesoro hallado (2018)",
+                  "texto": "En vez de robar del mazo, toma las **5 cartas de arriba del descarte**, míralas, quédate con **1** y devuelve el resto al descarte, boca abajo. Si hay menos de 5, toma las que haya y escoge 1.",
+                  "img": "cartas/especial-2018-tesoro-hallado.webp",
+                  "emoji": "🏆"
+                },
+                {
+                  "nombre": "Veto (2019)",
+                  "texto": "Se juega durante el turno de **otro** jugador, como reacción a lo que acaba de jugar. Quitas su carta de camino o de acción antes de que haga efecto, y la mandas al descarte junto con el Veto. Luego el otro jugador roba una carta del mazo (termina su turno) y después robas tú.",
+                  "img": "cartas/especial-2019-veto.webp",
+                  "emoji": "🏆"
+                },
+                {
+                  "nombre": "Cambio de sentido (2020)",
+                  "texto": "Desde ya, el orden de turno se **invierte** el resto de la ronda. Si iban a la izquierda, ahora a la derecha, y al revés. En la base, el nuevo sentido también cuenta al repartir las cartas de oro.",
+                  "img": "cartas/especial-2020-cambio-sentido.webp",
+                  "emoji": "🏆"
+                },
+                {
+                  "nombre": "Maestro artesano (2021)",
+                  "texto": "Es una reparación con **3 símbolos**: quita **1** sabotaje (pico roto, carretilla rota o linterna rota). El sabotaje quitado y el Maestro van al descarte.",
+                  "img": "cartas/especial-2021-maestro-artesano.webp",
+                  "emoji": "🏆"
+                },
+                {
+                  "nombre": "Explorador (2022)",
+                  "texto": "Juegas **2 cartas de camino** seguidas en este turno, con las reglas de siempre. Al final del turno robas **2 cartas**, así que quedas con **1 carta menos** el resto de la ronda.",
+                  "img": "cartas/especial-2022-explorador.webp",
+                  "emoji": "🏆"
+                },
+                {
+                  "nombre": "Desvío (2023)",
+                  "texto": "Mueves la **última carta de camino** jugada a una **nueva posición** de la red, según las reglas de siempre.",
+                  "img": "cartas/especial-2023-desvio.webp",
+                  "emoji": "🏆"
+                }
+              ]
+            },
+            {
+              "t": "Cartas sin explicar",
+              "p": [
+                "Las cartas **2024**, **2025**, la de la **bombilla** y las del **laurel 10** no vienen en el manual: déjalas en la caja hasta saber qué hacen."
+              ],
+              "fila": [
+                {
+                  "img": "cartas/especial-2024.webp",
+                  "pie": "2024"
+                },
+                {
+                  "img": "cartas/especial-2025.webp",
+                  "pie": "2025"
+                },
+                {
+                  "img": "cartas/especial-promo-bombilla.webp",
+                  "pie": "Bombilla"
+                },
+                {
+                  "img": "cartas/aniversario-10-pepitas.webp",
+                  "pie": "Laurel 10"
+                }
+              ]
+            }
+          ],
+          "corta": "Cartas con año, de los campeonatos"
+        },
+        {
+          "t": "Variantes"
+        },
+        {
+          "t": "🔧 Enano saboteado",
+          "nivel": "Fácil · ideal con 3 o 4",
+          "frase": "Una regla extra sin piezas: si te rompieron una herramienta, no cobras oro.",
+          "partes": [
+            {
+              "t": "Cómo funciona",
+              "p": [
+                "Si **ganan los buscadores**, quien tenga **un sabotaje frente a él** al terminar la ronda **no recibe oro**.",
+                "Igual se sacan tantas cartas de oro como buscadores hubo y se reparten como siempre, **saltando a los saboteados**: algunos reciben más de una.",
+                "Si **todos** los buscadores tienen sabotajes, nadie cobra esa ronda."
+              ]
+            },
+            {
+              "t": "Qué cambia al jugar",
+              "p": [
+                "Los sabotajes duelen más y reparar se vuelve importante. Sirve con pocos jugadores, cuando puede no haber saboteador."
+              ]
+            }
+          ],
+          "corta": "Para 3 o 4 jugadores"
+        },
+        {
+          "t": "🏅 Variante de torneo",
+          "nivel": "Difícil · 5 a 9",
+          "frase": "Las reglas de los campeonatos: con Enanos codiciosos y oro en fichas.",
+          "partes": [
+            {
+              "t": "Qué se usa",
+              "p": [
+                "Se usa en los torneos oficiales. Con la base, las **2 cartas de Enano codicioso** y las piezas de oro de **Saboteur 2** (en vez de cartas de oro)."
+              ]
+            },
+            {
+              "t": "Enanos por ronda",
+              "reparto": {
+                "columnas": [
+                  "🕵️ Saboteadores",
+                  "⛏️ Buscadores",
+                  "🤑 Codiciosos"
+                ],
+                "filas": [
+                  [
+                    "5",
+                    "1",
+                    "3",
+                    "1"
+                  ],
+                  [
+                    "6",
+                    "2",
+                    "3",
+                    "1"
+                  ],
+                  [
+                    "7",
+                    "2",
+                    "3",
+                    "2"
+                  ],
+                  [
+                    "8",
+                    "3",
+                    "3",
+                    "2"
+                  ],
+                  [
+                    "9",
+                    "3",
+                    "4",
+                    "2"
+                  ]
+                ]
+              }
+            },
+            {
+              "t": "Preparación",
+              "p": [
+                "como siempre, y además robas **1 carta de camino al azar** y la pones **boca arriba** justo en el medio entre la carta de inicio y la meta del centro. Luego revuelves caminos y acciones para formar el mazo."
+              ]
+            },
+            {
+              "t": "Mano",
+              "reparto": {
+                "columnas": [
+                  "Cartas a cada uno"
+                ],
+                "filas": [
+                  [
+                    "5",
+                    "6"
+                  ],
+                  [
+                    "6 o 7",
+                    "5"
+                  ],
+                  [
+                    "8 o 9",
+                    "4"
+                  ]
+                ]
+              }
+            },
+            {
+              "t": "Oro (piezas, no cartas)",
+              "p": [
+                "Si ganan los buscadores, el que llegó al oro y terminó la ronda recibe **3** y los demás buscadores **2** cada uno.",
+                "Si gana un **Enano codicioso** (debe ser quien creó la conexión entre el inicio y el oro), recibe **4** y todos los demás **nada**.",
+                "Si ganan los saboteadores, cada uno recibe **3**. Excepción: con 5 jugadores hay un solo saboteador y recibe **4**."
+              ]
+            }
+          ],
+          "corta": "Como en los campeonatos"
+        }
+      ],
+      "submenu": true
+    }
+  ],
+  "solo_pestanas": true,
+  "cartas_reales": true
+}

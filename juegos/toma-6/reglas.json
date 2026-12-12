@@ -1,0 +1,564 @@
+{
+  "jugadores": "2 a 12",
+  "duracion": "45 min",
+  "necesitas": "las 104 cartas numeradas y la libreta para anotar. Las cartas especiales solo se usan en las Variantes.",
+  "solo_pestanas": true,
+  "pestanas": [
+    {
+      "id": "como-jugar",
+      "nombre": "Cómo jugar",
+      "secciones": [
+        {
+          "t": "La idea en 10 segundos",
+          "p": [
+            "Todos ponen cartas en **4 filas** a la vez. Quien pone la **6.ª carta** de una fila se lleva las otras 5.",
+            "Cada **cabeza de toro** 🐮 de las cartas que te llevas es un punto **en contra**. Gana quien tenga **menos**."
+          ]
+        },
+        {
+          "n": 1,
+          "t": "Reparte",
+          "p": [
+            "Revuelve las **104 cartas** y reparte según el cuadro. Cada uno mira las suyas sin mostrarlas."
+          ],
+          "reparto": {
+            "columnas": [
+              "Cartas a cada uno"
+            ],
+            "filas": [
+              [
+                "2 a 10",
+                "10"
+              ],
+              [
+                "11",
+                "9"
+              ],
+              [
+                "12",
+                "8"
+              ]
+            ],
+            "nota": "🏠 **11 y 12** son regla de la casa (el manual llega a 10). Siempre quedan **4 cartas** para empezar las filas. La ronda dura tantos turnos como cartas en la mano."
+          }
+        },
+        {
+          "n": 2,
+          "t": "Arma las 4 filas",
+          "imagen": "dibujos/mesa-inicio.svg",
+          "imagen_texto": "Cuatro cartas boca arriba en columna: 12, 37, 43 y 58, cada una con cinco puestos a la derecha; el sexto marcado en rojo",
+          "p": [
+            "Pon **4 cartas boca arriba**, una debajo de otra: cada una **empieza una fila**.",
+            "Cada fila admite **5 cartas** contando la primera. El puesto **6** (en rojo) es el que se lleva la fila.",
+            "El resto del mazo se aparta: no se usa hasta la siguiente ronda."
+          ]
+        },
+        {
+          "n": 3,
+          "t": "Todos eligen a la vez",
+          "p": [
+            "Cada uno escoge **una carta** y la pone **boca abajo** frente a sí.",
+            "Cuando todos tienen la suya, **se voltean juntas**.",
+            "Se colocan en las filas de la **más baja a la más alta**: primero el que jugó la más baja, luego el siguiente, y así."
+          ]
+        },
+        {
+          "n": 4,
+          "t": "¿En qué fila va?",
+          "p": [
+            "Dos reglas, y no hay que decidir nada: la fila sale sola.",
+            "**Siempre de menor a mayor:** tu carta solo va detrás de una carta **más baja** que ella.",
+            "**La diferencia más pequeña:** de las filas donde cabe, va a la que termina en el número **más cercano**.",
+            "**Ejemplo del manual:** las filas empiezan en 12, 37, 43 y 58 y se juegan 14, 15, 44 y 61. El 14 va primero, detrás del 12; el 15 detrás del 14; el 44 cabe detrás del 12, del 15 o del 43, pero el 43 está más cerca; el 61 va detrás del 58."
+          ],
+          "imagen": "dibujos/ejemplo-colocar.svg",
+          "imagen_texto": "Las filas después del ejemplo: 12 14 15, 37, 43 44 y 58 61; las cartas nuevas con borde dorado"
+        },
+        {
+          "n": 5,
+          "t": "¡Fila llena: te la llevas!",
+          "imagen": "dibujos/fila-llena.svg",
+          "imagen_texto": "Una fila de cinco cartas (12, 14, 15, 21, 26) a la que llega el 30 en el sexto puesto; después, el 30 solo empieza la fila",
+          "p": [
+            "Si tu carta sería la **6.ª** de su fila, te llevas las **5 cartas** de esa fila.",
+            "Van **boca abajo** a tu montón de castigo (nunca a tu mano) y **tu carta empieza la fila**.",
+            "Las cartas que se juegan después ya ven la fila nueva: en el manual, un 36 se pone justo detrás de ese 30."
+          ]
+        },
+        {
+          "n": 6,
+          "t": "Carta más baja que todas",
+          "imagen": "dibujos/carta-baja.svg",
+          "imagen_texto": "Cuatro filas con sus cabezas a la derecha (5, 2, 8 y 3); la fila 2, la de menos cabezas, resaltada en verde",
+          "p": [
+            "Si tu carta es **menor** que la última de todas las filas, no cabe en ninguna.",
+            "Entonces **eliges una fila**, te la llevas y tu carta la empieza.",
+            "Casi siempre conviene la de **menos cabezas**: en el dibujo, con un 3 te llevas la fila 2 (solo 2 🐮)."
+          ]
+        },
+        {
+          "n": 7,
+          "t": "Las cabezas son los puntos",
+          "fila": [
+            {
+              "img": "dibujos/carta-7.svg",
+              "pie": "**1** 🐮 sin color"
+            },
+            {
+              "img": "dibujos/carta-15.svg",
+              "pie": "**2** 🐮 azul: terminan en 5"
+            },
+            {
+              "img": "dibujos/carta-20.svg",
+              "pie": "**3** 🐮 verde: decenas"
+            },
+            {
+              "img": "dibujos/carta-33.svg",
+              "pie": "**5** 🐮 rojo: dobles (11, 22…)"
+            },
+            {
+              "img": "dibujos/carta-55.svg",
+              "pie": "**7** 🐮 amarillo: el 55"
+            }
+          ],
+          "p": [
+            "Cada carta trae sus cabezas arriba y abajo, y el **color del centro** avisa cuántas son: así se ven de lejos las peligrosas.",
+            "El **55** es doble y termina en 5: por eso tiene **7**."
+          ]
+        },
+        {
+          "n": 8,
+          "t": "Fin de la ronda y de la partida",
+          "p": [
+            "La ronda termina cuando todos jugaron **todas sus cartas** (el paso 3 se repite una vez por cada carta de la mano; mira el cuadro del paso 1).",
+            "Cada uno cuenta las cabezas de su montón y se anotan en la **libreta**. Se reparte de nuevo.",
+            "La partida termina cuando alguien llega a **66 puntos o más**. Gana quien tenga **menos** (si empatan, comparten la victoria).",
+            "También se puede jugar a otro número de puntos o de rondas, si lo acuerdan antes."
+          ]
+        },
+        {
+          "t": "Trampas que pone el manual",
+          "imagen": "dibujos/trampa-45.svg",
+          "imagen_texto": "La fila 4 tiene cinco cartas, de 35 a 42; el 45 cae en su sexto puesto",
+          "p": [
+            "**El 45:** creías que iba detrás del 41 (fila 3), pero el **42** está más cerca: va a la fila 4, es la 6.ª carta y te la llevas toda.",
+            "**El 62:** iba tranquilo detrás del 61… pero otro jugó un **29**, más bajo que todas, y se llevó esa fila. Tu 62 termina detrás del 42, como 6.ª carta (dibujo de abajo).",
+            "Mira siempre **qué cartas pueden jugar los demás** antes que la tuya."
+          ]
+        },
+        {
+          "t": "El 62, después del 29",
+          "imagen": "dibujos/trampa-62.svg",
+          "imagen_texto": "El 29 ya empezó la fila 1; el 62 cae en el sexto puesto de la fila 4",
+          "p": [
+            "El 29 dejó la fila 1 empezando en 29, así que el número más cercano por debajo del 62 es el **42**, en una fila llena."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practica",
+      "nombre": "Practica",
+      "modulo": "practica.js"
+    },
+    {
+      "id": "cartas",
+      "nombre": "Cartas",
+      "secciones": [
+        {
+          "t": "🐮 Las 104 cartas numeradas",
+          "cartas": [
+            {
+              "img": "dibujos/carta-7.svg",
+              "nombre": "Una cabeza",
+              "cant": "76 cartas",
+              "texto": "**Sin color** en el centro. Todas las que no son de los otros grupos: las más tranquilas."
+            },
+            {
+              "img": "dibujos/carta-15.svg",
+              "nombre": "Dos cabezas",
+              "cant": "9 cartas",
+              "texto": "Centro **azul**. Las que **terminan en 5**: 5, 15, 25… 95 (menos el 55)."
+            },
+            {
+              "img": "dibujos/carta-20.svg",
+              "nombre": "Tres cabezas",
+              "cant": "10 cartas",
+              "texto": "Centro **verde**. Las **decenas**: 10, 20, 30… 100."
+            },
+            {
+              "img": "dibujos/carta-33.svg",
+              "nombre": "Cinco cabezas",
+              "cant": "8 cartas",
+              "texto": "Centro **rojo**. Los **dobles**, dos cifras iguales: 11, 22, 33, 44, 66, 77, 88 y **99**. Por eso el 99 es rojo: es un doble."
+            },
+            {
+              "img": "dibujos/carta-55.svg",
+              "nombre": "Siete cabezas",
+              "cant": "1 carta",
+              "texto": "Centro **amarillo**. El **55**: doble y terminado en 5. La peor de todas."
+            }
+          ],
+          "p": [
+            "Así son las de verdad: el número en las esquinas, las **cabezas** arriba y abajo y el **color del centro** dice cuántas vale: sin color **1**, azul **2**, verde **3**, rojo **5** y amarillo **7** (solo el 55).",
+            "Los dibujos de esta app usan esos mismos colores. En total el mazo tiene **171 cabezas**."
+          ],
+          "fila": [
+            {
+              "img": "cartas/numero-101.webp",
+              "pie": "**101**: sin panel, 1 🐮"
+            },
+            {
+              "img": "cartas/numero-95.webp",
+              "pie": "**95**: panel azul, 2 🐮"
+            }
+          ]
+        },
+        {
+          "t": "⭐ Cartas de fans (13)",
+          "cartas": [
+            {
+              "nombre": "Par / Impar",
+              "cant": "1",
+              "texto": "En su fila solo entran cartas **pares** o **impares**: el lado «2 4 6» es el par. Ver Variantes.",
+              "img": "cartas/fans-par.webp"
+            },
+            {
+              "nombre": "Escalar la montaña",
+              "cant": "1",
+              "texto": "En su fila las cartas van **de mayor a menor**. Las flechas de arriba dicen hacia dónde se mueve. Ver Variantes.",
+              "img": "cartas/fans-montana.webp"
+            },
+            {
+              "nombre": "La vaca saltarina",
+              "cant": "1",
+              "texto": "Ocupa un puesto al final de una fila y **salta** a otra cada vez que alguien juega en la suya. Ver Variantes.",
+              "img": "cartas/fans-vaca.webp"
+            },
+            {
+              "nombre": "Dedos al revés",
+              "cant": "10",
+              "texto": "Una por jugador: **una vez** en la partida volteas los dígitos de tu carta (31 → 13). Ver Variantes.",
+              "img": "cartas/fans-dedos.webp"
+            }
+          ]
+        },
+        {
+          "t": "🦬 Cartas de Vence al Búfalo (16, dos de cada una)",
+          "cartas": [
+            {
+              "nombre": "Toma 7",
+              "cant": "2",
+              "texto": "La fila elegida se lleva con la **7.ª** carta en vez de la 6.ª.",
+              "img": "cartas/bufalo-toma-7.webp"
+            },
+            {
+              "nombre": "Alto",
+              "cant": "2",
+              "texto": "**Bloquea** una fila: nadie pone, quita ni se la lleva hasta que el equipo la libere.",
+              "img": "cartas/bufalo-alto.webp"
+            },
+            {
+              "nombre": "Cambia",
+              "cant": "2",
+              "texto": "Un compañero **recoge** la carta que jugó y pone otra de su mano.",
+              "img": "cartas/bufalo-cambia.webp"
+            },
+            {
+              "nombre": "Mete",
+              "cant": "2",
+              "texto": "Tu carta puede ir **entre dos cartas** o al principio de cualquier fila (en orden).",
+              "img": "cartas/bufalo-mete.webp"
+            },
+            {
+              "nombre": "Empuja",
+              "cant": "2",
+              "texto": "**Mueve** una carta que ya está en la mesa a otra fila, antes de poner la tuya.",
+              "img": "cartas/bufalo-empuja.webp"
+            },
+            {
+              "nombre": "Primera carta",
+              "cant": "2",
+              "texto": "Eliges qué carta jugada se pone **primero**, sea cual sea su número.",
+              "img": "cartas/bufalo-primera.webp"
+            },
+            {
+              "nombre": "Última carta",
+              "cant": "2",
+              "texto": "Eliges qué carta jugada se pone **de última**.",
+              "img": "cartas/bufalo-ultima.webp"
+            },
+            {
+              "nombre": "Ordena",
+              "cant": "2",
+              "texto": "Decides **el orden** en que se ponen todas las cartas jugadas.",
+              "img": "cartas/bufalo-ordena.webp"
+            },
+            {
+              "img": "cartas/hoja-bufalo.webp",
+              "nombre": "Hoja del búfalo",
+              "cant": "1",
+              "texto": "En el lado **azul** van las **10 cartas del búfalo** boca abajo; en el **amarillo**, su **montón de castigo**."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "variantes",
+      "nombre": "Variantes",
+      "secciones": [
+        {
+          "t": "⚠️ Una variante a la vez",
+          "p": [
+            "Todas usan las reglas de **Cómo jugar** y cambian solo lo que se dice aquí.",
+            "**El juego no está pensado para jugar todo junto.** El manual recomienda agregar las cartas de fans (Par/Impar, Montaña, Vaca, Dedos al revés) **de a una** al juego base, sin combinarlas (pág. 10).",
+            "Si quieren combinar varias, el manual no dice qué pasa cuando chocan (por ejemplo, la Montaña y Par/Impar en la misma fila): **acuerden antes una regla de la casa**.",
+            "**Vence al Búfalo** es aparte: se juega en equipo y con sus propias cartas especiales, no con las de fans. Ahí sí se pueden usar **varias especiales en la misma ronda** (de las dos boca arriba).",
+            "En la **Practica** pasa lo mismo: se elige una sola variante, y en los Retos del Búfalo se usa una especial por reto."
+          ]
+        },
+        {
+          "plegable": true,
+          "t": "🎯 Profesional",
+          "frase": "2 a 6 · sabes qué cartas están en juego",
+          "p": [
+            "**Pocas cartas:** usa solo de la **1** hasta **jugadores × 10 + 4** (mira el cuadro). Las demás se guardan.",
+            "**Escoges tus 10:** pon esas cartas boca arriba en la mesa y, por turnos, cada uno toma **una** hasta tener 10.",
+            "Sobran **4 cartas**: con ellas se empiezan las filas. De ahí en adelante se juega normal."
+          ],
+          "reparto": {
+            "columnas": [
+              "Cartas en juego"
+            ],
+            "filas": [
+              [
+                "2",
+                "del 1 al 24"
+              ],
+              [
+                "3",
+                "del 1 al 34"
+              ],
+              [
+                "4",
+                "del 1 al 44"
+              ],
+              [
+                "5",
+                "del 1 al 54"
+              ],
+              [
+                "6",
+                "del 1 al 64"
+              ]
+            ]
+          }
+        },
+        {
+          "plegable": true,
+          "t": "⚖️ Par / Impar",
+          "frase": "Carta de fans · una fila solo admite pares o impares",
+          "p": [
+            "**Preparación:** pon la carta a la **izquierda** de la fila que empieza con la carta **más baja**. Si esa carta es par, muestra el lado «par»; si es impar, el lado «impar».",
+            "**Al jugar:** en la fila marcada solo entran cartas **pares** o **impares**, según el lado. Si tu carta no puede ir ahí, busca la fila más cercana entre las demás.",
+            "**Cuando alguien se lleva cualquier fila:** la carta especial se mueve a **otra** de las tres filas (puede ser la recién empezada): a la que **termina** en el número más bajo, y se voltea según si ese número es par o impar.",
+            "La carta especial **no cuenta** como carta de la fila: la fila se sigue llevando con la 6.ª carta numerada.",
+            "**Ejemplo del manual:** el 90 iría detrás del 85, pero esa fila es «impar»: va detrás del 52, es la 6.ª y se la lleva. Luego la especial pasa a la fila que termina en 31 (la más baja) y muestra «impar»."
+          ],
+          "fila": [
+            {
+              "img": "cartas/fans-par.webp",
+              "pie": "Lado **par** (2 4 6)"
+            }
+          ]
+        },
+        {
+          "plegable": true,
+          "t": "⛰️ Escalar la montaña",
+          "frase": "Carta de fans · una fila va de mayor a menor",
+          "p": [
+            "**Preparación:** pon la carta a la izquierda de la **4.ª fila**, con las flechas hacia **arriba**.",
+            "**Al jugar:** en la fila marcada las cartas van **de mayor a menor**: tu carta solo entra si es **más baja** que la última. En las otras filas, todo normal.",
+            "La regla de la **diferencia más pequeña** sigue valiendo entre todas las filas. Si empata la fila de la montaña con otra, gana la de la montaña.",
+            "**Cuando alguien se lleva cualquier fila:** la carta pasa a la **siguiente fila** en la dirección de las flechas. Al llegar a la de arriba (o la de abajo) se voltea y empieza a bajar (o subir).",
+            "No cuenta como carta de la fila.",
+            "**Ejemplo del manual:** el 21 iría detrás del 12, pero la fila de la montaña termina en 26 y 26 − 21 = 5 es menos que 9: va ahí, es la 6.ª y se la lleva. La montaña sube a la 3.ª fila."
+          ],
+          "fila": [
+            {
+              "img": "cartas/fans-montana.webp",
+              "pie": "Flechas hacia **arriba**"
+            }
+          ]
+        },
+        {
+          "plegable": true,
+          "t": "🐄 La vaca saltarina",
+          "frase": "Carta de fans · ocupa un puesto y salta de fila",
+          "p": [
+            "**Preparación:** pon la vaca a la **derecha** de la carta más baja de las cuatro que empiezan las filas.",
+            "La vaca **no tiene número**: en su fila manda la carta que está a su izquierda.",
+            "**Al poner una carta en la fila de la vaca**, la vaca salta a otra de las tres filas: a la que **termina** en el número más bajo. Siempre queda de última.",
+            "La vaca **ocupa un puesto**: con ella, la fila está llena con **4 cartas numeradas**.",
+            "**Si te llevas la fila de la vaca**, guardas las numeradas (no la vaca) y la vaca salta como se dijo. Si al saltar deja **6 cartas** en otra fila, ¡también te llevas esa! (la carta más alta de esa fila la empieza). Puedes llevarte varias filas en un mismo turno.",
+            "**Ejemplo del manual:** el 43 iría detrás del 13, donde está la vaca: es la 6.ª carta y se lleva esa fila. Luego la vaca salta a la fila que termina en 53, la más baja de las otras (78, 104 y 53)."
+          ],
+          "fila": [
+            {
+              "img": "cartas/fans-vaca.webp",
+              "pie": "La vaca"
+            }
+          ]
+        },
+        {
+          "plegable": true,
+          "t": "🔄 Dedos al revés",
+          "frase": "Carta de fans · una vez, tu carta vale al revés",
+          "p": [
+            "**Preparación:** además de sus 10 cartas, cada uno recibe **una** carta «Dedos al revés». Las sobrantes se guardan.",
+            "**Una vez por partida** la juegas junto a tu carta numerada para **voltear sus dígitos**: un 31 vale 13, un 90 vale 09. Los de tres cifras (100 a 104) **no** se voltean.",
+            "La carta se ordena y se coloca con su valor **volteado**; ya puesta en la fila, recupera su valor normal. La especial sale del juego.",
+            "Si dos cartas quedan con el mismo número por el volteo, va primero la de quien usó «Dedos al revés».",
+            "Si no la usaste, al final se devuelve a la caja.",
+            "**Ejemplo del manual:** el 24 tendría que ir a una fila llena; volteado vale **42** y va a otra fila sin llevarse nada."
+          ],
+          "fila": [
+            {
+              "img": "cartas/fans-dedos.webp",
+              "pie": "Dedos al revés"
+            }
+          ]
+        },
+        {
+          "plegable": true,
+          "t": "🦬 Vence al Búfalo (cooperativo)",
+          "frase": "1 a 6 · todos juntos contra el búfalo",
+          "p": [
+            "Todos juegan **en equipo** contra el búfalo, que pone una carta por ronda como un jugador más. Ganan si al final tienen **menos cabezas** que él."
+          ],
+          "partes": [
+            {
+              "t": "Preparación",
+              "p": [
+                "Pon la **hoja del búfalo** a mano. Reparte **10 cartas** a cada jugador y **10 boca abajo** al búfalo, en el lado azul de su hoja. Nadie mira las del búfalo.",
+                "Arma las **4 filas** como siempre.",
+                "Cartas especiales según los jugadores (mira el cuadro). Las demás se guardan sin mirarlas.",
+                "Pon el mazo de especiales encima de las filas y voltea **dos**: esas son las que pueden usar."
+              ],
+              "fila": [
+                {
+                  "img": "cartas/hoja-bufalo.webp",
+                  "pie": "Hoja del búfalo"
+                }
+              ],
+              "reparto": {
+                "columnas": [
+                  "Cartas especiales"
+                ],
+                "filas": [
+                  [
+                    "1",
+                    "ninguna"
+                  ],
+                  [
+                    "2",
+                    "2"
+                  ],
+                  [
+                    "3",
+                    "4"
+                  ],
+                  [
+                    "4",
+                    "por confirmar (pág. 18)"
+                  ],
+                  [
+                    "5",
+                    "por confirmar (pág. 18)"
+                  ],
+                  [
+                    "6",
+                    "16"
+                  ]
+                ]
+              }
+            },
+            {
+              "t": "Cada ronda",
+              "p": [
+                "Cada uno pone su carta boca abajo; cuando todos la tienen, se voltean y también **la de arriba del búfalo**. Se colocan de menor a mayor, como siempre.",
+                "Las filas que se lleva el equipo van a **un montón común**; las del búfalo, al lado amarillo de su hoja. Pueden mirar su montón cuando quieran; el del búfalo, no.",
+                "**Carta baja del búfalo:** se lleva siempre la fila con **menos cabezas**; si empatan, la que termina en el número más alto."
+              ]
+            },
+            {
+              "t": "Las cartas especiales",
+              "p": [
+                "Solo sirven las **dos boca arriba**. Al usar una, se voltea otra del mazo; si se acaba, no hay más.",
+                "Se pueden usar **cuando quieran** antes de poner la primera carta, o antes de que le toque a cierto jugador (o al búfalo). Varias en una misma ronda, pero son pocas: decidan en equipo.",
+                "**Toma 7:** a la izquierda de una fila; esa fila se lleva con la 7.ª carta. Quien se la lleva, se lleva las 6 y la especial sale del juego.",
+                "**Alto:** a la izquierda de una fila; queda **bloqueada** (nadie pone, mete, empuja ni se la lleva) hasta que el equipo decida quitar la especial, que sale del juego. Mientras tanto, las cartas van a las otras filas.",
+                "**Cambia:** un compañero recoge la carta que acaba de jugar y pone otra de su mano, que se coloca **de inmediato** en su fila. No sirve con la carta del búfalo.",
+                "**Mete:** una de tus cartas no va al final de su fila: la pones en cualquier fila **entre dos cartas** o al principio, en orden. Si la fila ya estaba llena, te la llevas y su última carta la empieza. No sirve con la del búfalo.",
+                "**Empuja:** antes de poner una tuya, mueves una carta que ya está en la mesa a otra fila (entre dos cartas, al principio o al final, en orden). Si llega a una fila llena, esa fila se lleva y su última carta la empieza. Si dejas una fila vacía, la siguiente carta jugada va ahí.",
+                "**Primera carta:** eliges qué carta jugada se pone primero. Con dos en la misma ronda, eliges la primera y la segunda. No sirve con la del búfalo.",
+                "**Última carta:** eliges cuál se pone de última. Con dos, la última y la penúltima. No sirve con la del búfalo.",
+                "**Ordena:** decides el orden en que se ponen **todas** las cartas jugadas."
+              ],
+              "fila": [
+                {
+                  "img": "cartas/bufalo-toma-7.webp",
+                  "pie": "Toma 7"
+                },
+                {
+                  "img": "cartas/bufalo-alto.webp",
+                  "pie": "Alto"
+                },
+                {
+                  "img": "cartas/bufalo-cambia.webp",
+                  "pie": "Cambia"
+                },
+                {
+                  "img": "cartas/bufalo-mete.webp",
+                  "pie": "Mete"
+                },
+                {
+                  "img": "cartas/bufalo-empuja.webp",
+                  "pie": "Empuja"
+                },
+                {
+                  "img": "cartas/bufalo-primera.webp",
+                  "pie": "Primera carta"
+                },
+                {
+                  "img": "cartas/bufalo-ultima.webp",
+                  "pie": "Última carta"
+                },
+                {
+                  "img": "cartas/bufalo-ordena.webp",
+                  "pie": "Ordena"
+                }
+              ]
+            },
+            {
+              "t": "Qué se puede hablar",
+              "p": [
+                "Cada uno guarda su mano en **secreto**: no se dice qué carta quieres jugar ni qué números te quedan.",
+                "Solo **después de voltear** se puede hablar de cómo ponerlas y de qué especiales usar."
+              ]
+            },
+            {
+              "t": "Quién gana",
+              "p": [
+                "Se acaba cuando jugaron todas las cartas de la mano. Cuenten las cabezas del montón del equipo y las del búfalo.",
+                "Si tienen **menos** que el búfalo, ¡ganaron! Si no, la revancha.",
+                "**Con 1 o 2 jugadores**, sus cabezas cuentan **doble**. Solo, no hay cartas especiales."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

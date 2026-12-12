@@ -1,0 +1,314 @@
+/* Practica la mina (spec 053) */
+.mina-cuenta { margin: 0 0 8px; font-size: .9rem; color: #e6defa; }
+.mina-tablero { display: grid; grid-template-columns: repeat(var(--columnas), minmax(0, 1fr)); gap: 2px; padding: 6px; border-radius: 12px; background: #1d1838; }
+.mina-celda { aspect-ratio: 5 / 7; border-radius: 4px; }
+.mina-celda--valida { outline: 2px solid #5fd08a; outline-offset: -1px; background: rgba(95, 208, 138, .18); }
+.mina-hueco, .mina-carta { display: grid; place-items: center; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 4px; overflow: hidden; background: transparent; color: #fff; font-weight: 800; }
+.mina-hueco { border: 1px dashed rgba(255, 255, 255, .12); }
+.mina-carta img, .mina-svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mina-meta { background: repeating-linear-gradient(45deg, #6b4a2b, #6b4a2b 4px, #7d5734 4px, #7d5734 8px); font-size: 1rem; }
+.mina-aviso { min-height: 2.6em; margin: 10px 0; line-height: 1.35; font-size: .95rem; color: #e6defa; }
+.mina-aviso b { color: var(--oro-claro); }
+.mina-mano { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; }
+.mina-mano-carta { display: grid; justify-items: center; gap: 4px; width: 54px; padding: 3px; border: 2px solid transparent; border-radius: 10px; background: var(--noche); color: #e6defa; }
+.mina-mano-carta img, .mina-mano-carta .mina-svg { width: 44px; height: 62px; object-fit: cover; border-radius: 4px; }
+.mina-mano-carta small { font-size: .66rem; line-height: 1.1; }
+.mina-mano-carta--elegida { border-color: var(--oro); transform: translateY(-4px); }
+.mina-botones { display: flex; justify-content: center; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.mina-botones button:disabled { opacity: .4; }
+.mina-fin { display: grid; gap: 10px; justify-items: center; text-align: center; }
+.mina-fin p { margin: 0; font-size: 1.05rem; }
+/* Spec 067: modos de Saboteur 2 */
+.mina-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.mina-chips .chip { height: 32px; padding: 0 10px; font-size: .82rem; }
+.mina-etiqueta { align-self: center; font-size: .85rem; color: #cfc4ef; }
+.mina-modo-ayuda, .mina-quehace { margin: 0 0 10px; font-size: .9rem; line-height: 1.4; color: #e6defa; }
+.mina-quehace { padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, .06); }
+.mina-modo-ayuda b, .mina-quehace b, .mina-gana b { color: var(--oro-claro); }
+.mina-gana { width: 100%; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, .06); text-align: left; }
+.mina-gana h4 { margin: 0 0 6px; color: var(--oro-claro); }
+.mina-gana p { margin: 0 0 6px; font-size: .92rem; line-height: 1.4; }
+.mina-pregunta { font-weight: 700; }
+.mina-nota { color: #cfc4ef; font-size: .82rem !important; }
+/* Spec 068: postal y peaje */
+.mina-postal { background-size: 200% 100%; background-repeat: no-repeat; border-radius: 3px; }
+.mina-enano { position: relative; background: #3a2f62; }
+.mina-enano img { object-fit: contain !important; }
+.mina-enano--tu { box-shadow: inset 0 0 0 2px #2e9d55; }
+.mina-enano--rival { box-shadow: inset 0 0 0 2px #2f6fd6; }
+.mina-tu-enano { margin: 0 0 8px; padding: 6px 10px; border-radius: 10px; background: rgba(240, 190, 90, .14); font-size: .9rem; }
+.mina-tu-enano b { color: var(--oro-claro); }
+/* Spec 070: piezas combinables */
+.mina-resumen { margin: 0 0 6px; font-size: .86rem; color: #cfc4ef; }
+.mina-resumen b { color: var(--oro-claro); }
+.mina-aviso-piezas { margin: 0 0 8px; padding: 6px 10px; border-radius: 10px; background: rgba(95, 160, 230, .18); font-size: .86rem; }
+.mina-modo-ayuda p { margin: 0 0 6px; }
+/* Spec 071: pantalla completa y más ancho en el computador */
+.mina-barra { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.mina-grande-btn { margin-left: auto; }
+.mina-barra .mina-resumen { flex: 1; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .78rem; }
+@media (min-width: 820px) {   /* sin pantalla completa: la práctica usa más ancho que la columna de la app */
+  .regla-modulo:has(.mina:not(.mina--grande)) { position: relative; left: 50%; width: min(760px, calc(100vw - 48px)); transform: translateX(-50%); }
+}
+.regla-modulo:fullscreen, .regla-modulo:-webkit-full-screen { width: 100vw; height: 100vh; overflow: auto; background: var(--noche); padding: 10px; box-sizing: border-box; }
+.mina-cubre { position: fixed; inset: 0; z-index: 1000; overflow: auto; background: var(--noche); padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); }
+body.mina-sin-scroll { overflow: hidden; }
+.mina--grande { margin: 0; min-height: 100%; box-sizing: border-box; }
+.mina--grande .mina-cuerpo { display: grid; gap: 12px; justify-items: center; }
+.mina--grande .mina-izq { width: 100%; display: grid; justify-items: center; }
+.mina--grande .mina-tablero { width: min(100%, calc((100vh - 300px) * .92)); width: min(100%, calc((100dvh - 300px) * .92)); }
+.mina--grande .mina-der { width: 100%; max-width: 560px; }
+.mina--grande .mina-mano-carta { width: 66px; }
+.mina--grande .mina-mano-carta img, .mina--grande .mina-mano-carta .mina-svg { width: 56px; height: 78px; }
+.mina-panel-piezas { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, .06); }
+@media (orientation: landscape) {
+  .mina--grande .mina-cuerpo { grid-template-columns: auto minmax(260px, 1fr); align-items: start; justify-items: stretch; }
+  .mina--grande .mina-tablero { width: min(62vw, calc((100vh - 70px) * .92)); width: min(62vw, calc((100dvh - 70px) * .92)); }
+  .mina--grande .mina-der { max-height: calc(100dvh - 70px); overflow: auto; }
+}
+.mina--grande .mina-mano { flex-wrap: nowrap; }
+.mina--grande .mina-mano-carta { width: auto; flex: 1 1 0; min-width: 0; max-width: 80px; }
+.mina--grande .mina-mano-carta img, .mina--grande .mina-mano-carta .mina-svg { width: 100%; height: auto; aspect-ratio: 5 / 7; }
+/* Spec 072: Practica con rivales */
+.mina-barra .mina-modo { margin: 0; }
+.mesa-jugadores { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 6px; margin: 0 0 8px; scrollbar-width: thin; }
+.mesa-jugador { flex: 0 0 auto; display: grid; gap: 2px; min-width: 76px; padding: 6px 8px; border: 2px solid transparent; border-radius: 12px; background: rgba(255, 255, 255, .06); color: #e6defa; text-align: left; font: inherit; }
+.mesa-jugador:disabled { opacity: .45; }
+.mesa-jugador--tu { background: rgba(240, 190, 90, .14); }
+.mesa-jugador--turno { border-color: var(--color); box-shadow: 0 0 10px color-mix(in srgb, var(--color) 55%, transparent); }
+.mesa-jugador--objetivo { border-color: #5fd08a; background: rgba(95, 208, 138, .18); }
+.mesa-nombre { display: flex; align-items: center; gap: 5px; font-weight: 800; font-size: .86rem; white-space: nowrap; }
+.mesa-nombre i, .mesa-tabla i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--color); flex: none; }
+.mesa-enano { font-size: .9rem; }
+.mesa-estado { font-size: .78rem; color: #cfc4ef; white-space: nowrap; }
+.mesa-estado s { text-decoration: none; filter: grayscale(.2); position: relative; margin-right: 2px; }
+.mesa-estado s::after { content: ''; position: absolute; left: -2px; right: -2px; top: 50%; border-top: 2px solid #ff5d6c; transform: rotate(-30deg); }
+.mina-mano--espera { opacity: .6; }
+.mesa-registro { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; }
+.mesa-registro li { padding: 5px 8px 5px 10px; border-left: 4px solid var(--color); border-radius: 6px; background: rgba(255, 255, 255, .05); font-size: .85rem; line-height: 1.3; color: #e6defa; }
+.mesa-registro li:first-child { background: rgba(255, 255, 255, .1); }
+.mesa-registro small { display: block; margin-top: 2px; color: #cfc4ef; font-size: .76rem; }
+.mesa-tabla { width: 100%; margin: 6px 0; border-collapse: collapse; font-size: .86rem; }
+.mesa-tabla th, .mesa-tabla td { padding: 4px 6px; border-bottom: 1px solid rgba(255, 255, 255, .1); text-align: left; }
+.mesa-tabla td:nth-child(n+3), .mesa-tabla th:nth-child(n+3) { text-align: right; }
+.mesa-tabla td i { margin-right: 6px; }
+.mesa-tabla--tu td { color: var(--oro-claro); }
+.mesa-campeon { font-size: 1rem !important; }
+/* La fila de jugadores se desplaza sola: no debe ensanchar la vista grande */
+.mina--grande .mina-cuerpo { grid-template-columns: minmax(0, 1fr); }
+.mina--grande .mina-izq, .mina--grande .mina-der { min-width: 0; }
+@media (orientation: landscape) { .mina--grande .mina-cuerpo { grid-template-columns: auto minmax(260px, 1fr); } }
+
+/* Spec 077: modo equipos (lo que dijo cada uno, el turno de acción y camino, el reloj) */
+.mesa-terminar { padding: 6px 14px; }
+.mesa-reloj--fin { color: #ff9f9f; }
+
+/* Spec 078: equipos con su color, el turno a la vista y los dos registros */
+.mesa-equipos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 0 0 8px; }
+.mesa-equipo { min-width: 0; padding: 6px 6px 0; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--equipo) 45%, transparent); background: color-mix(in srgb, var(--equipo) 10%, transparent); }
+.mesa-equipo-titulo { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin: 0 2px 4px; font-size: .86rem; color: #e6defa; }
+.mesa-equipo-titulo b { color: color-mix(in srgb, var(--equipo) 70%, white); }
+.mesa-equipo-titulo small { color: #cfc4ef; }
+.mesa-equipo-titulo span { margin-left: auto; font-size: .8rem; color: #e6defa; white-space: nowrap; }
+.mesa-equipo .mesa-jugadores { margin: 0; }
+.mesa-jugador--azul, .mesa-jugador--verde { border-color: color-mix(in srgb, var(--color) 40%, transparent); background: color-mix(in srgb, var(--color) 16%, rgba(20, 16, 40, .6)); }
+.mesa-jugador--tu.mesa-jugador--azul, .mesa-jugador--tu.mesa-jugador--verde { box-shadow: inset 0 0 0 1px var(--oro-claro); }
+.mesa-jugador--turno { border-color: var(--color); }
+.mesa-le-toca, .mesa-sigue { padding: 0 6px; border-radius: 999px; font-size: .68rem; font-weight: 800; }
+.mesa-le-toca { background: var(--oro); color: #241c3d; }
+.mesa-sigue { background: rgba(255, 255, 255, .14); color: #e6defa; }
+.mesa-carrera { display: flex; gap: 8px; justify-content: center; margin: 0 0 6px; font-size: .86rem; }
+.mesa-carrera span { padding: 2px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--equipo) 60%, transparent); background: color-mix(in srgb, var(--equipo) 14%, transparent); color: #fff; white-space: nowrap; }
+.mina-puesta { position: relative; }
+.mesa-num { position: absolute; top: 1px; left: 1px; min-width: 13px; padding: 0 2px; border-radius: 4px; background: var(--color); color: #10101c; font-size: .58rem; line-height: 13px; font-weight: 900; text-align: center; box-shadow: 0 0 0 1px rgba(0, 0, 0, .45); }
+.mesa-turno { margin: 10px 0 4px; padding: 8px; border-radius: 12px; background: rgba(255, 255, 255, .06); }
+.mesa-turno--tu { background: rgba(240, 190, 90, .12); box-shadow: inset 0 0 0 1px rgba(240, 190, 90, .45); }
+.mesa-turno-titulo { margin: 0 0 6px; font-weight: 800; color: #fff; }
+.mesa-turno-titulo small { font-weight: 400; color: #cfc4ef; }
+.mesa-casillas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.mesa-casilla { display: grid; gap: 2px; padding: 6px 8px; border-radius: 10px; border: 2px dashed rgba(255, 255, 255, .22); color: #e6defa; }
+.mesa-casilla small { font-size: .76rem; color: #cfc4ef; line-height: 1.25; }
+.mesa-casilla--hecha { border-style: solid; border-color: #5fd08a; background: rgba(95, 208, 138, .14); }
+.mesa-casilla--hecha small { color: #e6defa; }
+.mina-mano-carta { position: relative; }
+.mesa-marca { position: absolute; top: -4px; right: -4px; padding: 0 3px; border-radius: 999px; background: #241c3d; font-size: .7rem; line-height: 1.4; box-shadow: 0 0 0 1px rgba(255, 255, 255, .25); }
+.mina-mano-carta--usada { opacity: .4; filter: grayscale(.6); }
+.mina-mano-carta--usada.mina-mano-carta--elegida { opacity: 1; filter: none; }
+.mesa-terminar { order: -1; padding: 8px 18px; font-size: 1rem; }
+.mesa-terminar--pasar { background: rgba(255, 255, 255, .1); color: #e6defa; }
+.mesa-registros { display: grid; gap: 8px; margin-top: 10px; }
+@media (min-width: 640px) { .mesa-registros { grid-template-columns: 1fr 1fr; } }
+.mina--grande .mesa-registros { grid-template-columns: 1fr; }
+@media (orientation: landscape) and (min-width: 900px) { .mina--grande .mesa-registros { grid-template-columns: 1fr 1fr; } }
+.mesa-log { min-width: 0; padding: 8px; border-radius: 12px; background: rgba(255, 255, 255, .04); }
+.mesa-log h4 { margin: 0 0 6px; font-size: .92rem; color: var(--oro-claro); }
+.mesa-log h4 small { font-weight: 400; color: #cfc4ef; }
+.mesa-log .mesa-registro { margin: 0; max-height: 220px; overflow-y: auto; scrollbar-width: thin; }
+.mesa-log .mesa-registro li { display: flex; gap: 6px; align-items: baseline; }
+.mesa-obra-num { flex: none; min-width: 22px; text-align: center; padding: 0 4px; border-radius: 6px; background: color-mix(in srgb, var(--color) 30%, transparent); font-size: .74rem; }
+.mesa-obra--tachada > span { text-decoration: line-through; opacity: .55; }
+.mesa-obra--derrumbe { background: rgba(255, 93, 108, .1) !important; }
+.mesa-falta { color: #cfc4ef; }
+.mesa-nota-obra { margin: 0 0 6px; font-size: .78rem; color: #cfc4ef; }
+
+/* Spec 079: los muñecos que señalan y la cuenta de 10 segundos */
+.mesa-muneco { padding: 0 4px; border-radius: 999px; background: color-mix(in srgb, var(--equipo) 35%, transparent); font-size: .72rem; }
+.mesa-senalar { padding: 1px 8px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px; background: rgba(255, 255, 255, .08); color: #e6defa; font: inherit; font-size: .76rem; }
+.mesa-senalar--activo { border-color: var(--oro); background: var(--oro); color: #241c3d; }
+.mesa-prisa { float: right; padding: 0 8px; border-radius: 999px; background: #ff5d6c; color: #fff; font-weight: 800; }
+
+/* ===== Spec 080: la Práctica más cuidada ===== */
+/* Arriba: Con rivales / Solo como interruptor, ⚙ y ⛶ como botones redondos, y el estado en chips */
+.mesa-top { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.mesa-segmento { display: inline-flex; flex: 1; min-width: 0; padding: 3px; border-radius: 999px; background: rgba(0, 0, 0, .25); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+.mesa-segmento button { flex: 1; min-width: 0; height: 34px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: #cfc4ef; font: inherit; font-size: .86rem; font-weight: 700; white-space: nowrap; }
+.mesa-segmento .mesa-segmento--activo { background: var(--oro); color: var(--noche); box-shadow: 0 2px 8px rgba(242, 196, 107, .3); }
+.mesa-icono { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid rgba(255, 255, 255, .14); border-radius: 50%; background: rgba(255, 255, 255, .07); color: #f3eefe; font-size: 1.1rem; }
+.mesa-icono[aria-expanded="true"] { background: var(--oro); color: var(--noche); border-color: var(--oro); }
+.mesa-top .mina-resumen { flex: 1; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .78rem; }
+.mesa-stats { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.mesa-top .mesa-stats { flex: 1; min-width: 0; margin: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.mesa-stat { flex: none; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); font-size: .8rem; color: #e6defa; white-space: nowrap; }
+.mesa-stat b { color: var(--oro-claro); }
+
+/* Equipos: una tarjeta por equipo, los jugadores en rejilla (todos a la vista) */
+.mesa-equipos { gap: 8px; margin: 0 0 10px; }
+.mesa-equipo { padding: 10px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--equipo) 35%, transparent);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--equipo) 22%, rgba(20, 16, 40, .7)), color-mix(in srgb, var(--equipo) 6%, rgba(20, 16, 40, .7))); }
+.mesa-equipo--mio { border-color: color-mix(in srgb, var(--equipo) 65%, transparent); box-shadow: 0 4px 18px color-mix(in srgb, var(--equipo) 18%, transparent); }
+.mesa-equipo-cab { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.mesa-equipo-cab b { font-size: 1rem; color: color-mix(in srgb, var(--equipo) 55%, white); }
+.mesa-equipo-cab small { padding: 1px 8px; border-radius: 999px; background: rgba(255, 255, 255, .1); font-size: .7rem; color: #e6defa; }
+.mesa-avance { margin-left: auto; padding: 3px 12px; border-radius: 999px; background: color-mix(in srgb, var(--equipo) 30%, rgba(0, 0, 0, .25)); color: #fff; font-weight: 800; font-size: .9rem; white-space: nowrap; }
+.mesa-avance--meta { background: var(--oro); color: var(--noche); }
+.mesa-avance--cerrado { background: rgba(255, 93, 108, .3); }
+.mesa-equipo-pie { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: .78rem; color: #cfc4ef; }
+.mesa-equipo-pie .mesa-senalar { margin-left: auto; }
+.mesa-equipo .mesa-jugadores, .mesa-jugadores { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; overflow: visible; padding: 0; margin: 0; }
+.mesa-jugador { position: relative; display: flex; align-items: center; gap: 7px; min-width: 0; padding: 6px 7px; border: 2px solid transparent; border-radius: 12px;
+  background: rgba(10, 8, 24, .35); color: #f3eefe; transition: transform .15s, border-color .15s; }
+.mesa-jugador--tu { background: rgba(242, 196, 107, .14); box-shadow: inset 0 0 0 1px rgba(242, 196, 107, .5); }
+.mesa-jugador--turno { border-color: var(--oro); box-shadow: 0 0 0 3px rgba(242, 196, 107, .2), 0 0 14px rgba(242, 196, 107, .35); }
+.mesa-jugador--sigue { border-color: rgba(255, 255, 255, .28); }
+.mesa-jugador--objetivo { border-color: #5fd08a; background: rgba(95, 208, 138, .2); animation: mesa-late 1.2s ease-in-out infinite; }
+@keyframes mesa-late { 50% { transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .mesa-jugador--objetivo { animation: none; } }
+.mesa-avatar { position: relative; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--color) 70%, white), var(--color)); color: #14102b; font-weight: 900; font-size: .9rem; box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
+.mesa-avatar .mesa-enano { position: absolute; right: -6px; bottom: -5px; font-size: .72rem; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .6)); }
+.mesa-info { display: grid; min-width: 0; gap: 1px; text-align: left; }
+.mesa-jugador .mesa-nombre { display: block; overflow: hidden; text-overflow: ellipsis; font-size: .84rem; }
+.mesa-jugador .mesa-estado { display: flex; align-items: center; gap: 3px; font-size: .74rem; }
+.mesa-abanico { display: inline-block; width: 8px; height: 11px; margin: 0 4px 0 3px; border-radius: 2px; background: #f1e8d6; transform: rotate(10deg);
+  box-shadow: -3px 1px 0 -.5px #c8b994, -6px 2px 0 -1px #9d8f6f; }
+.mesa-le-toca, .mesa-sigue { position: absolute; top: -8px; right: 6px; padding: 0 7px; border-radius: 999px; font-size: .62rem; line-height: 16px; font-weight: 900; text-transform: uppercase; letter-spacing: .03em; }
+.mesa-le-toca { background: var(--oro); color: var(--noche); }
+.mesa-sigue { background: #3a3166; color: #e6defa; box-shadow: 0 0 0 1px rgba(255, 255, 255, .2); }
+.mesa-trabas { position: absolute; left: 4px; bottom: -8px; display: flex; gap: 2px; }
+.mesa-trabas i { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #c8394a; font-style: normal; font-size: .62rem; box-shadow: 0 0 0 2px #241c3d; }
+.mesa-munecos { position: absolute; top: -8px; left: 4px; display: flex; gap: 2px; }
+.mesa-muneco { padding: 0 4px; border-radius: 999px; background: var(--equipo); font-size: .7rem; line-height: 16px; box-shadow: 0 0 0 2px #241c3d; }
+.mesa-senalar { padding: 4px 10px; border-radius: 999px; font-weight: 700; }
+
+/* Tu enano: tarjeta de identidad */
+.mesa-yo { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; padding: 8px 12px 8px 8px; border-radius: 14px;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--equipo) 22%, rgba(20, 16, 40, .8)), rgba(20, 16, 40, .5)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--equipo) 40%, transparent); }
+.mesa-yo img { flex: none; width: 46px; aspect-ratio: 5 / 7; object-fit: cover; border-radius: 6px; box-shadow: 0 3px 10px rgba(0, 0, 0, .45); }
+.mesa-yo div { display: grid; gap: 1px; min-width: 0; }
+.mesa-yo small { font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: #cfc4ef; }
+.mesa-yo b { font-size: 1rem; color: #fff; }
+.mesa-yo div > span:not(.mesa-yo-datos) { font-size: .82rem; line-height: 1.3; color: #e6defa; }
+.mesa-yo-datos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.mesa-yo-datos span { padding: 1px 8px; border-radius: 999px; background: rgba(255, 255, 255, .08); font-size: .74rem; color: #e6defa; }
+.mesa-yo-datos b { font-size: inherit; color: var(--oro-claro); }
+
+/* La mina: roca oscura con casillas suaves; las cartas con sombra; donde se puede poner, con el color de tu equipo */
+.mina-tablero { gap: 3px; padding: 8px; border-radius: 16px; background: radial-gradient(120% 90% at 0% 50%, #2c2340, #16122a 70%); box-shadow: inset 0 2px 12px rgba(0, 0, 0, .5); }
+.mina-hueco { border: 0; background: rgba(255, 255, 255, .035); }
+.mina-celda { border-radius: 5px; }
+.mina-celda--valida { outline: 2px solid var(--valida, #5fd08a); outline-offset: -1px; background: color-mix(in srgb, var(--valida, #5fd08a) 22%, transparent); }
+.mina-puesta, .mina-carta img { box-shadow: 0 1px 3px rgba(0, 0, 0, .55); }
+.mina-meta { background: linear-gradient(145deg, #7a5631, #4e3420); box-shadow: inset 0 0 0 1px rgba(242, 196, 107, .45), 0 1px 3px rgba(0, 0, 0, .55); color: var(--oro); font-size: .95rem; }
+.mesa-carrera span { font-weight: 700; }
+
+/* Tu mano: abanico de cartas reales */
+.mesa-abanico-mano { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 68px)); justify-content: center; gap: 0; padding: 14px 4px 6px; margin: 4px 0 6px; flex-wrap: nowrap; }
+.mesa-abanico-mano .mina-mano-carta { width: auto; margin: 0 -3px; padding: 0; border: 0; border-radius: 8px; background: none;
+  transform: translateY(var(--baja)) rotate(var(--giro)); transform-origin: 50% 120%; transition: transform .18s ease; }
+.mesa-abanico-mano .mina-mano-carta img, .mesa-abanico-mano .mina-mano-carta .mina-svg { width: 100%; height: auto; aspect-ratio: 5 / 7; border-radius: 7px; box-shadow: 0 4px 10px rgba(0, 0, 0, .5), 0 0 0 1px rgba(0, 0, 0, .4); }
+.mesa-abanico-mano .mina-mano-carta--elegida { z-index: 2; transform: translateY(-14px) rotate(0deg) scale(1.08); }
+.mesa-abanico-mano .mina-mano-carta--elegida img, .mesa-abanico-mano .mina-mano-carta--elegida .mina-svg { box-shadow: 0 0 0 3px var(--oro), 0 8px 18px rgba(0, 0, 0, .55); }
+.mesa-abanico-mano .mesa-marca { top: -6px; right: 0; z-index: 1; padding: 0 5px; border-radius: 0 6px 0 8px; font-size: .66rem; line-height: 1.5; box-shadow: none; }
+.mesa-marca--accion { background: #6c4bd1; }
+.mesa-marca--camino { background: #8a6a3a; }
+.mina--grande .mesa-abanico-mano { grid-template-columns: repeat(var(--n), minmax(0, 80px)); }
+.mina--grande .mesa-abanico-mano .mina-mano-carta { max-width: none; }
+
+/* Botones del turno: una barra pareja */
+.mesa-acciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 6px; margin: 6px 0 0; }
+.mesa-btn { min-height: 42px; padding: 6px 10px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 12px; background: rgba(255, 255, 255, .08); color: #f3eefe; font: inherit; font-size: .88rem; font-weight: 700; }
+.mesa-btn--principal { grid-column: 1 / -1; background: var(--oro); border-color: var(--oro); color: var(--noche); font-size: .95rem; }
+.mesa-btn:disabled { opacity: .35; }
+.mesa-btn:not(:disabled):active { transform: scale(.98); }
+.mesa-nueva { display: block; margin: 10px auto 0; padding: 4px 12px; border: 0; background: none; color: #cfc4ef; font: inherit; font-size: .82rem; }
+
+/* Registros con el color de quien jugó y la miniatura de la carta */
+.mesa-log { padding: 10px; border-radius: 14px; background: rgba(255, 255, 255, .045); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.mesa-log .mesa-registro li { align-items: center; border-left-width: 3px; border-radius: 8px; }
+.mesa-mini { flex: none; width: 18px; aspect-ratio: 5 / 7; border-radius: 3px; overflow: hidden; box-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+.mesa-mini img, .mesa-mini .mina-svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mesa-acciones { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); }
+.mesa-btn { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 56px; font-size: .76rem; line-height: 1.15; }
+.mesa-btn-ico { font-size: 1.15rem; line-height: 1; }
+.mesa-btn--principal { grid-auto-flow: column; gap: 8px; min-height: 46px; font-size: .95rem; }
+.mesa-btn--principal { display: flex; justify-content: center; align-items: center; }
+
+/* ===== Spec 082: armar el mazo ===== */
+.mazo { width: min(100vw, 560px); max-width: 100vw; height: min(100dvh, 860px); max-height: 100dvh; margin: auto; padding: 0; border: 0; border-radius: 18px;
+  background: var(--noche); color: #f3eefe; box-shadow: 0 20px 60px rgba(0, 0, 0, .6); }
+.mazo[open] { display: flex; flex-direction: column; }
+.mazo::backdrop { background: rgba(8, 6, 20, .7); backdrop-filter: blur(2px); }
+@media (max-width: 600px) { .mazo { width: 100vw; height: 100dvh; border-radius: 0; } }
+.mazo-cab { display: flex; align-items: center; gap: 8px; padding: max(12px, env(safe-area-inset-top)) 14px 6px; }
+.mazo-cab h3 { flex: 1; margin: 0; font-size: 1.15rem; color: var(--oro-claro); }
+.mazo-total { display: grid; gap: 4px; margin: 4px 14px 8px; padding: 10px 12px; border-radius: 14px; background: rgba(242, 196, 107, .12); box-shadow: inset 0 0 0 1px rgba(242, 196, 107, .35); font-size: .86rem; }
+.mazo-total > b { font-size: 1.25rem; color: var(--oro-claro); }
+.mazo-total span { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; color: #e6defa; }
+.mazo-total--falta { background: rgba(255, 93, 108, .16); box-shadow: inset 0 0 0 1px rgba(255, 93, 108, .6); }
+.mazo-total--falta span > b:last-of-type { color: #ff9f9f; }
+.mazo-lista { flex: 1; overflow-y: auto; padding: 0 14px 10px; overscroll-behavior: contain; }
+.mazo-grupo { margin: 0 0 12px; }
+.mazo-grupo h4 { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 8px; margin: 0 0 6px; padding: 6px 0; background: var(--noche); font-size: .95rem; color: var(--oro-claro); }
+.mazo-grupo h4 small { padding: 0 8px; border-radius: 999px; background: rgba(255, 255, 255, .1); color: #e6defa; font-size: .76rem; }
+.mazo-fila { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 12px; background: rgba(255, 255, 255, .05); margin: 0 0 5px; }
+.mazo-fila--fuera { opacity: .5; }
+.mazo-mini { flex: none; width: 30px; aspect-ratio: 5 / 7; border-radius: 4px; overflow: hidden; box-shadow: 0 2px 5px rgba(0, 0, 0, .5); }
+.mazo-mini img, .mazo-mini .mina-svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mazo-nombre { flex: 1; min-width: 0; display: grid; font-size: .9rem; font-weight: 700; }
+.mazo-nombre small { font-weight: 400; font-size: .72rem; color: #cfc4ef; }
+.mazo-cuenta { display: flex; align-items: center; gap: 6px; }
+.mazo-cuenta b { min-width: 22px; text-align: center; font-size: 1.05rem; }
+.mazo-paso { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid rgba(255, 255, 255, .16); border-radius: 50%; background: rgba(255, 255, 255, .08); color: #fff; font: inherit; font-size: 1.1rem; font-weight: 800; }
+.mazo-total .mazo-paso { width: 26px; height: 26px; font-size: .95rem; }
+.mazo-paso:disabled { opacity: .3; }
+.mazo-pie { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; padding: 10px 14px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid rgba(255, 255, 255, .08); }
+.mazo-pie .mesa-btn { min-height: 46px; }
+.mazo-pie .mesa-btn--principal { grid-column: auto; }
+.mazo-resumen { display: grid; gap: 8px; margin-top: 8px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .05); }
+.mazo-resumen p { margin: 0; font-size: .9rem; line-height: 1.4; color: #e6defa; }
+.mazo-resumen b { color: var(--oro-claro); }
+
+/* ===== Spec 083: cuántos saboteadores ===== */
+.sab-elegir { display: grid; gap: 8px; margin-top: 8px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .05); }
+.sab-pregunta { margin: 0; font-weight: 700; color: #f3eefe; }
+.sab-pregunta small { display: block; font-weight: 400; font-size: .78rem; color: #cfc4ef; }
+.sab-elegir .mina-chips { margin: 0; }
+.sab-tabla td, .sab-tabla th { text-align: center !important; }
+.sab-no td { color: #8f86b3; font-style: italic; }
+
+/* ===== Spec 084: los equipos de verdad (y lo que dijo cada uno) ===== */
+.mesa-dijo { margin-right: 2px; padding: 0 4px; border-radius: 999px; background: rgba(255, 255, 255, .1); font-size: .66rem; line-height: 1.4; }
+.mesa-avance--sab { background: color-mix(in srgb, var(--equipo) 30%, rgba(0, 0, 0, .25)); font-weight: 600; font-size: .76rem; }
+.mesa-equipo--sab { border-style: dashed; }
+.mesa-equipo-cab b { white-space: nowrap; }
+.mesa-avance--sab { white-space: normal; text-align: right; line-height: 1.2; }
