@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" role="img" aria-label="Parejas frente a frente"><rect x="55" y="35" width="190" height="80" rx="16" fill="#fff" fill-opacity=".07"/>
+<g stroke-width="3" stroke-dasharray="6 5"><path d="M40 75H260" stroke="#5dcaa5"/><path d="M105 28 195 122" stroke="#f0997b"/><path d="M195 28 105 122" stroke="#afa9ec"/></g>
+<g font-family="sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1b1446"><circle cx="32" cy="75" r="17" fill="#5dcaa5"/><circle cx="268" cy="75" r="17" fill="#5dcaa5"/><circle cx="100" cy="22" r="17" fill="#f0997b"/><circle cx="200" cy="128" r="17" fill="#f0997b"/><circle cx="200" cy="22" r="17" fill="#afa9ec"/><circle cx="100" cy="128" r="17" fill="#afa9ec"/>
+<text x="32" y="80">A</text><text x="268" y="80">A</text><text x="100" y="27">B</text><text x="200" y="133">B</text><text x="200" y="27">C</text><text x="100" y="133">C</text></g></svg>

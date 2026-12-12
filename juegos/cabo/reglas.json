@@ -1,0 +1,136 @@
+{
+  "jugadores": "2 a 4",
+  "duracion": "30 min",
+  "necesitas": "el mazo de Cabo (52 cartas: dos 0, dos 13 y cuatro de cada número del 1 al 12) y papel para anotar.",
+  "nota": "Reglas según lo que sé del juego; si el manual dice algo distinto (sobre todo los puntos), se ajustan.",
+  "empezar": [
+    {
+      "t": "Objetivo",
+      "p": [
+        "Tener la **menor suma** en tus cartas al final de cada mano.",
+        "Se juega por manos hasta que alguien pasa de **100 puntos**. Gana quien tenga **menos**."
+      ]
+    },
+    {
+      "t": "Reparto",
+      "p": [
+        "**4 cartas** boca abajo a cada uno, en un cuadro de 2 × 2. No se ordenan ni se cambian de lugar.",
+        "Al empezar, cada uno **mira 2 de sus cartas** (las de abajo) y las vuelve a dejar.",
+        "El resto es el mazo; se voltea una carta para empezar el **descarte**."
+      ]
+    },
+    {
+      "t": "Tu turno",
+      "p": [
+        "**Robas del mazo:** la miras y la **cambias** por una de tus cartas (la que sale va al descarte) o la **descartas**.",
+        "**Robas del descarte:** tienes que **cambiarla** por una de tus cartas.",
+        "Si descartas una carta recién robada del mazo con poder, puedes **usarlo** (ver abajo)."
+      ]
+    },
+    {
+      "t": "Cartas con poder",
+      "tabla": [
+        [
+          "7 u 8",
+          "👀 **Peek** (mirar). Miras una de **tus** cartas"
+        ],
+        [
+          "9 o 10",
+          "🕵️ **Spy** (espiar). Miras una carta de **otro** jugador y se la **muestras a todos** 🏠"
+        ],
+        [
+          "11 o 12",
+          "🔄 **Swap** (cambiar). Miras una carta de otro (solo tú). Cambias, si quieres, una tuya por esa 🏠"
+        ]
+      ],
+      "p": [
+        "El poder solo vale si la carta viene **del mazo** y la descartas.",
+        "📌 **Pegar** 🏠: cuando alguien descarta, si tienes una carta del **mismo número** la pegas encima y te quedas con una menos. Si te equivocas, robas 1 de castigo."
+      ]
+    },
+    {
+      "t": "¡Cabo!",
+      "p": [
+        "Al **empezar** tu turno, en vez de robar, puedes decir **«¡Cabo!»** si crees que tienes la suma más baja.",
+        "Los demás juegan **una vez más** y tus cartas ya no se pueden tocar. Luego todos voltean y suman."
+      ]
+    }
+  ],
+  "reglamento": [
+    {
+      "t": "Reglas de la casa 🏠 (se juegan siempre)",
+      "p": [
+        "🕵️ **Spy público** 🏠: con el 9 o 10 eliges una carta de otro jugador y **se la muestras a todos**. Luego vuelve boca abajo a su sitio.",
+        "🔄 **Swap mirando** 🏠: con el 11 o 12 **primero miras** (solo tú) una carta de otro jugador y después **decides**: la cambias por una de las tuyas, sin mostrarla, o la dejas.",
+        "📌 **Pegar** 🏠: cada vez que alguien descarta, quien tenga **una carta del mismo número** la pega encima, boca arriba, y se queda con una carta menos. Pega **solo el primero**. Si se equivoca, la carta vuelve boca abajo a su sitio (todos ya la vieron) y **roba 1 de castigo** sin mirarla. Quien cantó ¡Cabo! no puede pegar.",
+        "🤝 **Empate al cantar ¡Cabo!** 🏠: si quien cantó empata con la suma más baja, **gana igual** y se anota 0."
+      ]
+    },
+    {
+      "t": "Cambiar varias cartas a la vez",
+      "p": [
+        "Puedes cambiar la carta robada por **2 o más** de tus cartas si **todas son del mismo número**: las volteas y van todas al descarte.",
+        "Si **no** son iguales, se quedan boca arriba en su sitio y además te quedas con la carta robada (tienes una carta más). ¡Ojo con la memoria!"
+      ]
+    },
+    {
+      "t": "Puntos de la mano",
+      "p": [
+        "Cada uno suma sus cartas y se lo anota.",
+        "Quien cantó **Cabo** y tiene la suma **más baja** (o empata) se anota **0**.",
+        "Si quien cantó Cabo **no** tiene la más baja, se anota su suma **+ 10** de castigo."
+      ]
+    },
+    {
+      "t": "Kamikaze",
+      "p": [
+        "Si terminas la mano con **dos 12 y dos 13**, te anotas **0** y **todos los demás 50**."
+      ]
+    },
+    {
+      "t": "100 justos y fin de la partida",
+      "p": [
+        "Si tu total llega **justo a 100**, baja a **50** (solo una vez por partida).",
+        "La partida termina cuando alguien **pasa de 100**. Gana quien tenga **menos puntos**."
+      ]
+    },
+    {
+      "t": "Consejos",
+      "p": [
+        "Acuérdate de **dónde** está cada carta que miraste: el cuadro no se mueve.",
+        "Los **0** son oro y los **13** son lo peor. Un 11 o 12 sirve para regalarle tu carta alta a otro."
+      ]
+    }
+  ],
+  "numeros": {
+    "_ayuda": "Spec 074: los números del Reglamento que usa la Practica. Si cambian (por ejemplo cuando llegue el manual), se cambian aquí y en el texto del Reglamento; una prueba avisa si no dicen lo mismo.",
+    "castigo": 10,
+    "limite": 100,
+    "justo": 100,
+    "baja_a": 50,
+    "kamikaze": {
+      "mano": [
+        12,
+        12,
+        13,
+        13
+      ],
+      "otros": 50
+    },
+    "poderes": {
+      "7": "propia",
+      "8": "propia",
+      "9": "ajena",
+      "10": "ajena",
+      "11": "cambio",
+      "12": "cambio"
+    }
+  },
+  "pestanas": [
+    {
+      "id": "practica",
+      "nombre": "Practica",
+      "modulo": "practica.js"
+    }
+  ]
+}

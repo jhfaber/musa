@@ -1,0 +1,301 @@
+/* Fichas de reglas (juegos de tipo "reglas") y dado al azar de la portada */
+
+/* Ficha del juego: mismo estilo que la portada tipo tienda (spec 026) */
+:root { --superficie: #261d5c; --borde-suave: rgba(255, 255, 255, .1); }
+
+/* Fondo liso y la barra ← flotando sobre la franja con la imagen, como el 🎲 de la portada */
+body[data-tipo="reglas"] { background: var(--noche); }
+body[data-tipo="reglas"] .cielo { display: none; }
+body[data-tipo="reglas"] .barra {
+  position: absolute; z-index: 3; top: 0; left: 0; right: 0;
+  padding: max(14px, calc(env(safe-area-inset-top) + 6px)) 16px 0; margin: 0;
+}
+body[data-tipo="reglas"] .barra h2 { visibility: hidden; }
+body[data-tipo="reglas"] .barra .boton-icono {
+  width: 42px; height: 42px; font-size: 1.25rem; border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(27, 20, 70, .7); backdrop-filter: blur(6px); color: var(--texto);
+}
+
+.ficha { display: grid; gap: 12px; padding-bottom: 8px; }
+.ficha-estado { text-align: center; color: var(--texto-suave); padding: 40px 0; }
+
+/* Cabecera: la imagen del juego como franja oscurecida, carátula 3:4, nombre y chips */
+.ficha-cabeza {
+  position: relative; display: flex; align-items: flex-end; gap: 14px;
+  margin: calc(-1 * max(16px, env(safe-area-inset-top))) -16px 4px;
+  padding: calc(max(16px, env(safe-area-inset-top)) + 70px) 16px 0;
+}
+.ficha-franja {
+  position: absolute; inset: 0 0 34px; z-index: -1; overflow: hidden;
+  background-position: 50% 35%; background-size: cover;
+}
+.ficha-franja::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(27, 20, 70, .45), rgba(27, 20, 70, .72) 55%, var(--noche) 100%);
+}
+.ficha-caratula {
+  flex: none; position: relative; display: grid; place-items: center; width: 92px; aspect-ratio: 3 / 4;
+  border-radius: 14px; overflow: hidden; box-shadow: 0 10px 24px rgba(0, 0, 0, .5);
+}
+.ficha-caratula::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.ficha-caratula img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ficha-inicial { font-size: 2.4rem; font-weight: 800; color: rgba(255, 255, 255, .92); }
+.ficha-titulo { min-width: 0; display: grid; gap: 8px; padding-bottom: 2px; }
+.ficha-titulo h1 {
+  margin: 0; font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.12;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .6); overflow-wrap: anywhere;
+}
+.ficha-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.ficha-meta span {
+  display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border-radius: 999px;
+  background: var(--superficie); border: 1px solid var(--borde-suave); font-size: .82rem; color: var(--texto); white-space: nowrap;
+}
+
+/* Necesitas y aviso: tarjetas sólidas con su ícono */
+.ficha-necesitas, .ficha-nota {
+  display: flex; gap: 12px; align-items: flex-start; margin: 0; padding: 12px 14px; border-radius: 14px;
+  font-size: .92rem; line-height: 1.45; color: var(--texto);
+}
+.ficha-necesitas { background: var(--superficie); border: 1px solid var(--borde-suave); }
+.ficha-necesitas b { display: block; margin-bottom: 1px; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--oro); }
+.ficha-nota { background: #3a2346; border: 1px solid rgba(233, 138, 122, .45); }
+.ficha-necesitas > :first-child, .ficha-nota > :first-child { flex: none; font-size: 1.15rem; line-height: 1.3; }
+
+/* Video de TikTok (spec 044): recorte con ▶ que se cambia por el reproductor */
+.video-caja { border-radius: 16px; overflow: hidden; background: #0c0824; border: 1px solid var(--borde-suave); }
+.video-caja iframe { display: block; width: 100%; height: min(66vh, 560px); border: 0; }
+.video-tocar {
+  position: relative; display: grid; place-content: center; justify-items: center; gap: 10px; width: 100%; aspect-ratio: 16 / 10;
+  border: 0; padding: 0; background: #120c38 center / cover; color: #fff; font: inherit; cursor: pointer;
+}
+.video-tocar[hidden] { display: none; }
+.video-tocar::before { content: ""; position: absolute; inset: 0; background: rgba(12, 8, 36, .42); }
+.video-tocar > * { position: relative; }
+.video-play { display: grid; place-items: center; width: 62px; height: 62px; padding-left: 4px; border-radius: 50%; background: var(--oro); color: var(--noche); font-size: 1.4rem; box-shadow: 0 6px 20px rgba(0, 0, 0, .45); }
+.video-texto { padding: 0 12px; font-weight: 700; text-shadow: 0 1px 8px #000; }
+.video-abrir { display: block; padding: 13px; text-align: center; color: var(--oro); font-weight: 600; font-size: .92rem; text-decoration: none; }
+
+/* Pestañas: como el buscador y los chips de la portada, pegadas arriba al bajar */
+.ficha-pestanas {
+  position: sticky; top: 0; z-index: 2; margin: 0 -16px; padding: max(10px, env(safe-area-inset-top)) 16px 10px; background: var(--noche);
+  flex-wrap: nowrap; justify-content: stretch; gap: 0;
+}
+.ficha-pestanas::before {
+  content: ""; position: absolute; inset: max(10px, env(safe-area-inset-top)) 16px 10px; z-index: -1; border-radius: 14px;
+  background: var(--superficie); border: 1px solid var(--borde-suave);
+}
+.ficha-pestanas .chip {
+  flex: 1; height: 44px; margin: 4px; padding: 0 8px; border: 0; border-radius: 11px;
+  font-size: .95rem; font-weight: 600; color: var(--texto-suave);
+}
+.ficha-pestanas .chip--activo { background: var(--oro); color: var(--noche); }
+
+.ficha-vista { display: grid; gap: 10px; }
+
+/* Tarjetas de reglas: sólidas, título en negrita y viñetas doradas */
+.regla, .regla-det { border-radius: 16px; background: var(--superficie); border: 1px solid var(--borde-suave); }
+.regla { padding: 14px 16px 16px; }
+.regla h3, .regla-det summary { font-weight: 700; color: var(--texto); letter-spacing: -.01em; }
+.regla h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.regla ul, .regla-det ul { margin: 0; padding-left: 20px; display: grid; gap: 7px; line-height: 1.5; font-size: .97rem; color: #e6defa; }
+.regla li::marker, .regla-det li::marker { color: var(--oro); }
+.regla b, .regla-det b { color: var(--oro-claro); font-weight: 650; }
+
+/* Pestañas propias de un juego (spec 046): más pestañas, ejemplos con cartas, tabla de consulta e imagen */
+.ficha-pestanas--varias .chip { flex: 1 1 auto; margin: 4px 1px; padding: 0 2px; font-size: clamp(.74rem, 3.5vw, .95rem); white-space: nowrap; }
+.ficha-pestanas--muchas { flex-wrap: wrap; }
+.ficha-pestanas--muchas .chip { flex: 1 1 22%; height: 38px; margin: 3px 2px; font-size: clamp(.72rem, 3.3vw, .9rem); }
+.regla-ejemplo { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 0; }
+.regla-ejemplo + .regla-ejemplo { border-top: 1px solid var(--borde-suave); }
+.regla-ejemplo p { margin: 0; line-height: 1.35; font-size: .97rem; color: #e6defa; }
+.regla-ejemplo strong { display: block; color: var(--texto); }
+.regla-cartas { display: flex; align-items: center; gap: 7px; }
+.regla-cartas i { font-style: normal; }
+.regla-carta {
+  position: relative; display: grid; place-items: center; width: 46px; height: 66px; padding-bottom: 8px; border-radius: 9px;
+  border: 2px solid #fff; color: #fff; font-size: 1.5rem; font-weight: 800; box-shadow: 3px 3px 0 rgba(255, 255, 255, .4);
+}
+.regla-carta small { position: absolute; left: 4px; bottom: 2px; font-size: .78rem; }
+.regla-carta small + small { left: auto; right: 4px; }
+.regla-carta-marca { padding: 0 4px; border-radius: 5px; background: #fff; color: var(--noche); }
+.regla-tabla { display: grid; grid-template: repeat(var(--filas), auto) / 1fr 1fr; grid-auto-flow: column; gap: 6px 14px; margin: 0 0 12px; }
+.regla-tabla div { display: flex; align-items: center; gap: 10px; }
+.regla-tabla dt { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 9px; background: var(--oro); color: var(--noche); font-weight: 700; }
+.regla-tabla dd { margin: 0; font-size: .97rem; }
+.regla-imagen { display: block; width: 100%; margin-top: 10px; }
+
+/* Reglamento: secciones que se abren y se cierran */
+.regla-herramientas { display: flex; justify-content: flex-end; gap: 4px; margin-top: -4px; }
+.regla-herramientas .boton { font-size: .85rem; color: var(--oro); }
+.regla-det { overflow: hidden; }
+.regla-det summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 54px; padding: 10px 12px 10px 16px; font-size: 1rem; cursor: pointer; list-style: none;
+}
+.regla-det summary::-webkit-details-marker { display: none; }
+.regla-det summary::after {
+  content: '▾'; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(255, 255, 255, .07); color: var(--oro); font-size: .9rem; transition: transform .2s;
+}
+.regla-det[open] summary::after { transform: rotate(180deg); }
+.regla-det[open] summary { border-bottom: 1px solid var(--borde-suave); margin-bottom: 12px; }
+.regla-det ul { padding: 0 16px 16px 36px; }
+
+.ficha-pie { margin: 10px 0 0; text-align: center; font-size: .75rem; color: var(--texto-suave); opacity: .75; }
+
+/* Dado al azar */
+.azar { display: grid; justify-items: center; gap: 22px; padding-top: 24px; text-align: center; }
+.azar-dado { font-size: 5rem; line-height: 1; filter: drop-shadow(0 0 24px rgba(242, 196, 107, .45)); }
+.azar-dado--gira { animation: rodar .5s linear infinite; }
+@keyframes rodar { to { transform: rotate(360deg); } }
+.azar-resultado {
+  min-height: 3.2em;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  line-height: 1.2;
+  color: var(--oro-claro);
+}
+.azar-resultado--girando { opacity: .7; }
+.azar-acciones { display: grid; gap: 10px; width: min(100%, 320px); }
+.azar-acciones .boton--principal { flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .azar-dado--gira { animation: none; }
+  .regla-det summary::after { transition: none; }
+}
+
+/* Catálogo de cartas (spec 051): imagen a la izquierda, nombre y para qué sirve a la derecha */
+.regla-catalogo { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.carta-ficha { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: start; }
+.carta-img { display: grid; place-items: center; width: 84px; aspect-ratio: 5 / 7; padding: 0; border: 1px solid var(--borde-suave); border-radius: 10px; background: var(--noche); overflow: hidden; cursor: zoom-in; }
+.carta-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.carta-img--vacia { font-size: 2rem; cursor: default; }
+.carta-texto h4 { margin: 2px 0 4px; font-size: 1rem; color: var(--texto); }
+.carta-texto h4 small { margin-left: 4px; font-weight: 600; color: var(--oro-claro); }
+.carta-texto p { margin: 0; line-height: 1.4; font-size: .95rem; color: #e6defa; }
+.carta-grande { max-width: min(92vw, 420px); padding: 12px; border: 1px solid var(--borde-suave); border-radius: 16px; background: var(--superficie); color: var(--texto); text-align: center; }
+.carta-grande::backdrop { background: rgba(8, 5, 24, .8); }
+.carta-grande img { display: block; width: 100%; max-height: 75vh; object-fit: contain; border-radius: 10px; }
+.carta-grande p { margin: 8px 0 0; font-weight: 700; }
+
+/* Spec 052: pasos numerados, fila de cartas y dibujo de la mesa */
+.regla--paso h3 { display: flex; align-items: center; gap: 10px; font-size: 1.12rem; }
+.paso-n { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--oro); color: var(--noche); font-weight: 800; }
+.regla-fila { display: flex; gap: 10px; overflow-x: auto; margin: 4px -4px 12px; padding: 4px; scroll-snap-type: x proximity; }
+.fila-carta { position: relative; flex: none; width: 92px; margin: 0; text-align: center; scroll-snap-align: start; }
+.fila-carta .carta-img { width: 92px; }
+.fila-carta figcaption { margin-top: 5px; font-size: .8rem; line-height: 1.25; color: #e6defa; }
+.fila-carta--no .carta-img { opacity: .55; }
+.fila-marca { position: absolute; top: -6px; right: -6px; font-size: 1.2rem; }
+.regla-mesa { display: grid; grid-template-columns: repeat(var(--columnas), minmax(0, 1fr)); grid-template-rows: repeat(var(--filas), auto); gap: 3px; margin: 6px 0 4px; padding: 8px; border-radius: 12px; background: var(--noche); }
+.mesa-hueco, .mesa-carta { aspect-ratio: 5 / 7; border-radius: 4px; }
+.mesa-hueco { border: 1px dashed var(--borde-suave); }
+.mesa-carta { display: grid; place-items: center; padding: 0; border: 0; overflow: hidden; background: #6b4a2b; color: #fff; font-weight: 800; cursor: zoom-in; }
+.mesa-carta img { width: 100%; height: 100%; object-fit: cover; }
+.mesa-carta--tapada { cursor: default; background: repeating-linear-gradient(45deg, #6b4a2b, #6b4a2b 4px, #7d5734 4px, #7d5734 8px); }
+.mesa-pie { margin: 6px 0 10px; font-size: .9rem; color: #e6defa; }
+.ficha-vista > * { min-width: 0; }   /* la fila de cartas se desliza dentro de su tarjeta, sin ensanchar la página */
+
+/* Spec 054: tarjetas plegables por juego adicional y filtros de cartas */
+.regla-plegable summary { display: grid; gap: 3px; }
+.plegable-titulo { font-size: 1.08rem; }
+.regla-plegable summary small { font-weight: 500; font-size: .86rem; color: #cfc4ef; line-height: 1.35; }
+.regla-plegable summary small b { color: var(--oro-claro); }
+.plegable-cuerpo { padding: 0 16px 14px; }
+/* Spec 056: marcas Oficial / Regla de la casa y con qué se combina */
+.plegable-marcas { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+.plegable-marca { padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, .08); font-size: .74rem; font-weight: 600; color: #e6defa; }
+.plegable-marca--oficial { background: rgba(95, 160, 230, .22); }
+.plegable-marca--casa { background: rgba(240, 190, 90, .2); }
+/* Spec 056: submenú de modos y la pantalla de cada modo */
+.submenu .submenu-grupo { margin: 18px 0 4px; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; color: var(--oro-claro); }
+.submenu .submenu-grupo:first-child { margin-top: 0; }
+.submenu-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; width: 100%; margin: 6px 0; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 12px; background: rgba(255, 255, 255, .04); color: inherit; text-align: left; font: inherit; }
+.submenu-item:active { background: rgba(255, 255, 255, .1); }
+.submenu-nombre { font-weight: 700; font-size: 1.02rem; }
+.submenu-item small { grid-column: 1; font-size: .84rem; color: #cfc4ef; }
+.submenu-flecha { grid-column: 2; grid-row: 1 / span 2; font-size: 1.6rem; color: var(--oro-claro); }
+.submenu-volver { margin: 0 0 8px; padding-left: 0; }
+.submenu-modo .submenu-volver:last-child { margin: 14px 0 0; }
+.submenu-frase { margin: 0 0 6px; color: #e6defa; }
+.submenu-frase b { color: var(--oro-claro); }
+.submenu-modo .plegable-marcas { margin-bottom: 10px; }
+.regla-parte--quita, .regla-parte--agrega { margin: 10px 0; padding: 10px 12px; border-radius: 12px; }
+.regla-parte--quita { background: rgba(230, 90, 90, .14); border: 1px solid rgba(230, 90, 90, .35); }
+.regla-parte--agrega { background: rgba(95, 208, 138, .13); border: 1px solid rgba(95, 208, 138, .35); }
+.regla .regla-parte--quita h4 { color: #ff9f9f; }
+.regla .regla-parte--agrega h4 { color: #8fe8b0; }
+.regla-parte { margin-top: 14px; }
+.regla-parte h4 { margin: 0 0 6px; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: var(--oro); }
+.regla-filtros { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin: 0 0 8px; padding-bottom: 2px; }
+.regla-filtros .chip { flex: none; height: 34px; padding: 0 12px; font-size: .88rem; }
+.submenu, .submenu-modo { scroll-margin-top: 76px; }
+/* Spec 059: fotos de cartas reales con aspecto de carta (esquinas de naipe y sombra). Se activa con "cartas_reales" */
+.ficha--cartas-reales .carta-img { border: 0; border-radius: 7px; background: transparent; box-shadow: 0 3px 8px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .08); }
+.ficha--cartas-reales .fila-carta--no .carta-img { box-shadow: 0 2px 5px rgba(0, 0, 0, .35); }
+.ficha--cartas-reales .mesa-carta { border-radius: 3px; box-shadow: 0 2px 4px rgba(0, 0, 0, .4); }
+.carta-grande--real img { border-radius: 4.5% / 3.2%; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
+.ficha--cartas-reales .carta-img--vacia { background: var(--noche); }
+
+/* Spec 060: cartas como álbum, filas con cinta "Entra" / "Sale" y ficha de la carta que sube desde abajo */
+.regla-catalogo--album { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 12px; }
+.regla-catalogo--album .carta-ficha { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.ficha--cartas-reales .regla-catalogo--album .carta-img, .ficha--cartas-reales .regla-fila--rejilla .carta-img { position: relative; width: 100%; cursor: pointer; overflow: visible; }
+.ficha--cartas-reales .carta-img img { border-radius: inherit; }
+.carta-corto { max-width: 100%; text-align: center; font-size: .8rem; font-weight: 600; line-height: 1.2; color: #e6defa; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.carta-cant { position: absolute; top: -6px; right: -6px; min-width: 24px; padding: 2px 6px; border-radius: 999px; background: var(--oro); color: var(--noche); font-size: .72rem; font-weight: 800; line-height: 1.2; box-shadow: 0 2px 4px rgba(0, 0, 0, .4); }
+.ficha--cartas-reales .carta-img--vacia { background: repeating-linear-gradient(45deg, #3a2f62, #3a2f62 6px, #43376f 6px, #43376f 12px); font-size: 2rem; }
+.regla-fila--rejilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 12px; overflow: visible; margin: 6px 0 12px; padding: 4px 2px; }
+.regla-fila--rejilla .fila-carta { width: auto; }
+.regla-fila--rejilla .fila-carta--no .carta-img { opacity: 1; }
+.regla-fila--rejilla .fila-carta--no .carta-img img { filter: grayscale(1) brightness(.7); }
+.fila-cinta { position: absolute; left: 0; right: 0; bottom: 10%; padding: 2px 0; text-align: center; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.fila-carta--si .fila-cinta { background: rgba(46, 160, 95, .92); color: #fff; }
+.fila-carta--no .fila-cinta { background: rgba(200, 60, 60, .92); color: #fff; }
+.carta-hoja { width: 100%; max-width: 520px; max-height: 92vh; margin: auto auto 0; padding: 0; border: 0; background: transparent; color: var(--texto); overflow: visible; }
+.carta-hoja::backdrop { background: rgba(8, 5, 24, .75); }
+.carta-hoja[open] .carta-hoja-caja { animation: hoja-sube .22s ease-out; }
+.carta-hoja-caja { position: relative; max-height: 92vh; overflow-y: auto; padding: 10px 20px 24px; border-radius: 20px 20px 0 0; background: var(--superficie); border: 1px solid var(--borde-suave); border-bottom: 0; transition: transform .15s; }
+.carta-hoja-asa { display: block; width: 40px; height: 5px; margin: 0 auto 10px; border-radius: 3px; background: rgba(255, 255, 255, .25); }
+.carta-hoja-cerrar { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .08); color: var(--texto); font-size: 1rem; }
+.carta-hoja-imagen { display: grid; place-items: center; margin: 4px 0 14px; }
+.carta-hoja-imagen img { width: min(62vw, 240px); border-radius: 4.5% / 3.2%; box-shadow: 0 10px 28px rgba(0, 0, 0, .55); }
+.carta-hoja-imagen .carta-img { width: min(50vw, 180px); cursor: default; }
+.carta-hoja h3 { margin: 0 0 4px; font-size: 1.2rem; text-align: center; }
+.carta-hoja-meta { margin: 0 0 10px; text-align: center; font-size: .86rem; color: var(--oro-claro); }
+.carta-hoja-meta:empty { display: none; }
+.carta-hoja-texto { line-height: 1.5; color: #e6defa; }
+@keyframes hoja-sube { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .carta-hoja[open] .carta-hoja-caja { animation: none; } }
+.regla .regla-catalogo--album { padding: 0; }
+.ficha--cartas-reales .regla-catalogo--album .carta-img img, .ficha--cartas-reales .regla-fila--rejilla .carta-img img { position: absolute; inset: 0; }
+
+/* Spec 063: cuadro de reparto según cuántos juegan */
+.regla-reparto { width: 100%; margin: 8px 0 12px; border-collapse: separate; border-spacing: 0; border: 1px solid var(--borde-suave); border-radius: 12px; overflow: hidden; font-size: .92rem; table-layout: fixed; }
+.regla-reparto th, .regla-reparto td { padding: 8px 6px; text-align: center; vertical-align: middle; line-height: 1.25; overflow-wrap: anywhere; }
+.regla-reparto thead th { background: rgba(255, 255, 255, .08); color: var(--oro-claro); font-size: .76rem; font-weight: 700; letter-spacing: .02em; }
+.regla-reparto tbody th { background: rgba(240, 190, 90, .1); color: var(--texto); font-weight: 800; font-size: 1rem; }
+.regla-reparto tbody td { color: #e6defa; }
+.regla-reparto tbody tr:nth-child(even) td { background: rgba(255, 255, 255, .03); }
+.regla-reparto tbody tr { cursor: pointer; }
+.regla-reparto tbody tr + tr > * { border-top: 1px solid rgba(255, 255, 255, .06); }
+.regla-reparto tbody tr.reparto-elegida > * { background: rgba(240, 190, 90, .28); color: #fff; }
+.reparto-nota { margin: -4px 0 12px; font-size: .86rem; color: #cfc4ef; }
+/* Spec 076: botones para elegir entre varios cuadros */
+.reparto-botones { flex-wrap: nowrap; gap: 6px; margin: 8px 0 2px; }
+.reparto-botones .chip { flex: 1 1 0; min-width: 0; padding: 6px 4px; font-size: .82rem; white-space: nowrap; }
+.regla-reparto thead th { font-size: .68rem; overflow-wrap: normal; word-break: normal; hyphens: auto; padding: 8px 3px; }
+.regla-reparto td { overflow-wrap: normal; word-break: normal; hyphens: auto; }
+.regla-reparto--ancho td { font-size: .76rem; padding: 7px 2px; }
+.regla-reparto--ancho tbody th { font-size: .82rem; padding: 7px 2px; }
+
+/* Spec 077: partes destacadas en una sección y sección a pantalla completa (el cuadro "Tu turno" de Saboteur) */
+.regla-parte--destaca { margin: 10px 0; padding: 10px 12px; border-radius: 12px; background: rgba(240, 190, 90, .12); border: 1px solid rgba(240, 190, 90, .4); }
+.regla .regla-parte--destaca h4 { color: var(--oro); }
+.regla-ampliar { float: right; margin: -4px 0 0 8px; font-size: .85rem; }
+.regla h3:has(> .regla-ampliar) { display: flow-root; }
+.regla--pantalla { position: fixed; inset: 0; z-index: 60; margin: 0; border-radius: 0; overflow: auto; background: var(--noche, #14121f); padding: 16px 16px 40px; font-size: 1.12rem; }
+.regla--pantalla h3 { font-size: 1.5rem; }
+.regla--pantalla .regla-parte h4 { font-size: 1.2rem; }

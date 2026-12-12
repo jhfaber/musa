@@ -1,0 +1,180 @@
+{
+  "jugadores": "5 a 10",
+  "duracion": "45 min",
+  "necesitas": "tablero, cartas de rol y de partido, cartas de política, tarjetas Ja/Nein y marcadores.",
+  "empezar": [
+    {
+      "t": "Objetivo",
+      "p": [
+        "**Liberales:** aprobar 5 leyes liberales o **matar a Hitler**.",
+        "**Fascistas:** aprobar 6 leyes fascistas o lograr que **Hitler sea elegido Canciller** cuando ya hay 3 leyes fascistas."
+      ]
+    },
+    {
+      "t": "Roles",
+      "reparto": {
+        "columnas": [
+          "🕊️ Liberales",
+          "🐍 Fascistas",
+          "💀 Hitler"
+        ],
+        "filas": [
+          [
+            "5",
+            "3",
+            "1",
+            "1"
+          ],
+          [
+            "6",
+            "4",
+            "1",
+            "1"
+          ],
+          [
+            "7",
+            "4",
+            "2",
+            "1"
+          ],
+          [
+            "8",
+            "5",
+            "2",
+            "1"
+          ],
+          [
+            "9",
+            "5",
+            "3",
+            "1"
+          ],
+          [
+            "10",
+            "6",
+            "3",
+            "1"
+          ]
+        ],
+        "nota": "Con 5 o 6, el fascista y Hitler se conocen. Con 7 o más, los fascistas se conocen y conocen a Hitler, pero Hitler no los conoce."
+      }
+    },
+    {
+      "t": "Una ronda",
+      "p": [
+        "**1.** El Presidente (va rotando) elige a un Canciller.",
+        "**2.** Todos votan **Ja** o **Nein** a la vez.",
+        "**3.** Si gana el Ja: el Presidente roba 3 leyes, descarta 1 en secreto y pasa 2 al Canciller, que descarta otra y aprueba la que queda.",
+        "Si gana el Nein: pasa el turno de Presidente. A los **3 rechazos seguidos**, se aprueba la ley de arriba del mazo."
+      ]
+    },
+    {
+      "t": "Poderes",
+      "p": [
+        "Al aprobar leyes fascistas, el Presidente puede ganar un poder: investigar la lealtad de alguien, elegir al siguiente Presidente, ver las 3 leyes de arriba o **ejecutar** a un jugador."
+      ]
+    },
+    {
+      "t": "Mentir",
+      "p": [
+        "**Todos** pueden mentir sobre lo que saben en secreto. La única excepción: si Hitler es ejecutado, o elegido Canciller con 3 o más leyes fascistas, tiene que decir que es Hitler."
+      ]
+    }
+  ],
+  "reglamento": [
+    {
+      "t": "Preparación",
+      "p": [
+        "Reparte las cartas de rol en secreto.",
+        "Todos cierran los ojos; los fascistas (y Hitler, según el número de jugadores) los abren para reconocerse, como dice la caja.",
+        "Se barajan las 17 leyes (11 fascistas y 6 liberales)."
+      ]
+    },
+    {
+      "t": "Elegir Canciller",
+      "p": [
+        "El Presidente nominará a otro jugador como Canciller.",
+        "No puede ser quien fue Presidente o Canciller **del gobierno anterior elegido**. Con 5 o menos jugadores vivos, solo se excluye al Canciller anterior."
+      ]
+    },
+    {
+      "t": "Votación",
+      "p": [
+        "Todos votan a la vez con las tarjetas Ja/Nein, candidatos incluidos, y las muestran juntas.",
+        "**Empate o mayoría de Nein:** el gobierno no sale, el cartel de Presidente pasa al siguiente y el **marcador de elecciones** avanza 1.",
+        "**Tres rechazos seguidos:** se aprueba de inmediato la ley de arriba del mazo, **sin poder** (se ignora). El marcador vuelve a cero y se borran las restricciones: cualquiera puede ser Canciller en la siguiente elección.",
+        "**Mayoría de Ja:** asumen. Si ya hay **3 o más leyes fascistas**, se pregunta si el Canciller es Hitler: si lo es, ganan los fascistas."
+      ]
+    },
+    {
+      "t": "Legislación",
+      "p": [
+        "El Presidente roba 3 leyes, descarta 1 boca abajo y pasa 2 al Canciller, que descarta 1 y aprueba la otra.",
+        "En silencio: sin palabras, gestos ni trucos (no vale elegir al azar ni pasar las cartas de a una). Las descartadas nunca se muestran.",
+        "Después pueden contar lo que quieran, aunque sea mentira.",
+        "Si quedan menos de 3 leyes en el mazo, se barajan con el descarte."
+      ]
+    },
+    {
+      "t": "Poderes del Presidente",
+      "p": [
+        "Según cuántos juegan, cada ley fascista aprobada le da al Presidente un poder (casilla del tablero). **Debe usarlo** antes de seguir, una sola vez:"
+      ],
+      "reparto": {
+        "columnas": [
+          "1.ª ley",
+          "2.ª ley",
+          "3.ª ley",
+          "4.ª y 5.ª"
+        ],
+        "filas": [
+          [
+            "5 o 6",
+            "—",
+            "—",
+            "Ver las 3 de arriba",
+            "Ejecutar"
+          ],
+          [
+            "7 u 8",
+            "—",
+            "Investigar lealtad",
+            "Elegir Presidente",
+            "Ejecutar"
+          ],
+          [
+            "9 o 10",
+            "Investigar lealtad",
+            "Investigar lealtad",
+            "Elegir Presidente",
+            "Ejecutar"
+          ]
+        ]
+      }
+    },
+    {
+      "t": "Cada poder, explicado",
+      "p": [
+        "🔍 **Investigar lealtad:** el investigado le muestra al Presidente su carta de **partido** (no la de rol). El Presidente puede contar la verdad o mentir. **Nadie puede ser investigado dos veces.**",
+        "🗳️ **Elección especial:** el Presidente elige a cualquier otro jugador como próximo candidato (aunque tenga restricción). Después, el turno vuelve a la izquierda del Presidente que la convocó.",
+        "👀 **Ver las 3 de arriba:** el Presidente mira en secreto las 3 leyes de arriba y las deja en el mismo orden.",
+        "💀 **Ejecutar:** el Presidente elimina a un jugador. Si era Hitler, **ganan los liberales**. Si no, **no se dice** qué era. El ejecutado ya no habla, no vota ni puede ser elegido."
+      ]
+    },
+    {
+      "t": "Veto",
+      "p": [
+        "Desde la **5.ª ley fascista**: el Canciller puede pedir veto en vez de aprobar. Si el Presidente acepta, se descartan las 2 leyes; si no, el Canciller aprueba una.",
+        "Cada veto cuenta como gobierno fallido: el **marcador de elecciones avanza 1**."
+      ]
+    },
+    {
+      "t": "Fin de la partida",
+      "p": [
+        "Los liberales ganan con 5 leyes liberales o al ejecutar a Hitler.",
+        "Los fascistas ganan con 6 leyes fascistas o si Hitler es elegido Canciller con 3 o más leyes fascistas aprobadas.",
+        "**La única vez que no se puede mentir:** si Hitler es ejecutado, o elegido Canciller con 3 o más leyes fascistas, tiene que decir que es Hitler."
+      ]
+    }
+  ]
+}

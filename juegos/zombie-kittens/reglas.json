@@ -1,0 +1,253 @@
+{
+  "jugadores": "2 a 5",
+  "duracion": "15 min",
+  "necesitas": "el mazo de 61 cartas. Según cuántos juegan se usan solo algunas (mira el cuadro de Preparación).",
+  "empezar": [
+    {
+      "t": "Objetivo",
+      "p": [
+        "Ser el **último jugador vivo**. Quien roba un **Gatito Explosivo** muere… pero un **Gatito Zombi** puede salvarlo o revivir a otro."
+      ]
+    },
+    {
+      "t": "Preparación",
+      "p": [
+        "**1.** Aparta los **4 Gatitos Explosivos**.",
+        "**2.** Deja solo las cartas del cuadro según cuántos juegan; las demás salen del juego.",
+        "**3.** Da **1 Gatito Zombi** a cada jugador (con 4 sobra uno: va al mazo).",
+        "**4.** Baraja y reparte **7 cartas** más: cada uno tiene **8**.",
+        "**5.** Mete en el mazo **1 Gatito Explosivo menos que jugadores** y baraja."
+      ],
+      "reparto": {
+        "columnas": [
+          "Qué cartas se usan",
+          "Cartas"
+        ],
+        "filas": [
+          [
+            "2",
+            "Solo las **con** huella de pata",
+            "24"
+          ],
+          [
+            "3",
+            "Solo las **sin** huella de pata",
+            "33"
+          ],
+          [
+            "4 o 5",
+            "**Todas**",
+            "61"
+          ]
+        ]
+      }
+    },
+    {
+      "t": "Tu turno",
+      "p": [
+        "Juega las cartas que quieras (o ninguna).",
+        "Termina **robando 1 carta** del mazo… y que no sea un Gatito Explosivo."
+      ]
+    },
+    {
+      "t": "Gatito Zombi",
+      "p": [
+        "Si robas un Gatito Explosivo, juégalo y **no mueres**: vuelves a meter el explosivo en el mazo, en secreto y donde quieras.",
+        "Si hay jugadores muertos, **tienes que revivir a uno** (y meter también su explosivo).",
+        "No es obligatorio: a veces conviene morir un rato."
+      ]
+    },
+    {
+      "t": "Si mueres",
+      "p": [
+        "Pones el Gatito Explosivo boca arriba frente a ti y **te quedas con tus cartas**.",
+        "Muerto no juegas turnos, pero sí puedes jugar **Nope** y las cartas que dicen **\"now\"**, en cualquier momento."
+      ]
+    }
+  ],
+  "reglamento": [
+    {
+      "t": "Si robas un Gatito Explosivo",
+      "p": [
+        "Muéstralo de inmediato.",
+        "Con un **Gatito Zombi**: lo descartas y metes el explosivo en el mazo donde quieras, sin mirar ni reordenar las demás (puedes hacerlo bajo la mesa). Tu turno termina.",
+        "Truco: ponerlo justo arriba perjudica al siguiente.",
+        "Sin Gatito Zombi (o si no quieres usarlo), **mueres**. Se puede morir las veces que sea."
+      ]
+    },
+    {
+      "t": "Estar muerto",
+      "p": [
+        "No juegas turnos, pero sigues en la partida.",
+        "Puedes jugar **Nope** y cualquier carta con **\"now\"** en cualquier momento.",
+        "A un muerto no se le pueden robar cartas (no vale Favor ni pareja de gatos), salvo que una carta lo diga."
+      ]
+    },
+    {
+      "t": "Volver a la vida",
+      "p": [
+        "Cuando otro juega un Gatito Zombi y hay muertos, elige a uno para revivir.",
+        "Él descarta el Gatito Zombi y mete en el mazo **los dos** Gatitos Explosivos (el suyo y el tuyo), cada uno en un lugar secreto.",
+        "Vuelves a estar vivo y juegas tus turnos normalmente. Ojo: quien te revive solo gana si tú mueres antes."
+      ]
+    },
+    {
+      "t": "Ataques que se acumulan",
+      "p": [
+        "Un **Ataque** hace que el siguiente juegue **2 turnos**. Si la víctima responde con otro Ataque, el siguiente juega **4**.",
+        "Si la víctima ya jugó 1 de sus 2 turnos y luego ataca, el siguiente juega **3** (el que le quedaba más 2).",
+        "El **Ataque de los muertos** suma 3 turnos por cada muerto, y también se acumula."
+      ]
+    },
+    {
+      "t": "Combos (después de la primera partida)",
+      "p": [
+        "**Dos iguales:** cualquier pareja con el mismo nombre (no solo gatos) te deja robar 1 carta al azar a otro jugador vivo.",
+        "**Tres iguales:** nombras la carta que quieres; si el otro la tiene, te la da.",
+        "En un combo se ignora lo que dicen las cartas."
+      ]
+    },
+    {
+      "t": "Mezclar con Exploding Kittens",
+      "p": [
+        "Zombie Kittens se juega solo, pero se puede combinar con otras versiones (la caja manda a la web, \"Zombie Apocalypse\").",
+        "Al mezclar, igual deja los Gatitos Explosivos en **uno menos que jugadores**."
+      ]
+    },
+    {
+      "t": "Fin de la partida",
+      "p": [
+        "Gana el **último jugador vivo**. El mazo nunca se acaba: hay explosivos suficientes para todos menos uno."
+      ]
+    }
+  ],
+  "pestanas": [
+    {
+      "id": "cartas",
+      "nombre": "Las cartas",
+      "secciones": [
+        {
+          "t": "Para salvarte o morir",
+          "cartas": [
+            {
+              "nombre": "Gatito Explosivo",
+              "emoji": "💣",
+              "cant": "4",
+              "texto": "Si lo robas, muéstralo. Sin un Gatito Zombi, **mueres**."
+            },
+            {
+              "nombre": "Gatito Zombi",
+              "emoji": "🧟",
+              "cant": "5",
+              "texto": "Te salva de explotar. Si hay muertos, revives a uno. Es la carta más poderosa."
+            }
+          ]
+        },
+        {
+          "t": "Para no robar",
+          "cartas": [
+            {
+              "nombre": "Saltar (Skip)",
+              "emoji": "⏭️",
+              "cant": "3",
+              "texto": "Terminas tu turno **sin robar**. Contra un Ataque, termina solo 1 de los 2 turnos."
+            },
+            {
+              "nombre": "Súper salto (Super Skip)",
+              "emoji": "⏩",
+              "cant": "2",
+              "texto": "Terminas tu turno sin robar; si debías jugar varios turnos, **los terminas todos**."
+            },
+            {
+              "nombre": "Ataque (Attack)",
+              "emoji": "⚔️",
+              "cant": "2",
+              "texto": "Terminas sin robar y el siguiente juega **2 turnos seguidos**. Se acumula."
+            },
+            {
+              "nombre": "Ataque de los muertos",
+              "emoji": "🪦",
+              "cant": "3",
+              "texto": "Terminas sin robar y el siguiente juega **3 turnos por cada muerto**. No sirve si no hay muertos."
+            }
+          ]
+        },
+        {
+          "t": "Para ver o mover el mazo",
+          "cartas": [
+            {
+              "nombre": "Ver el futuro (See the Future)",
+              "emoji": "🔮",
+              "cant": "4",
+              "texto": "Miras en secreto las **3 de arriba** y las dejas igual."
+            },
+            {
+              "nombre": "Cavar más hondo (Dig Deeper)",
+              "emoji": "⛏️",
+              "cant": "4",
+              "texto": "Robas la de arriba: si te gusta, te la quedas. Si no, **debes** robar la siguiente y devuelves la primera arriba."
+            },
+            {
+              "nombre": "Barajar (Shuffle) — now",
+              "emoji": "🔀",
+              "cant": "2",
+              "texto": "Barajas el mazo hasta que el siguiente diga \"para\". En cualquier momento, también muerto."
+            },
+            {
+              "nombre": "Clarividencia — now",
+              "emoji": "👁️",
+              "cant": "2",
+              "texto": "Cuando otro juega un Gatito Zombi, **ves dónde mete** los explosivos. En cualquier momento, también muerto."
+            }
+          ]
+        },
+        {
+          "t": "Contra otros jugadores",
+          "cartas": [
+            {
+              "nombre": "Nope",
+              "emoji": "🙅",
+              "cant": "5",
+              "texto": "Cancela cualquier acción, **menos** un Gatito Explosivo o un Gatito Zombi. En cualquier momento, también muerto. Un Nope sobre otro Nope lo anula."
+            },
+            {
+              "nombre": "Favor",
+              "emoji": "🎁",
+              "cant": "3",
+              "texto": "Otro jugador vivo te da 1 carta, la que él elija."
+            },
+            {
+              "nombre": "Gatos",
+              "emoji": "🐱",
+              "cant": "16",
+              "texto": "Solas no hacen nada. **Dos iguales** te dejan robar 1 carta al azar a un jugador vivo."
+            },
+            {
+              "nombre": "Clon (Clone)",
+              "emoji": "🪞",
+              "cant": "3",
+              "texto": "Se vuelve la carta que tiene debajo en el descarte. Solo en tu turno y vivo; no sobre otro Clon. Si robas un explosivo y arriba hay un Gatito Zombi, ¡te salva!"
+            }
+          ]
+        },
+        {
+          "t": "Para los muertos",
+          "cartas": [
+            {
+              "nombre": "Alimentar a los muertos — now",
+              "emoji": "🍖",
+              "cant": "2",
+              "texto": "Eliges un muerto: todos los vivos (menos tú) le dan 1 carta. En cualquier momento; los muertos también."
+            },
+            {
+              "nombre": "Ladrón de tumbas",
+              "emoji": "🏺",
+              "cant": "1",
+              "texto": "Cada muerto con cartas mete 1 de su mano en el mazo. No sirve si no hay muertos."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
