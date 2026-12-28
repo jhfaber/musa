@@ -1,0 +1,24 @@
+{
+  "jugadores": "2 o más",
+  "duracion": "5 min",
+  "necesitas": "cinta, un vaso plástico y algo para marcar la X y la O.",
+  "empezar": [
+    {
+      "t": "La idea",
+      "p": [
+        "Haz el triqui con **cinta**, en el piso o en una mesa.",
+        "Voltea el vaso **de un solo golpe**.",
+        "Si queda **parado**, pones tu **X** o tu **O**."
+      ]
+    }
+  ],
+  "reglamento": [
+    {
+      "t": "Gana",
+      "p": [
+        "El primero que hace **3 en línea**."
+      ]
+    }
+  ],
+  "pie": "Reglas de la casa para los eventos de All-afters."
+}

@@ -1,0 +1,265 @@
+/* Practica de Secret Hitler, La Comisión (spec 102). Colores del print and play: rojo y azul apagados, café de los votos. */
+.sh { --sh-rojo: #d8716d; --sh-azul: #6f97c7; --sh-cafe: #aa725d; --sh-oro: #c9a24a; --sh-oro2: #ecd18a; --sh-noche: #16213a;
+  --sh-papel: #fbf5e6; display: grid; gap: 12px; }
+.sh-azul { color: var(--sh-azul) !important; }
+.sh-rojo { color: var(--sh-rojo) !important; }
+.sh-nombre { color: var(--color); font-weight: 700; }
+
+/* Inicio */
+.sh-inicio p { margin: 0; line-height: 1.45; color: #f4eefe; }
+.sh-inicio b, .sh-ayuda b { color: var(--oro-claro); }
+.sh-etiqueta { font-weight: 700; color: var(--oro-claro) !important; }
+.sh-chips { justify-content: flex-start; gap: 6px; }
+.sh-ayuda { font-size: .86rem; color: #cfc4ef !important; }
+.sh-inicio > .boton { justify-self: start; }
+.sh-reparto { width: 100%; border-collapse: collapse; font-size: .84rem; color: #e6defa; text-align: center; }
+.sh-reparto th { font-size: .72rem; font-weight: 600; color: #cfc4ef; padding: 3px; }
+.sh-reparto td { padding: 4px; border-top: 1px solid rgba(255, 255, 255, .08); }
+.sh-reparto td:nth-child(2) { color: var(--sh-azul); }
+.sh-reparto td:nth-child(3), .sh-reparto td:nth-child(4), .sh-reparto td:nth-child(5) { color: var(--sh-rojo); }
+.sh-reparto td:nth-child(5) { font-weight: 700; }
+.sh-reparto .sh-activa { background: rgba(242, 196, 107, .14); font-weight: 700; }
+
+/* Tu rol */
+.sh-arriba { display: flex; align-items: center; gap: 8px; }
+.sh-mirol { flex: none; padding: 4px 10px; border-radius: 6px; font-weight: 800; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--sh-papel); }
+.sh-mirol--liberal { background: var(--sh-azul); }
+.sh-mirol--fascista { background: var(--sh-rojo); }
+.sh-mirol--hitler { background: #8d2f2b; box-shadow: inset 0 0 0 2px var(--sh-oro); }
+.sh-mirol-texto { flex: 1; font-size: .82rem; line-height: 1.3; color: #e6defa; }
+.sh-salir { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .2); background: none; color: #cfc4ef; cursor: pointer; }
+
+/* La mesa rectangular (spec 116): la proporción y el paño los pone el JS según cuántos juegan */
+.sh-mesa { position: relative; width: 100%; aspect-ratio: var(--aspecto, 2); margin: 8px 0 0; }
+.sh-mesa::before { content: ''; position: absolute; inset: var(--pano-y) var(--pano-x); border-radius: 16px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(170, 114, 93, .26), rgba(170, 114, 93, .1));
+  border: 1px solid rgba(242, 196, 107, .18); box-shadow: inset 0 0 24px rgba(0, 0, 0, .25); }
+.sh-asiento { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 1px; width: 56px;
+  padding: 0; border: 0; background: none; font: inherit; color: inherit; transition: opacity .3s; }
+button.sh-asiento { cursor: pointer; }
+.sh-ficha { position: relative; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--sh-noche); border: 2.5px solid var(--color); color: var(--color); font-weight: 800; font-size: .95rem; transition: transform .2s, box-shadow .2s; }
+.sh-asiento--tu .sh-ficha { width: 42px; height: 42px; background: var(--color); color: var(--sh-noche); }
+.sh-quien { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .7rem; font-weight: 700; color: #e6defa; }
+.sh-asiento--turno .sh-ficha { box-shadow: 0 0 0 4px rgba(242, 196, 107, .45); }
+.sh-asiento--comision .sh-ficha { box-shadow: 0 0 0 3px var(--sh-papel), 0 0 0 5px var(--sh-cafe); }
+.sh-asiento--toca .sh-ficha { animation: sh-latido 1.1s ease-in-out infinite; }
+@keyframes sh-latido { 50% { box-shadow: 0 0 0 5px rgba(242, 196, 107, .6); transform: scale(1.06); } }
+.sh-asiento--muerto { opacity: .4; }
+.sh-asiento--muerto .sh-ficha { border-style: dashed; }
+.sh-placas { position: absolute; top: -11px; display: flex; gap: 2px; }
+.sh-placa { padding: 0 4px; border-radius: 3px; font-style: normal; font-size: .58rem; font-weight: 800; letter-spacing: .04em; line-height: 1.5; color: var(--sh-noche); }
+.sh-placa--p { background: var(--sh-oro2); }
+.sh-placa--c { background: var(--sh-papel); }
+.sh-rol { position: absolute; left: -6px; bottom: -4px; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center;
+  font-style: normal; font-size: .58rem; font-weight: 800; color: #fff; }
+.sh-rol--fascista { background: var(--sh-rojo); }
+.sh-rol--hitler { background: #8d2f2b; box-shadow: 0 0 0 1.5px var(--sh-oro); }
+.sh-rol--liberal { background: var(--sh-azul); }
+.sh-lupa { position: absolute; right: -8px; top: -6px; font-style: normal; font-size: .62rem; }
+.sh-voto { position: absolute; right: -6px; top: 20px; padding: 1px 3px; border-radius: 3px; font-size: .56rem; font-weight: 800; animation: sh-entra .35s ease-out; }
+.sh-voto--ja { background: var(--sh-papel); color: var(--sh-cafe); border: 1px solid var(--sh-cafe); }
+.sh-voto--nein { background: var(--sh-cafe); color: var(--sh-papel); }
+.sh-pista { position: absolute; left: -8px; top: -6px; padding: 0 3px; border-radius: 4px; font-size: .56rem; font-weight: 800; color: #fff;
+  background: color-mix(in srgb, var(--sh-rojo) calc(var(--p) * 100%), var(--sh-azul)); }
+.sh-centro { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 62%; text-align: center; }
+.sh-centro p { margin: 0; }
+.sh-centro-ley { font-family: var(--serif); font-size: 1.25rem; color: var(--oro-claro); }
+.sh-centro-dato { font-size: .74rem; color: #cfc4ef; }
+.sh-centro-dato b { color: var(--oro-claro); }
+.sh-tracker { display: flex; justify-content: center; gap: 6px; margin-top: 5px !important; }
+.sh-tracker i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--sh-oro); }
+.sh-tracker i.lleno { background: var(--sh-rojo); border-color: var(--sh-rojo); }
+.sh-nota { margin: -4px 0 0; font-size: .76rem; color: #cfc4ef; }
+
+/* Qué hacer ahora */
+.sh-accion { display: grid; gap: 8px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, .06); }
+.sh-aviso { margin: 0; min-height: 2.6em; line-height: 1.45; font-size: .95rem; color: #f4eefe; }
+.sh-aviso b { color: var(--oro-claro); }
+.sh-aviso em { display: block; margin-top: 2px; font-style: normal; font-size: .85rem; color: var(--sh-rojo); }
+.sh-botones { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.sh-botones:empty { display: none; }
+.sh-carta { width: 76px; aspect-ratio: 5 / 7; border-radius: 8px; font-family: var(--serif); font-size: 1.35rem; font-weight: 800; cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .35); transition: transform .15s; }
+.sh-carta:active { transform: translateY(2px); }
+.sh-carta--ja { background: var(--sh-papel); color: var(--sh-cafe); border: 3px double var(--sh-cafe); }
+.sh-carta--nein { background: var(--sh-cafe); color: var(--sh-papel); border: 3px double var(--sh-papel); }
+.sh-dice--liberal { background: var(--sh-azul) !important; color: #fff !important; }
+.sh-dice--fascista { background: var(--sh-rojo) !important; color: #fff !important; }
+.sh-sobre { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px; font-size: .85rem; color: #cfc4ef; }
+.sh-c { display: inline-grid; place-items: center; width: 34px; aspect-ratio: 5 / 7; border-radius: 4px; font-style: normal; font-size: .66rem; font-weight: 800; animation: sh-entra .4s ease-out backwards; }
+.sh-c:nth-of-type(2) { animation-delay: .1s; } .sh-c:nth-of-type(3) { animation-delay: .2s; } .sh-c:nth-of-type(4) { animation-delay: .3s; }
+.sh-c:nth-of-type(5) { animation-delay: .4s; } .sh-c:nth-of-type(6) { animation-delay: .5s; } .sh-c:nth-of-type(7) { animation-delay: .6s; }
+.sh-c--ja { background: var(--sh-papel); color: var(--sh-cafe); }
+.sh-c--nein { background: var(--sh-cafe); color: var(--sh-papel); }
+@keyframes sh-entra { from { opacity: 0; transform: translateY(-8px) rotateY(80deg); } }
+
+/* Tablero de la comisión (spec 103): la imagen de nano banana tal cual; cada casilla es una capa encima */
+.sh-tablero { position: relative; margin: 0; aspect-ratio: 1312 / 762; border-radius: 6px; overflow: hidden;
+  background: url('img/comision-tablero.webp') center / 100% 100% no-repeat; box-shadow: 0 4px 14px rgba(0, 0, 0, .4); }
+.sh-casilla { position: absolute; }
+.sh-casilla--sigue { box-shadow: inset 0 0 0 2px var(--sh-oro2), 0 0 10px rgba(255, 230, 160, .7); border-radius: 3px; animation: sh-brilla 1.6s ease-in-out infinite; }
+@keyframes sh-brilla { 50% { box-shadow: inset 0 0 0 2px var(--sh-oro2), 0 0 16px rgba(255, 230, 160, .95); background: rgba(255, 246, 213, .14); } }
+/* La ficha de ley (4,6 × 6,4 en 4,8 × 6,6): casi llena la casilla */
+.sh-ley { position: absolute; inset: 3%; display: grid; place-items: center; align-content: center; gap: 4px; border-radius: 4px;
+  font-family: var(--serif); font-weight: 800; font-size: clamp(.55rem, 2.6vw, .85rem); letter-spacing: .1em; text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .45); }
+.sh-ley small { font-size: .7em; font-weight: 600; letter-spacing: .02em; text-transform: none; opacity: .85; }
+.sh-ley--liberal { background: linear-gradient(160deg, #8fb2dc, var(--sh-azul)); color: #f4f8ff; border: 2px solid #dbe8f7; }
+.sh-ley--fascista { background: linear-gradient(160deg, #e48c88, #b5504c); color: #fff2ee; border: 2px solid #f3d2cc; }
+.sh-ley--nueva { animation: sh-cae .6s cubic-bezier(.2, .9, .3, 1.2); }
+@keyframes sh-cae { from { opacity: 0; transform: translateY(-60px) rotate(-8deg) scale(1.15); } }
+
+/* Los tableros de la caja, simplificados */
+.sh-caja { display: grid; gap: 4px; }
+.sh-caja p { margin: 4px 0 0; font-size: .82rem; color: #e6defa; }
+.sh-caja p span { font-size: .72rem; color: #9d93bd; }
+.sh-fila { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.sh-hueco { display: grid; place-items: center; aspect-ratio: 46 / 64; max-height: 70px; border-radius: 5px; text-align: center; padding: 2px; }
+.sh-hueco--liberal { border: 1.5px solid var(--sh-azul); background: rgba(111, 151, 199, .1); }
+.sh-hueco--fascista { border: 1.5px solid var(--sh-rojo); background: rgba(216, 113, 109, .1); }
+.sh-hueco small { font-size: .56rem; line-height: 1.2; color: #cfc4ef; }
+.sh-mini { width: 100%; height: 100%; border-radius: 3px; }
+.sh-mini--liberal { background: linear-gradient(160deg, #8fb2dc, var(--sh-azul)); }
+.sh-mini--fascista { background: linear-gradient(160deg, #e48c88, #b5504c); }
+
+/* Lo que pasó: una tarjeta por ronda */
+.sh-registro { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.sh-t { --borde: rgba(255, 255, 255, .14); display: grid; gap: 8px; padding: 12px 14px 0; overflow: hidden;
+  border: 1px solid var(--borde); border-radius: 14px; background: linear-gradient(170deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .03));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25); font-size: .84rem; line-height: 1.35; color: #e6defa; }
+.sh-registro .sh-t:first-child { --borde: rgba(236, 209, 138, .45); }
+.sh-t-cabeza { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.sh-t-num { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sh-oro2); }
+.sh-t-voto { font-size: .76rem; font-weight: 700; text-align: right; }
+.sh-t-voto small { display: block; font-weight: 400; color: #cfc4ef; }
+.sh-t-voto--si { color: #7fdca0; }
+.sh-t-voto--no { color: var(--sh-rojo); }
+.sh-t-gob { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sh-t-gob > div, .sh-t-com { display: grid; gap: 2px; }
+.sh-t-etq { font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; color: #b9aedb; }
+.sh-t-gob .sh-nombre { font-size: .98rem; }
+.sh-t-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.sh-t-chips .sh-nombre { padding: 2px 8px; border: 1px solid color-mix(in srgb, var(--color) 55%, transparent); border-radius: 999px;
+  background: color-mix(in srgb, var(--color) 14%, transparent); font-size: .78rem; }
+.sh-t-res { margin: 2px -14px 0; padding: 9px 14px; background: rgba(255, 255, 255, .06); color: #cfc4ef; font-size: .86rem; }
+.sh-t--liberal .sh-t-res { background: linear-gradient(90deg, var(--sh-azul), #4f74a3); color: #fff; }
+.sh-t--fascista .sh-t-res, .sh-t--hitler .sh-t-res { background: linear-gradient(90deg, var(--sh-rojo), #a9433f); color: #fff; }
+.sh-t--hitler .sh-t-res { box-shadow: inset 0 0 0 2px var(--sh-oro); }
+.sh-t--rechazada { opacity: .72; }
+.sh-t--espera .sh-t-res { font-style: italic; }
+.sh-t-poder { margin: 0 -14px; padding: 7px 14px; border-top: 1px solid rgba(255, 255, 255, .08); font-size: .8rem; }
+.sh-t-por { margin: 0 -14px; padding: 7px 14px 9px; border-top: 1px solid rgba(255, 255, 255, .08); font-size: .78rem; color: #cfc4ef; }
+.sh-t-por summary { cursor: pointer; color: var(--sh-oro2); }
+.sh-t-por ul { display: grid; gap: 4px; margin: 6px 0 0; padding-left: 16px; }
+
+/* Fin */
+.sh-resumen p { margin: 0 0 6px; font-size: .86rem; color: #e6defa; }
+.sh-resumen table { width: 100%; border-collapse: collapse; font-size: .78rem; color: #e6defa; }
+.sh-resumen th { font-size: .68rem; font-weight: 600; color: #cfc4ef; text-align: left; padding: 2px 4px; }
+.sh-resumen td { padding: 4px; border-top: 1px solid rgba(255, 255, 255, .08); vertical-align: top; }
+.sh-r { white-space: nowrap; }
+.sh-r--fascista, .sh-r--hitler { color: var(--sh-rojo); font-weight: 700; }
+.sh-r--hitler::after { content: ' (H)'; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sh-asiento--toca .sh-ficha, .sh-casilla--sigue, .sh-ley--nueva, .sh-c, .sh-voto { animation: none; }
+}
+
+/* La 11.ª ley, fuera del tablero (spec 106) */
+.sh-once { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; padding: 8px 12px;
+  border: 1px dashed rgba(236, 209, 138, .5); border-radius: 10px; font-size: .8rem; color: #e6defa; }
+.sh-once--sigue { border-style: solid; box-shadow: 0 0 0 2px rgba(236, 209, 138, .25); }
+.sh-once .sh-ley { position: static; width: 64px; }
+
+/* Sospechas (spec 107): pantalla completa del modo aprendiz */
+/* Fila propia a todo lo ancho, debajo del rol (no aprieta el texto) */
+.sh-arriba:has(.sh-sospechas-boton) { flex-wrap: wrap; }
+.sh-sospechas-boton { order: 3; flex: 1 1 40%; padding: 9px 12px; border: 1px solid rgba(236, 209, 138, .5); border-radius: 999px;
+  background: rgba(236, 209, 138, .12); color: var(--sh-oro2); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
+.sh-sos { position: fixed; inset: 0; z-index: 50; display: grid; align-content: start; gap: 12px; overflow-y: auto;
+  padding: max(14px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  background: radial-gradient(120% 60% at 50% 0%, #2a2350, var(--sh-noche) 70%); color: #e6defa; overscroll-behavior: contain; }
+.sh-sos > * { width: 100%; max-width: 560px; margin-inline: auto; }
+.sh-sos-cabeza { position: sticky; top: calc(-1 * max(14px, env(safe-area-inset-top))); z-index: 1; display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 0; background: linear-gradient(#2a2350 80%, transparent); }
+.sh-sos-cabeza h2 { margin: 0; font-size: 1.2rem; color: var(--sh-oro2); }
+.sh-s-rec { padding: 12px 14px; border: 1px solid rgba(236, 209, 138, .45); border-radius: 14px; background: rgba(236, 209, 138, .08); }
+.sh-s-rec p { margin: 0; }
+.sh-s-rec-texto { margin-top: 4px !important; font-size: 1.02rem; font-weight: 700; }
+.sh-s-rec-por { margin-top: 4px !important; font-size: .8rem; color: #cfc4ef; }
+.sh-s-rec--espera { border-style: dashed; font-size: .84rem; color: #cfc4ef; }
+.sh-s-ojo { margin: 0; padding: 10px 12px; border-radius: 12px; background: rgba(216, 113, 109, .16); border: 1px solid rgba(216, 113, 109, .5); font-size: .84rem; }
+.sh-s-titulo { margin: 6px 0 0; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: #b9aedb; }
+.sh-sos .sh-s-lista, .sh-sos .sh-s-op { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sh-s-fila { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 12px;
+  background: linear-gradient(170deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02)); }
+.sh-s-fila--muerto { opacity: .5; }
+.sh-s-fila--tu { border-style: dashed; }
+.sh-s-nombre { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .95rem; }
+.sh-s-nombre small { color: #b9aedb; }
+.sh-s-sabe { padding: 1px 8px; border-radius: 999px; background: rgba(255, 255, 255, .12); font-size: .7rem; font-weight: 700; color: #f4eefe; }
+.sh-s-sabe--liberal { background: var(--sh-azul); }
+.sh-s-sabe--fascista { background: var(--sh-rojo); }
+.sh-s-sabe--hitler { background: #8d2f2b; box-shadow: inset 0 0 0 1px var(--sh-oro); }
+.sh-s-barras { display: grid; grid-template-columns: auto 1fr 3.2em; align-items: center; gap: 4px 8px; font-size: .74rem; color: #cfc4ef; }
+.sh-s-barras b { text-align: right; color: #f4eefe; }
+.sh-s-barra { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.sh-s-barra i { display: block; height: 100%; border-radius: inherit; }
+.sh-s-barra--f i { background: linear-gradient(90deg, #e48c88, var(--sh-rojo)); }
+.sh-s-barra--h i { background: linear-gradient(90deg, #b5504c, #8d2f2b); box-shadow: inset 0 0 0 1px var(--sh-oro); }
+.sh-s-por { display: grid; gap: 2px; margin: 0; padding-left: 16px; color: #d8cff3; }
+.sh-s-por li { font-size: .78rem; line-height: 1.35; }
+.sh-s-nada { margin: 0; font-size: .76rem; font-style: italic; color: #a99fcb; }
+.sh-s-op li { padding: 8px 12px; border-radius: 10px; background: rgba(255, 255, 255, .05); font-size: .82rem; }
+
+/* Specs 109 y 117: desde la ley 8 (y la 11) Hitler canciller gana */
+.sh-casilla--hitler { box-shadow: inset 0 0 0 2px rgba(216, 113, 109, .75); border-radius: 3px; }
+.sh-casilla--hitler.sh-casilla--sigue { box-shadow: inset 0 0 0 2px var(--sh-rojo), 0 0 12px rgba(216, 113, 109, .8); }
+.sh-marca-hitler { position: absolute; inset: auto 4% 6% 4%; padding: 2px 3px; border-radius: 3px; background: rgba(40, 10, 10, .78);
+  color: #ffd6d3; font-size: clamp(.42rem, 1.9vw, .62rem); font-weight: 700; line-height: 1.15; text-align: center; }
+
+/* Spec 111: el poder de cada casilla y, desde la 8, Hitler */
+.sh-marcas { position: absolute; inset: auto 4% 5% 4%; display: grid; gap: 2px; }
+.sh-marcas > span { position: static; padding: 2px 3px; border-radius: 3px; font-size: clamp(.42rem, 1.9vw, .62rem);
+  font-weight: 700; line-height: 1.15; text-align: center; }
+.sh-marca-poder { background: rgba(20, 16, 40, .82); color: var(--sh-oro2); }
+.sh-marcas .sh-marca-hitler { background: rgba(40, 10, 10, .82); color: #ffd6d3; }
+/* Spec 119: poder que depende de cuántos juegan ("👥 > 10"); apagado en la mesa donde no vale */
+.sh-marca-mesa { display: block; margin-top: 1px; color: #fff; font-weight: 800; }
+.sh-marcas .sh-marca-poder--no { background: rgba(20, 16, 40, .92); color: #b3aec4; filter: grayscale(1); }
+.sh-marca-poder--no .sh-marca-mesa { color: #ffd36b; }
+.sh-marcas .sh-marca-nein { background: rgba(120, 20, 20, .85); color: #fff; }   /* spec 115 */
+
+/* Spec 112: la Practica a pantalla completa (la del navegador o una vista que cubre la página) */
+.sh-col { display: grid; gap: 12px; align-content: start; min-width: 0; }
+:fullscreen:has(> .sh), :-webkit-full-screen:has(> .sh), .sh-cubre { width: 100vw; height: 100vh; height: 100dvh; overflow: auto;
+  box-sizing: border-box; padding: max(10px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
+  background: radial-gradient(120% 60% at 50% 0%, #2a2350, var(--sh-noche, #16213a) 70%); overscroll-behavior: contain; }
+.sh-cubre { position: fixed; inset: 0; z-index: 1000; }
+body.sh-sin-scroll { overflow: hidden; }
+.sh--grande { max-width: 560px; margin-inline: auto; }
+@media (min-width: 760px) {   /* pantalla ancha: la mesa a la izquierda, los tableros y lo que pasó a la derecha */
+  .sh--grande { max-width: 1200px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; column-gap: 20px; }
+  .sh--grande > .sh-arriba { grid-column: 1 / -1; }
+  .sh--grande .sh-col--mesa .sh-mesa { max-width: min(100%, max(360px, calc((100dvh - 230px) * var(--aspecto, 2)))); margin-inline: auto; }
+}
+
+/* Tus marcas (spec 114): puntito en el asiento y pantalla completa */
+.sh-marca { position: absolute; left: -7px; bottom: -5px; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center;
+  font-style: normal; font-size: .58rem; font-weight: 800; color: #fff; border: 1.5px solid var(--sh-noche); }
+.sh-marca--liberal { background: var(--sh-azul); }
+.sh-marca--fascista { background: var(--sh-rojo); }
+.sh-marca--dudo { background: #7d7799; }
+.sh-m-botones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.sh-m-boton { min-height: 40px; padding: 6px 4px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .04);
+  color: #d8cff3; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; transition: background .15s, border-color .15s; }
+.sh-m-boton--liberal.activo { background: var(--sh-azul); border-color: var(--sh-azul); color: #fff; }
+.sh-m-boton--dudo.activo { background: #7d7799; border-color: #9d97bb; color: #fff; }
+.sh-m-boton--fascista.activo { background: var(--sh-rojo); border-color: var(--sh-rojo); color: #fff; }
+.sh-m-cuenta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; font-size: .8rem; color: #cfc4ef; font-variant-numeric: tabular-nums; }
+.sh-m-leyenda { margin: 0; font-size: .72rem; color: #a99fcb; }
+.sh-m-total { margin: 0; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(236, 209, 138, .45); background: rgba(236, 209, 138, .08); font-size: .95rem; }
+.sh-m-total b { color: var(--sh-oro2); }
+.sh-m-ok { color: #7fe0a0; }
+.sh-m-mal { color: #ff8a78; }

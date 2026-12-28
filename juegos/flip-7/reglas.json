@@ -1,0 +1,429 @@
+{
+  "jugadores": "3 o más",
+  "duracion": "20 min",
+  "necesitas": "el mazo de Flip 7 With a Vengeance (108 cartas), papel y lápiz para los puntos. Si son más de 18, mejor con dos mazos.",
+  "empezar": [
+    {
+      "t": "Objetivo",
+      "p": [
+        "Ser el primero en llegar a **200 puntos**.",
+        "Cada ronda sumas lo que valen los números que volteaste. Pero si te sale un número **repetido**, te quemas y esa ronda no sumas nada.",
+        "Y ojo: hasta que termina la ronda, **tus cartas no están a salvo**."
+      ]
+    },
+    {
+      "t": "El mazo",
+      "p": [
+        "Mientras más alto el número, **más copias** hay: doce 13, doce 12, once 11… hasta un solo 1.",
+        "Además trae 3 números especiales (el **Cero**, el **7 de la mala suerte** y el **13 de la suerte**), 6 cartas que **restan** y 10 de **acción**. Las explica la pestaña **Las cartas**."
+      ]
+    },
+    {
+      "t": "Arranca la ronda",
+      "p": [
+        "Se baraja muy bien y se elige quien reparte.",
+        "Empezando por su izquierda, el que reparte le da a cada uno **una carta boca arriba**.",
+        "Si sale una carta de **acción** o una que **resta**, se para y se resuelve en ese momento. Por eso algunos pueden quedar con varias cartas y otros con ninguna."
+      ]
+    },
+    {
+      "t": "¿Otra o me planto?",
+      "p": [
+        "Después, el que reparte le pregunta a cada uno, en orden, si quiere **otra carta** o **se planta**.",
+        "**Otra:** te da una carta boca arriba. Los números van en fila y las que restan encima.",
+        "**Me planto:** no pides más y giras tu primera carta de lado. Sigues en la ronda con lo que tienes.",
+        "**Te quemas** si te sale un número que **ya tenías**: volteas tus cartas boca abajo y quedas fuera de la ronda, con 0.",
+        "Se sigue dando vueltas hasta que nadie quede pidiendo."
+      ]
+    },
+    {
+      "t": "¡Flip 7!",
+      "p": [
+        "Si juntas **7 números distintos**, la ronda termina **para todos** al instante y ganas **15 puntos extra**.",
+        "Las cartas que restan **no cuentan** para los 7."
+      ]
+    },
+    {
+      "t": "Puntos de la ronda",
+      "p": [
+        "Se anotan al final, en este orden:",
+        "**1.** Suma tus números.",
+        "**2.** Si tienes el **÷2**, divide esa suma a la mitad (redondea hacia abajo).",
+        "**3.** Resta las demás cartas que restan. **Nunca** bajas de 0.",
+        "**4.** Si hiciste Flip 7, suma **15**.",
+        "Ejemplo: números que suman 48 → ÷2 = 24 → −4 = 20 → con Flip 7, **35**."
+      ]
+    },
+    {
+      "t": "Quién gana",
+      "p": [
+        "Al terminar una ronda en la que alguien llegó a **200 o más**, gana quien tenga **más puntos**."
+      ]
+    }
+  ],
+  "reglamento": [
+    {
+      "t": "Siguiente ronda",
+      "p": [
+        "Las cartas de la ronda se apartan **sin** volver a barajarlas en el mazo.",
+        "El mazo pasa a la izquierda: ese jugador reparte ahora.",
+        "Cuando se acaba el mazo, se barajan las apartadas y se forma uno nuevo. Si pasa en mitad de la ronda, las cartas que están frente a cada uno **se quedan donde están**, aunque esa persona ya se haya quemado."
+      ]
+    },
+    {
+      "t": "Cartas de acción",
+      "p": [
+        "Se resuelven **apenas salen**, y se usan una sola vez: después van a la pila de descarte.",
+        "Las puedes jugar sobre **cualquiera que no se haya quemado**: tú, los que siguen pidiendo y también los que ya se plantaron.",
+        "Si eres el único que no se ha quemado, te la aplicas a ti.",
+        "Si ya te plantaste y te cae una acción, la cumples, pero **no vuelves** a pedir cartas.",
+        "Si al principio de la ronda sale un **Cambia**, **Roba** o **Bota** y no hay cartas sobre las cuales usarlo, se descarta."
+      ]
+    },
+    {
+      "t": "Cartas que restan",
+      "p": [
+        "Se las puedes dar a **cualquiera que no se haya quemado**, incluso a quien ya se plantó. Si eres el único que queda, te la quedas.",
+        "No son números: **no cuentan** para el Flip 7 y **no te queman**.",
+        "Se pueden cambiar con **Cambia** o botar con **Bota**."
+      ]
+    },
+    {
+      "t": "Números especiales",
+      "p": [
+        "El **Cero**, el **7 de la mala suerte** y el **13 de la suerte** se pueden robar y cambiar como cualquier carta.",
+        "Su efecto te toca **mientras los tengas**; si te los quitan, deja de afectarte."
+      ]
+    },
+    {
+      "t": "Voltea cuatro, en detalle",
+      "p": [
+        "Recibes las 4 cartas **una por una**. Todas cuentan para las 4: números, acciones y las que restan.",
+        "Paras antes si haces **Flip 7** o si **te quemas**.",
+        "Las acciones y las que restan que salgan se resuelven **en orden al terminar las 4**, si no te quemaste."
+      ]
+    },
+    {
+      "t": "Aclaraciones",
+      "p": [
+        "El manual no lo dice; así lo juega la Practica, según las preguntas frecuentes del juego:",
+        "Si **Roba** o **Cambia** te dan un número que ya tienes, **te quemas**. Esas jugadas sí se permiten.",
+        "Si haces **Flip 7** en mitad de un Voltea cuatro, las acciones que estaban esperando **no se juegan**.",
+        "Recibir el **7 de la mala suerte** teniendo otro 7 **no te quema**: primero botas lo demás.",
+        "🏠 **Regla de la casa:** si al llegar a 200 hay **empate arriba**, los empatados juegan **otra ronda** para desempatar."
+      ]
+    },
+    {
+      "t": "Modo brutal (opcional)",
+      "p": [
+        "Para una partida más despiadada, se juega igual pero:",
+        "Tu puntaje de la ronda **sí puede quedar negativo**.",
+        "Las cartas que restan se le pueden dar a **cualquiera**, aunque ya se haya quemado.",
+        "Si haces **Flip 7**, eliges: sumarte 15 o **quitarle 15** a otro jugador."
+      ]
+    },
+    {
+      "t": "De dos o solo",
+      "p": [
+        "El juego es para 3 o más. Si son menos, el reto es contar **cuántas rondas** te toma llegar a 200."
+      ]
+    }
+  ],
+  "pestanas": [
+    {
+      "id": "cartas",
+      "nombre": "Las cartas",
+      "secciones": [
+        {
+          "t": "Números (92 cartas)",
+          "p": [
+            "Cada número trae tantas copias como su valor: así es más fácil quemarse con los altos."
+          ],
+          "tabla": [
+            [
+              "13",
+              "12 + el 13 de la suerte"
+            ],
+            [
+              "12",
+              "12"
+            ],
+            [
+              "11",
+              "11"
+            ],
+            [
+              "10",
+              "10"
+            ],
+            [
+              "9",
+              "9"
+            ],
+            [
+              "8",
+              "8"
+            ],
+            [
+              "7",
+              "6 + el 7 de la mala suerte"
+            ],
+            [
+              "6",
+              "6"
+            ],
+            [
+              "5",
+              "5"
+            ],
+            [
+              "4",
+              "4"
+            ],
+            [
+              "3",
+              "3"
+            ],
+            [
+              "2",
+              "2"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "0",
+              "1 (el Cero)"
+            ]
+          ]
+        },
+        {
+          "t": "Números especiales",
+          "cartas": [
+            {
+              "nombre": "El Cero",
+              "emoji": "0️⃣",
+              "cant": "1",
+              "texto": "Tu puntaje de la ronda es **0**, salvo que hagas **Flip 7**. Mientras lo tengas, **tienes que seguir pidiendo**. Cuenta como uno de los 7 números. Ojo: si te hacen un **Una más**, puede que ya no alcances los 7."
+            },
+            {
+              "nombre": "7 de la mala suerte",
+              "emoji": "🐈‍⬛",
+              "cant": "1",
+              "texto": "Botas **todos tus números y las cartas que restan**: solo te queda el 7. Lo bueno: **no te quemas** al recibirlo. Si te cae en un **Voltea cuatro**, primero botas lo anterior y después sigues volteando las que faltan."
+            },
+            {
+              "nombre": "13 de la suerte",
+              "emoji": "🍀",
+              "cant": "1",
+              "texto": "Puedes tener **otro 13** sin quemarte. Los dos suman y cuentan para el Flip 7. Pero si te sale un **tercer 13**, te quemas."
+            }
+          ]
+        },
+        {
+          "t": "Acción (10 cartas, 2 de cada una)",
+          "cartas": [
+            {
+              "nombre": "Una más",
+              "emoji": "☝️",
+              "cant": "2",
+              "texto": "Obligas a alguien a recibir **la siguiente carta**. Si es de acción, esa persona la resuelve. Después **tiene que plantarse**."
+            },
+            {
+              "nombre": "Voltea cuatro",
+              "emoji": "4️⃣",
+              "cant": "2",
+              "texto": "Obligas a alguien a recibir **4 cartas**, una por una. Para antes si hace Flip 7 o se quema. Las acciones y las que restan se resuelven al final."
+            },
+            {
+              "nombre": "Cambia",
+              "emoji": "🔄",
+              "cant": "2",
+              "texto": "Cambia **dos cartas boca arriba** de lugar: una tuya con la de otro, o entre otros dos jugadores."
+            },
+            {
+              "nombre": "Roba",
+              "emoji": "🫳",
+              "cant": "2",
+              "texto": "Te llevas **cualquier carta boca arriba** de la mesa y la pones en tu fila."
+            },
+            {
+              "nombre": "Bota",
+              "emoji": "🗑️",
+              "cant": "2",
+              "texto": "Obligas a alguien a botar **una carta**, y **tú eliges cuál**."
+            }
+          ]
+        },
+        {
+          "t": "Restan (6 cartas, 1 de cada una)",
+          "cartas": [
+            {
+              "nombre": "−2, −4, −6, −8 y −10",
+              "emoji": "➖",
+              "cant": "5",
+              "texto": "Restan ese valor a la suma de tus números. Se le dan a cualquiera que no se haya quemado."
+            },
+            {
+              "nombre": "÷2",
+              "emoji": "➗",
+              "cant": "1",
+              "texto": "Divide a la mitad la suma de tus números (hacia abajo). Va **antes** de las demás que restan."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practica",
+      "nombre": "Practica",
+      "modulo": "practica.js"
+    }
+  ],
+  "practica": {
+    "_ayuda": "Datos de la Practica (spec 096): la meta, el bono y cuántos números distintos son un Flip 7, y el mazo de 108 cartas (una prueba revisa que coincida con la pestaña Las cartas).",
+    "meta": 200,
+    "bono": 15,
+    "flip": 7,
+    "mazo": [
+      {
+        "tipo": "numero",
+        "v": 13,
+        "cant": 12
+      },
+      {
+        "tipo": "numero",
+        "v": 12,
+        "cant": 12
+      },
+      {
+        "tipo": "numero",
+        "v": 11,
+        "cant": 11
+      },
+      {
+        "tipo": "numero",
+        "v": 10,
+        "cant": 10
+      },
+      {
+        "tipo": "numero",
+        "v": 9,
+        "cant": 9
+      },
+      {
+        "tipo": "numero",
+        "v": 8,
+        "cant": 8
+      },
+      {
+        "tipo": "numero",
+        "v": 7,
+        "cant": 6
+      },
+      {
+        "tipo": "numero",
+        "v": 6,
+        "cant": 6
+      },
+      {
+        "tipo": "numero",
+        "v": 5,
+        "cant": 5
+      },
+      {
+        "tipo": "numero",
+        "v": 4,
+        "cant": 4
+      },
+      {
+        "tipo": "numero",
+        "v": 3,
+        "cant": 3
+      },
+      {
+        "tipo": "numero",
+        "v": 2,
+        "cant": 2
+      },
+      {
+        "tipo": "numero",
+        "v": 1,
+        "cant": 1
+      },
+      {
+        "tipo": "numero",
+        "v": 13,
+        "especial": "suerte13",
+        "cant": 1
+      },
+      {
+        "tipo": "numero",
+        "v": 7,
+        "especial": "mala7",
+        "cant": 1
+      },
+      {
+        "tipo": "numero",
+        "v": 0,
+        "especial": "cero",
+        "cant": 1
+      },
+      {
+        "tipo": "resta",
+        "v": 2,
+        "cant": 1
+      },
+      {
+        "tipo": "resta",
+        "v": 4,
+        "cant": 1
+      },
+      {
+        "tipo": "resta",
+        "v": 6,
+        "cant": 1
+      },
+      {
+        "tipo": "resta",
+        "v": 8,
+        "cant": 1
+      },
+      {
+        "tipo": "resta",
+        "v": 10,
+        "cant": 1
+      },
+      {
+        "tipo": "mitad",
+        "cant": 1
+      },
+      {
+        "tipo": "accion",
+        "accion": "una",
+        "cant": 2
+      },
+      {
+        "tipo": "accion",
+        "accion": "cuatro",
+        "cant": 2
+      },
+      {
+        "tipo": "accion",
+        "accion": "cambia",
+        "cant": 2
+      },
+      {
+        "tipo": "accion",
+        "accion": "roba",
+        "cant": 2
+      },
+      {
+        "tipo": "accion",
+        "accion": "bota",
+        "cant": 2
+      }
+    ]
+  }
+}

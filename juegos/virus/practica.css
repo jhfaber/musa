@@ -1,0 +1,94 @@
+/* Practica de Virus! (spec 101) */
+.vi { display: grid; gap: 10px; }
+.vi-inicio { display: grid; gap: 10px; }
+.vi-inicio p { margin: 0; line-height: 1.45; color: #f4eefe; }
+.vi-inicio b, .vi-ayuda b { color: var(--oro-claro); }
+.vi-etiqueta { font-weight: 700; color: var(--oro-claro) !important; }
+.vi-chips { justify-content: flex-start; gap: 6px; }
+.vi-ayuda { font-size: .86rem; color: #cfc4ef !important; }
+.vi-inicio > .boton { justify-self: start; }
+
+/* Barra de arriba */
+.vi-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: .8rem; color: #cfc4ef; }
+.vi-barra b { color: var(--oro-claro); }
+.vi-mazo { margin-left: auto; padding: 2px 8px; border: 1px solid rgba(242, 196, 107, .5); border-radius: 999px; color: var(--oro-claro); font-weight: 700; }
+
+/* Jugadores */
+.vi-rivales { display: grid; gap: 6px; }
+.vi-rivales--muchos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vi-jugador { min-width: 0; padding: 6px 8px; border: 2px solid transparent; border-radius: 12px; background: rgba(255, 255, 255, .04); transition: border-color .3s, background .3s; }
+.vi-jugador--turno { border-color: var(--color); background: rgba(255, 255, 255, .08); }
+.vi-jugador--golpe { animation: vi-golpe .5s ease-out; }
+@keyframes vi-golpe { 30% { transform: translateX(-4px); } 60% { transform: translateX(4px); } }
+.vi-quien { display: flex; align-items: center; gap: 6px; width: 100%; margin: 0 0 5px; padding: 0; border: 0; background: none; font: inherit; font-size: .82rem; font-weight: 700; color: var(--color); text-align: left; }
+.vi-quien--toca { padding: 3px 6px; border: 2px dashed var(--color); border-radius: 8px; cursor: pointer; animation: vi-latido 1.2s ease-in-out infinite; }
+.vi-nombre { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vi-sanos { margin-left: auto; white-space: nowrap; padding: 0 6px; border-radius: 999px; background: rgba(95, 208, 138, .18); color: #9ff0bd; font-size: .78rem; }
+.vi-mano, .vi-estilo { flex: none; white-space: nowrap; font-size: .74rem; font-weight: 600; color: #cfc4ef; }
+.vi-sanos { flex: none; }
+.vi-corona { font-size: 1rem; }
+.vi-cuerpo { display: flex; flex-wrap: wrap; gap: 5px; min-height: 2.4em; align-items: center; }
+.vi-vacio { font-size: .76rem; color: #9d93bd; }
+.vi-jugador--tu { padding: 8px 10px; }
+.vi-jugador--tu .vi-quien { font-size: .92rem; }
+.vi-jugador--tu .vi-org { font-size: 1.35rem; }
+
+/* Órganos */
+.vi-org { position: relative; display: inline-grid; place-items: center; width: 2.2em; aspect-ratio: 1; border-radius: 10px; font-size: 1rem;
+  background: var(--org); box-shadow: 0 2px 5px rgba(0, 0, 0, .35); border: 2px solid rgba(255, 255, 255, .25); transition: transform .15s; }
+.vi-org b { font-size: .95em; line-height: 1; }
+.vi-org--rojo { --org: linear-gradient(160deg, #ff8f8f, #d93b3b); }
+.vi-org--verde { --org: linear-gradient(160deg, #9be38f, #3f9e4a); }
+.vi-org--azul { --org: linear-gradient(160deg, #9cc8ff, #3b78d1); }
+.vi-org--amarillo { --org: linear-gradient(160deg, #ffe58a, #e0a91f); }
+.vi-org--multi { --org: conic-gradient(#d93b3b, #e0a91f, #3f9e4a, #3b78d1, #d93b3b); }
+.vi-org--bionico { --org: linear-gradient(160deg, #d7dde3, #7d8792); }
+.vi-org--infectado { filter: saturate(.55) brightness(.8); border-color: #b6ff5c; }
+.vi-org--vacunado { border-color: #f4eefe; }
+.vi-org--inmunizado { border-color: var(--oro); box-shadow: 0 0 0 2px rgba(242, 196, 107, .45), 0 2px 5px rgba(0, 0, 0, .35); }
+.vi-org em { position: absolute; top: -.55em; right: -.45em; font-style: normal; font-size: .62em; }
+.vi-encima { position: absolute; bottom: -.45em; left: 50%; transform: translateX(-50%); display: flex; gap: 1px; }
+.vi-mini { font-style: normal; font-size: .55em; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .6)); }
+.vi-org--elegido { transform: translateY(-4px); border-color: var(--oro); }
+.vi-toca { display: inline-block; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.vi-toca .vi-org { animation: vi-latido 1.2s ease-in-out infinite; }
+@keyframes vi-latido { 50% { box-shadow: 0 0 0 4px rgba(242, 196, 107, .6); } }
+
+/* Cartas */
+.vi-mano-tu { display: flex; justify-content: center; gap: 10px; }
+.vi-toca-carta { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.vi-carta { display: inline-grid; grid-template-rows: 1fr auto; place-items: center; width: 4.6em; aspect-ratio: 5 / 7; padding: 6px 4px; border-radius: 10px; font-size: 1rem;
+  background: #fbf7ee; color: #2a2150; box-shadow: 0 3px 8px rgba(0, 0, 0, .4); border: 3px solid var(--borde, #d9d0bd); transition: transform .15s, opacity .15s; vertical-align: middle; }
+.vi-carta b { font-size: 1.9em; line-height: 1; }
+.vi-carta small { font-size: .66em; font-weight: 700; text-align: center; line-height: 1.1; }
+.vi-carta--rojo { --borde: #d93b3b; }
+.vi-carta--verde { --borde: #3f9e4a; }
+.vi-carta--azul { --borde: #3b78d1; }
+.vi-carta--amarillo { --borde: #e0a91f; }
+.vi-carta--multi { border-image: conic-gradient(#d93b3b, #e0a91f, #3f9e4a, #3b78d1, #d93b3b) 1; border-radius: 0; }
+.vi-carta--bionico { --borde: #7d8792; }
+.vi-carta--virus { background: linear-gradient(170deg, #fbf7ee 55%, #e9f7d8); }
+.vi-carta--medicina { background: linear-gradient(170deg, #fbf7ee 55%, #ddeeff); }
+.vi-carta--trat { --borde: #b48cf0; background: linear-gradient(170deg, #fbf7ee 50%, #eadcff); }
+.vi-carta--elegida { transform: translateY(-10px); box-shadow: 0 0 0 4px rgba(242, 196, 107, .55), 0 6px 12px rgba(0, 0, 0, .45); }
+.vi-carta--bota { transform: translateY(-6px) rotate(-4deg); opacity: .6; outline: 3px dashed #ff8a78; }
+.vi-carta--apagada { opacity: .45; }
+.vi-carta--mini { width: 2.6em; padding: 2px; font-size: .7rem; margin-right: 4px; }
+.vi-carta--mini small { display: none; }
+
+/* Centro y botones */
+.vi-aviso { min-height: 2.8em; margin: 0; padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, .06); line-height: 1.45; font-size: .95rem; color: #f4eefe; }
+.vi-aviso b { color: var(--oro-claro); }
+.vi-botones { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.vi-botones:empty { display: none; }
+.vi--fin .vi-aviso { background: rgba(242, 196, 107, .18); font-size: 1.05rem; }
+
+/* Lo que pasó */
+.vi-registro { display: grid; gap: 4px; margin: 4px 0 0; padding: 0; list-style: none; }
+.vi-registro li { padding: 5px 9px; border-left: 3px solid var(--color, #cfc4ef); border-radius: 6px; background: rgba(255, 255, 255, .04); font-size: .84rem; line-height: 1.35; color: #e6defa; }
+.vi-registro li:first-child { background: rgba(255, 255, 255, .09); color: #f4eefe; }
+.vi-registro li > b { color: var(--color); }
+.vi-registro small { display: block; margin-top: 2px; color: #cfc4ef; }
+.vi-registro-aviso { font-style: italic; color: #cfc4ef !important; }
+
+@media (prefers-reduced-motion: reduce) { .vi-toca .vi-org, .vi-quien--toca, .vi-jugador--golpe { animation: none; } }

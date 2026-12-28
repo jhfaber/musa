@@ -1,0 +1,82 @@
+/* Practica de Cabo (spec 074) */
+.cb { display: grid; gap: 10px; }
+.cb-inicio { display: grid; gap: 10px; }
+.cb-inicio p { margin: 0; line-height: 1.45; color: #f4eefe; }
+.cb-inicio b, .cb-ayuda b { color: var(--oro-claro); }
+.cb-etiqueta { font-weight: 700; color: var(--oro-claro) !important; }
+.cb-chips { justify-content: flex-start; gap: 6px; }
+.cb-ayuda { font-size: .86rem; color: #cfc4ef !important; }
+.cb-inicio > .boton { justify-self: start; }
+
+/* Marcador */
+.cb-marcador { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cb-total { padding: 3px 9px; border: 1px solid var(--color); border-radius: 999px; background: rgba(255, 255, 255, .05); font-size: .82rem; color: #f4eefe; }
+.cb-total b { color: var(--color); }
+.cb-mano { margin-left: auto; font-size: .78rem; color: #cfc4ef; }
+.cb-tabla { width: 100%; border-collapse: collapse; font-size: .9rem; color: #f4eefe; }
+.cb-tabla th { font-size: .74rem; font-weight: 600; color: #cfc4ef; text-align: right; padding: 2px 6px; }
+.cb-tabla td { padding: 5px 6px; text-align: right; border-top: 1px solid rgba(255, 255, 255, .08); }
+.cb-tabla td:first-child { text-align: left; font-weight: 700; color: var(--color); }
+
+/* Cartas */
+.cb-c { position: relative; display: grid; place-items: center; aspect-ratio: 5 / 7; border-radius: 8px; background: #fbf7ee; color: #2a2150; box-shadow: 0 2px 6px rgba(0, 0, 0, .35); border: 2px solid transparent; transition: transform .15s, border-color .15s; }
+.cb .cb-c b { font-size: 1.5em; font-weight: 800; line-height: 1; color: #2a2150; }
+.cb-c small { position: absolute; right: 3px; bottom: 2px; font-size: .62em; }
+.cb-c--cero { background: linear-gradient(160deg, #fff4c9, #f2c46b); }
+.cb-c--trece { background: linear-gradient(160deg, #ffd9d2, #ff8a78); }
+.cb-c--propia { background: linear-gradient(160deg, #fbf7ee, #d8f1e2); }
+.cb-c--ajena { background: linear-gradient(160deg, #fbf7ee, #d9e6ff); }
+.cb-c--cambio { background: linear-gradient(160deg, #fbf7ee, #eadcff); }
+.cb-c--tapada { background: repeating-linear-gradient(45deg, #3c2f86 0 6px, #2f2470 6px 12px); border-color: rgba(242, 196, 107, .55); }
+.cb-marca { position: absolute; top: 3px; left: 4px; min-width: 1.4em; padding: 0 3px; border-radius: 6px; background: var(--oro); color: var(--noche); font-style: normal; font-size: .7em; font-weight: 800; text-align: center; }
+.cb-cuenta { font-style: normal; font-weight: 800; color: var(--oro-claro); }
+.cb-c--elegida { border-color: var(--oro); transform: translateY(-5px); box-shadow: 0 0 0 3px rgba(242, 196, 107, .35); }
+.cb-c--vista { border-color: #5fd08a; animation: cb-entra .4s ease-out; }
+.cb-c--espiada { opacity: .78; }
+.cb-c--abierta { border-color: #ff8a78; }
+.cb-c--nueva { animation: cb-entra .4s ease-out; border-color: var(--oro); }
+@keyframes cb-entra { from { transform: translateY(-12px) scale(1.12); opacity: 0; } }
+.cb-hueco { aspect-ratio: 5 / 7; border: 1px dashed rgba(255, 255, 255, .22); border-radius: 8px; }
+.cb-toca { display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.cb-toca .cb-c { animation: cb-latido 1.2s ease-in-out infinite; }
+.cb-toca .cb-c--elegida { animation: none; }
+@keyframes cb-latido { 50% { box-shadow: 0 0 0 3px rgba(242, 196, 107, .45); } }
+
+/* Jugadores */
+.cb-jugador { padding: 6px; border: 2px solid transparent; border-radius: 12px; background: rgba(255, 255, 255, .04); }
+.cb-jugador--turno { border-color: var(--color); background: rgba(255, 255, 255, .08); }
+.cb-quien { margin: 0 0 4px; font-size: .8rem; font-weight: 700; color: var(--color); }
+.cb-quien b { color: #f4eefe; }
+.cb-cuadro { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+.cb-rivales { display: grid; gap: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cb-rivales--1 { grid-template-columns: minmax(0, 150px); justify-content: center; }
+.cb-rivales--2 { grid-template-columns: repeat(2, minmax(0, 150px)); justify-content: center; }
+.cb-rivales .cb-c { font-size: .72rem; }
+.cb-rivales .cb-cuadro:has(> :nth-child(5)) { grid-template-columns: repeat(3, 1fr); }
+.cb-jugador--tu { justify-self: center; width: min(100%, 200px); }
+.cb-jugador--tu .cb-cuadro:has(> :nth-child(5)) { grid-template-columns: repeat(3, 1fr); }
+.cb-jugador--tu .cb-c { font-size: 1.05rem; }
+
+/* Centro */
+.cb-centro { display: flex; justify-content: center; gap: 14px; }
+.cb-centro figure { width: 62px; margin: 0; text-align: center; }
+.cb-centro figcaption { margin-top: 3px; font-size: .72rem; color: #cfc4ef; }
+.cb-centro .cb-c { font-size: .95rem; }
+.cb-robada figcaption { color: var(--oro-claro); font-weight: 700; }
+
+.cb-aviso { min-height: 2.8em; margin: 0; line-height: 1.4; font-size: .95rem; color: #f4eefe; text-align: center; }
+.cb-aviso b { color: var(--oro-claro); }
+.cb-botones { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.cb-botones button:disabled { opacity: .45; }
+.cb-cabo { background: #ff8a78; border-color: #ff8a78; color: var(--noche); font-weight: 800; }
+
+/* Lo que pasó */
+.cb-registro { display: grid; gap: 4px; margin: 4px 0 0; padding: 0; list-style: none; }
+.cb-registro li { padding: 5px 9px; border-left: 3px solid var(--color); border-radius: 6px; background: rgba(255, 255, 255, .04); font-size: .84rem; line-height: 1.35; color: #e6defa; }
+.cb-registro li:first-child { background: rgba(255, 255, 255, .09); color: #f4eefe; }
+.cb-registro li > b { color: var(--color); }
+.cb-registro small { display: block; margin-top: 2px; color: #cfc4ef; }
+
+@media (prefers-reduced-motion: reduce) { .cb-toca .cb-c, .cb-c--vista, .cb-c--nueva { animation: none; } }
+/* Spec 075: pegar */
+.cb-pegar { background: #7fb2ff; border-color: #7fb2ff; color: var(--noche); font-weight: 800; animation: cb-entra .3s ease-out; }

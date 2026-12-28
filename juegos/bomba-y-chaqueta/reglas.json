@@ -1,0 +1,22 @@
+{
+  "jugadores": "1 o más",
+  "duracion": "2 min",
+  "necesitas": "bombas y chaquetas.",
+  "empezar": [
+    {
+      "t": "La idea",
+      "p": [
+        "Mientras tiras la **bomba hacia arriba**, te vas poniendo la **chaqueta**, sin dejar caer la bomba."
+      ]
+    }
+  ],
+  "reglamento": [
+    {
+      "t": "La única regla",
+      "p": [
+        "Si la bomba **toca el piso**, perdiste."
+      ]
+    }
+  ],
+  "pie": "Reglas de la casa para los eventos de All-afters."
+}

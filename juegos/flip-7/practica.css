@@ -1,0 +1,91 @@
+/* Practica de Flip 7 (spec 096) */
+.f7 { display: grid; gap: 10px; }
+.f7-inicio { display: grid; gap: 10px; }
+.f7-inicio p { margin: 0; line-height: 1.45; color: #f4eefe; }
+.f7-inicio b, .f7-ayuda b { color: var(--oro-claro); }
+.f7-etiqueta { font-weight: 700; color: var(--oro-claro) !important; }
+.f7-chips { justify-content: flex-start; gap: 6px; }
+.f7-ayuda { font-size: .86rem; color: #cfc4ef !important; }
+.f7-inicio > .boton { justify-self: start; }
+
+/* Marcador */
+.f7-marcador { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.f7-total { padding: 3px 9px; border: 1px solid var(--color); border-radius: 999px; background: rgba(255, 255, 255, .05); font-size: .82rem; color: #f4eefe; }
+.f7-total b { color: var(--color); }
+.f7-ronda { margin-left: auto; font-size: .78rem; color: #cfc4ef; }
+.f7-tabla { width: 100%; border-collapse: collapse; font-size: .88rem; color: #f4eefe; }
+.f7-tabla th { font-size: .74rem; font-weight: 600; color: #cfc4ef; text-align: right; padding: 2px 6px; }
+.f7-tabla td { padding: 5px 6px; text-align: right; border-top: 1px solid rgba(255, 255, 255, .08); }
+.f7-tabla td:first-child { text-align: left; font-weight: 700; color: var(--color); }
+.f7-tabla td:nth-child(2) { color: #cfc4ef; font-size: .82rem; }
+
+/* Cartas */
+.f7-c { position: relative; display: inline-grid; place-items: center; width: 2.1em; aspect-ratio: 5 / 7; border-radius: 6px; font-size: 1rem;
+  background: #fbf7ee; color: #2a2150; box-shadow: 0 2px 5px rgba(0, 0, 0, .35); border: 2px solid transparent; transition: transform .15s, border-color .15s; vertical-align: middle; }
+.f7 .f7-c b { font-size: 1em; font-weight: 800; line-height: 1; }
+.f7-c--num b { color: hsl(var(--h) 60% 38%); }
+.f7-c small { position: absolute; right: 1px; bottom: 0; font-size: .5em; line-height: 1.2; }
+.f7-c--cero { background: linear-gradient(160deg, #e9e4f5, #b9add9); }
+.f7-c--mala7 { background: linear-gradient(160deg, #565070, #2a2440); }
+.f7 .f7-c--mala7 b { color: #f4eefe; }
+.f7-c--suerte13 { background: linear-gradient(160deg, #f0fff3, #9fe0b4); }
+.f7-c--resta { background: linear-gradient(160deg, #ffb2a6, #e8584a); }
+.f7 .f7-c--resta b { color: #fff; font-size: .8em; }
+.f7-c--accion { background: linear-gradient(160deg, #fff4c9, #f2c46b); }
+.f7-c--accion b { font-size: .9em; }
+.f7-c--accion small { position: static; display: block; width: 100%; font-size: .32em; font-weight: 700; text-align: center; overflow: hidden; white-space: nowrap; }
+.f7-c--cambia { background: linear-gradient(160deg, #eaffcf, #9fd86b); }
+.f7-c--roba { background: linear-gradient(160deg, #ffe2c4, #f6a55a); }
+.f7-c--bota { background: linear-gradient(160deg, #eadcff, #b48cf0); }
+.f7-c--una { background: linear-gradient(160deg, #d9f2ff, #7fc6f2); }
+.f7-c--mini { font-size: .8rem; margin: 0 2px; }
+.f7-c--nueva { animation: f7-entra .45s ease-out; border-color: var(--oro); }
+.f7-c--elegida { border-color: var(--oro); transform: translateY(-5px); box-shadow: 0 0 0 3px rgba(242, 196, 107, .4); }
+@keyframes f7-entra { from { transform: translateY(-14px) rotateY(80deg) scale(1.1); opacity: 0; } }
+.f7-toca { display: inline-block; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.f7-toca .f7-c { animation: f7-latido 1.2s ease-in-out infinite; }
+.f7-toca .f7-c--elegida { animation: none; }
+@keyframes f7-latido { 50% { box-shadow: 0 0 0 3px rgba(242, 196, 107, .55); } }
+
+/* Jugadores */
+.f7-rivales { display: grid; gap: 6px; }
+.f7-jugador { padding: 6px 8px; border: 2px solid transparent; border-radius: 12px; background: rgba(255, 255, 255, .04); transition: opacity .3s; }
+.f7-jugador--turno { border-color: var(--color); background: rgba(255, 255, 255, .08); }
+.f7-jugador--quemado .f7-fila { opacity: .35; filter: grayscale(.8); }
+.f7-jugador--fuera { opacity: .45; }
+.f7-jugador--flip { border-color: var(--oro); box-shadow: 0 0 0 3px rgba(242, 196, 107, .3); animation: f7-fiesta 1s ease-in-out 2; }
+@keyframes f7-fiesta { 50% { transform: scale(1.03); } }
+.f7-quien { display: flex; align-items: baseline; gap: 8px; margin: 0 0 5px; font-size: .82rem; font-weight: 700; color: var(--color); }
+.f7-quien i { font-style: normal; color: #cfc4ef; }
+.f7-quien em { font-style: normal; font-weight: 600; font-size: .76rem; color: #e6defa; }
+.f7-quien > b { margin-left: auto; font-size: 1rem; color: #f4eefe; }
+.f7-fila { display: grid; gap: 4px; }
+.f7-nums, .f7-mods { display: flex; flex-wrap: wrap; gap: 4px; min-height: 0; }
+.f7-mods:empty { display: none; }
+.f7-rivales .f7-c { font-size: .82rem; }
+.f7-vacia { font-size: .76rem; color: #9d93bd; }
+.f7-jugador--tu { padding: 8px 10px; }
+.f7-jugador--tu .f7-c { font-size: 1.3rem; }
+.f7-jugador--tu .f7-quien { font-size: .92rem; }
+
+/* Centro */
+.f7-centro { display: flex; align-items: center; gap: 12px; }
+.f7-mazo { flex: none; display: grid; place-items: center; width: 44px; aspect-ratio: 5 / 7; border-radius: 7px; border: 2px solid rgba(242, 196, 107, .55);
+  background: repeating-linear-gradient(45deg, #3c2f86 0 6px, #2f2470 6px 12px); box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
+.f7-mazo i { font-style: normal; font-weight: 800; color: var(--oro-claro); }
+.f7-aviso { flex: 1; min-height: 2.8em; margin: 0; line-height: 1.45; font-size: .95rem; color: #f4eefe; }
+.f7-aviso b { color: var(--oro-claro); }
+.f7-riesgo { display: block; margin-top: 2px; font-size: .86rem; color: #cfc4ef; }
+.f7-botones { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.f7-otra { min-width: 9em; }
+.f7-elige { border-color: var(--color); }
+
+/* Lo que pasó */
+.f7-registro { display: grid; gap: 4px; margin: 4px 0 0; padding: 0; list-style: none; }
+.f7-registro li { padding: 5px 9px; border-left: 3px solid var(--color, #cfc4ef); border-radius: 6px; background: rgba(255, 255, 255, .04); font-size: .84rem; line-height: 1.35; color: #e6defa; }
+.f7-registro li:first-child { background: rgba(255, 255, 255, .09); color: #f4eefe; }
+.f7-registro li > b { color: var(--color); }
+.f7-registro small { display: block; margin-top: 2px; color: #cfc4ef; }
+.f7-registro-aviso { font-style: italic; color: #cfc4ef !important; }
+
+@media (prefers-reduced-motion: reduce) { .f7-toca .f7-c, .f7-c--nueva, .f7-jugador--flip { animation: none; } }

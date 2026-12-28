@@ -1,0 +1,501 @@
+{
+  "nota": "Las cantidades por color de Virus! 2 Evolution están por confirmar con su manual.",
+  "jugadores": "2 a 10",
+  "duracion": "20 min",
+  "necesitas": "el mazo de Virus! (68 cartas) y, si la tienen, la expansión Virus! 2 Evolution (33 cartas) mezclada con él. Nada más: no se anotan puntos.",
+  "empezar": [
+    {
+      "t": "Objetivo",
+      "p": [
+        "Ser el primero en tener un **cuerpo sano**: órganos de **colores distintos** y sin virus frente a ti.",
+        "Cuántos órganos hacen falta depende de cuántos juegan: míralo en el cuadro.",
+        "Un órgano **vacunado** o **inmunizado** también cuenta como sano. Uno **infectado**, no."
+      ],
+      "reparto": {
+        "columnas": [
+          "Órganos sanos para ganar"
+        ],
+        "filas": [
+          [
+            "2 a 6",
+            "4"
+          ],
+          [
+            "7 a 10",
+            "3"
+          ]
+        ],
+        "nota": "🏠 **7 a 10 con 3 órganos** es regla de la casa (el juego llega a 6): con 4 órganos y tanta gente la partida casi no termina."
+      }
+    },
+    {
+      "t": "Preparación",
+      "p": [
+        "Se baraja todo el mazo (con la expansión mezclada, si la usan) y se reparten **3 cartas** a cada uno.",
+        "El resto queda boca abajo en el centro como mazo; al lado se hace la pila de descarte."
+      ]
+    },
+    {
+      "t": "Tu turno",
+      "p": [
+        "Haces **una** de dos cosas:",
+        "**Jugar una carta**: un órgano en tu cuerpo, un virus en el órgano de otro, una medicina en el tuyo o un tratamiento.",
+        "**Descartar** de 1 a 3 cartas boca abajo.",
+        "Al terminar robas hasta tener **3 cartas** otra vez. Si se acaba el mazo, se baraja el descarte."
+      ]
+    },
+    {
+      "t": "Lo esencial",
+      "p": [
+        "Nunca puedes tener **dos órganos iguales** (del mismo color).",
+        "Virus y medicinas solo afectan a órganos **de su mismo color**; los **multicolor** sirven con cualquiera.",
+        "Gana el primero que completa su cuerpo, aunque sea en el turno de otro."
+      ]
+    }
+  ],
+  "reglamento": [
+    {
+      "t": "Virus",
+      "p": [
+        "Sobre un órgano **libre**: queda **infectado** (ya no cuenta como sano).",
+        "Sobre un órgano **infectado**: lo **extirpa**. El órgano y los dos virus van al descarte.",
+        "Sobre un órgano **vacunado**: destruye la vacuna; el virus y la medicina van al descarte.",
+        "Sobre un órgano **inmunizado**: no se puede."
+      ]
+    },
+    {
+      "t": "Medicinas",
+      "p": [
+        "Se juegan solo en **tus** órganos.",
+        "Sobre un órgano infectado: lo **cura**; la medicina y el virus van al descarte.",
+        "Sobre un órgano libre: lo **vacuna**.",
+        "Sobre uno vacunado: lo **inmuniza**. Las dos medicinas se ponen de lado y ese órgano ya no se puede infectar, robar ni trasplantar."
+      ]
+    },
+    {
+      "t": "Tratamientos",
+      "p": [
+        "Se juegan sobre la pila de descarte y hacen efecto en el momento. Los explica la pestaña **Las cartas**."
+      ]
+    },
+    {
+      "t": "Virus! 2 Evolution",
+      "p": [
+        "Se mezclan sus 33 cartas con el mazo y se pone la **zona de cuarentena** (la parte de abajo de la caja) al alcance de todos.",
+        "**Virus evolucionados**: se curan solo con medicina **experimental** o con tratamientos. Además pueden quitar una medicina normal.",
+        "**Medicinas experimentales**: curan cualquier virus de su color, también los evolucionados, y una vacuna experimental resiste a los virus normales.",
+        "**Órgano biónico**: un órgano gris, de un color propio. No se puede infectar ni medicar.",
+        "Con el biónico puedes llegar a tener hasta 6 órganos distintos; ganas igual con los sanos que pida el cuadro."
+      ]
+    },
+    {
+      "t": "Modos de Evolution",
+      "p": [
+        "**Duelo** (2 jugadores): se gana con **5** órganos sanos.",
+        "**Epidemia** (6 jugadores): cada virus que se cura con una medicina experimental sale del juego (va a la cuarentena)."
+      ]
+    },
+    {
+      "t": "Aclaraciones",
+      "p": [
+        "Con el **Guante de látex** los demás botan la mano: en su próximo turno no tienen nada que jugar, así que solo roban 3.",
+        "El **Traje de protección** se juega en el turno de otro y no robas al usarlo: empiezas tu turno con una carta menos.",
+        "Si te ponen el Traje, buscas **otro** objetivo para tu carta (puedes ser tú). Si no hay ninguno, la carta va al descarte."
+      ]
+    }
+  ],
+  "pestanas": [
+    {
+      "id": "cartas",
+      "nombre": "Las cartas",
+      "secciones": [
+        {
+          "t": "Órganos",
+          "cartas": [
+            {
+              "nombre": "Corazón",
+              "emoji": "❤️",
+              "cant": "5 (+1 en Evolution)",
+              "texto": "Órgano rojo."
+            },
+            {
+              "nombre": "Estómago",
+              "emoji": "🍽️",
+              "cant": "5 (+1 en Evolution)",
+              "texto": "Órgano verde."
+            },
+            {
+              "nombre": "Cerebro",
+              "emoji": "🧠",
+              "cant": "5 (+1 en Evolution)",
+              "texto": "Órgano azul."
+            },
+            {
+              "nombre": "Hueso",
+              "emoji": "🦴",
+              "cant": "5 (+1 en Evolution)",
+              "texto": "Órgano amarillo."
+            },
+            {
+              "nombre": "Órgano multicolor",
+              "emoji": "🌈",
+              "cant": "1",
+              "texto": "Cuenta como un órgano más, de cualquier color: le sirven todos los virus y todas las medicinas."
+            },
+            {
+              "nombre": "Órgano biónico",
+              "emoji": "⚙️",
+              "cant": "1 (Evolution)",
+              "texto": "Un órgano gris de color propio: no se infecta ni se medica, pero sí se puede robar o trasplantar."
+            }
+          ]
+        },
+        {
+          "t": "Virus",
+          "cartas": [
+            {
+              "nombre": "Virus",
+              "emoji": "🦠",
+              "cant": "4 de cada color + 1 multicolor",
+              "texto": "Infecta un órgano libre, extirpa uno infectado o quita una vacuna."
+            },
+            {
+              "nombre": "Virus evolucionado",
+              "emoji": "🧬",
+              "cant": "2 de cada color + 1 multicolor (Evolution)",
+              "texto": "Como un virus, pero solo se cura con medicina experimental. Quita también vacunas normales."
+            }
+          ]
+        },
+        {
+          "t": "Medicinas",
+          "cartas": [
+            {
+              "nombre": "Medicina",
+              "emoji": "💊",
+              "cant": "4 de cada color + 4 multicolor",
+              "texto": "Cura un virus normal, vacuna un órgano libre o inmuniza uno vacunado."
+            },
+            {
+              "nombre": "Medicina experimental",
+              "emoji": "🧪",
+              "cant": "1 de cada color + 3 multicolor (Evolution)",
+              "texto": "Cura cualquier virus de su color, también los evolucionados. La multicolor no la quita ningún virus."
+            }
+          ]
+        },
+        {
+          "t": "Tratamientos",
+          "cartas": [
+            {
+              "nombre": "Trasplante",
+              "emoji": "🔁",
+              "cant": "3",
+              "texto": "Cambia un órgano por otro entre dos jugadores (puedes ser tú). Nadie puede quedar con dos iguales; no sirve con inmunizados."
+            },
+            {
+              "nombre": "Ladrón de órganos",
+              "emoji": "🦹",
+              "cant": "3",
+              "texto": "Te robas un órgano de otro, con lo que tenga encima. No si es inmunizado o si ya tienes ese color."
+            },
+            {
+              "nombre": "Contagio",
+              "emoji": "🤧",
+              "cant": "2",
+              "texto": "Pasas todos los virus que puedas de tus órganos a órganos libres de otros (sin virus ni medicinas) del mismo color."
+            },
+            {
+              "nombre": "Guante de látex",
+              "emoji": "🧤",
+              "cant": "1",
+              "texto": "Todos los demás botan su mano: en su próximo turno solo roban."
+            },
+            {
+              "nombre": "Error médico",
+              "emoji": "🩺",
+              "cant": "1",
+              "texto": "Cambias tu cuerpo entero (con todo lo que tiene encima) por el de otro jugador."
+            },
+            {
+              "nombre": "Horas extra",
+              "emoji": "⏰",
+              "cant": "3 (Evolution)",
+              "texto": "Juegas también tus otras dos cartas. Al final robas hasta 3."
+            },
+            {
+              "nombre": "Segunda opinión",
+              "emoji": "👥",
+              "cant": "3 (Evolution)",
+              "texto": "Cambias tu mano con la de otro. Puedes jugar una de las que recibes, pero no descartar."
+            },
+            {
+              "nombre": "Traje de protección",
+              "emoji": "🦺",
+              "cant": "3 (Evolution)",
+              "texto": "Se juega en el turno de otro: anula una carta jugada contra ti. No robas después."
+            },
+            {
+              "nombre": "Cuarentena",
+              "emoji": "🚧",
+              "cant": "3 (Evolution)",
+              "texto": "Curas un virus de tu cuerpo y ese virus sale del juego."
+            }
+          ]
+        },
+        {
+          "t": "Ojo",
+          "p": [
+            "Las cantidades de Evolution por color están por confirmar con el manual."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practica",
+      "nombre": "Practica",
+      "modulo": "practica.js"
+    }
+  ],
+  "practica": {
+    "_ayuda": "Datos de la Practica (spec 101): el mazo (cada grupo con su cantidad; \"exp\": true es de Virus! 2 Evolution, con cantidades por color por confirmar con el manual) y cuántos órganos sanos hacen falta según jugadores (el mismo cuadro de Para empezar).",
+    "meta": [
+      {
+        "desde": 2,
+        "hasta": 6,
+        "organos": 4
+      },
+      {
+        "desde": 7,
+        "hasta": 10,
+        "organos": 3
+      }
+    ],
+    "mazo": [
+      {
+        "tipo": "organo",
+        "color": "rojo",
+        "cant": 5
+      },
+      {
+        "tipo": "organo",
+        "color": "verde",
+        "cant": 5
+      },
+      {
+        "tipo": "organo",
+        "color": "azul",
+        "cant": 5
+      },
+      {
+        "tipo": "organo",
+        "color": "amarillo",
+        "cant": 5
+      },
+      {
+        "tipo": "organo",
+        "color": "multi",
+        "cant": 1
+      },
+      {
+        "tipo": "virus",
+        "color": "rojo",
+        "cant": 4
+      },
+      {
+        "tipo": "virus",
+        "color": "verde",
+        "cant": 4
+      },
+      {
+        "tipo": "virus",
+        "color": "azul",
+        "cant": 4
+      },
+      {
+        "tipo": "virus",
+        "color": "amarillo",
+        "cant": 4
+      },
+      {
+        "tipo": "virus",
+        "color": "multi",
+        "cant": 1
+      },
+      {
+        "tipo": "medicina",
+        "color": "rojo",
+        "cant": 4
+      },
+      {
+        "tipo": "medicina",
+        "color": "verde",
+        "cant": 4
+      },
+      {
+        "tipo": "medicina",
+        "color": "azul",
+        "cant": 4
+      },
+      {
+        "tipo": "medicina",
+        "color": "amarillo",
+        "cant": 4
+      },
+      {
+        "tipo": "medicina",
+        "color": "multi",
+        "cant": 4
+      },
+      {
+        "tipo": "tratamiento",
+        "trat": "trasplante",
+        "cant": 3
+      },
+      {
+        "tipo": "tratamiento",
+        "trat": "ladron",
+        "cant": 3
+      },
+      {
+        "tipo": "tratamiento",
+        "trat": "contagio",
+        "cant": 2
+      },
+      {
+        "tipo": "tratamiento",
+        "trat": "guante",
+        "cant": 1
+      },
+      {
+        "tipo": "tratamiento",
+        "trat": "error",
+        "cant": 1
+      },
+      {
+        "tipo": "organo",
+        "color": "bionico",
+        "cant": 1,
+        "exp": true
+      },
+      {
+        "tipo": "organo",
+        "color": "rojo",
+        "cant": 1,
+        "exp": true
+      },
+      {
+        "tipo": "organo",
+        "color": "verde",
+        "cant": 1,
+        "exp": true
+      },
+      {
+        "tipo": "organo",
+        "color": "azul",
+        "cant": 1,
+        "exp": true
+      },
+      {
+        "tipo": "organo",
+        "color": "amarillo",
+        "cant": 1,
+        "exp": true
+      },
+      {
+        "tipo": "virus",
+        "color": "rojo",
+        "evo": true,
+        "cant": 2,
+        "exp": true
+      },
+      {
+        "tipo": "virus",
+        "color": "verde",
+        "evo": true,
+        "cant": 2,
+        "exp": true
+      },
+      {
+        "tipo": "virus",
+        "color": "azul",
+        "evo": true,
+        "cant": 2,
+        "exp": true
+      },
+      {
+        "tipo": "virus",
+        "color": "amarillo",
+        "evo": true,
+        "cant": 2,
+        "exp": true
+      },
+      {
+        "tipo": "virus",
+        "color": "multi",
+        "evo": true,
+        "cant": 1,
+        "exp": true
+      },
+      {
+        "tipo": "medicina",
+        "color": "rojo",
+        "evo": true,
+        "cant": 1,
+        "exp": true
+      },
+      {
+        "tipo": "medicina",
+        "color": "verde",
+        "evo": true,
+        "cant": 1,
+        "exp": true
+      },
+      {
+        "tipo": "medicina",
+        "color": "azul",
+        "evo": true,
+        "cant": 1,
+        "exp": true
+      },
+      {
+        "tipo": "medicina",
+        "color": "amarillo",
+        "evo": true,
+        "cant": 1,
+        "exp": true
+      },
+      {
+        "tipo": "medicina",
+        "color": "multi",
+        "evo": true,
+        "cant": 3,
+        "exp": true
+      },
+      {
+        "tipo": "tratamiento",
+        "trat": "horas",
+        "cant": 3,
+        "exp": true
+      },
+      {
+        "tipo": "tratamiento",
+        "trat": "segunda",
+        "cant": 3,
+        "exp": true
+      },
+      {
+        "tipo": "tratamiento",
+        "trat": "traje",
+        "cant": 3,
+        "exp": true
+      },
+      {
+        "tipo": "tratamiento",
+        "trat": "cuarentena",
+        "cant": 3,
+        "exp": true
+      }
+    ]
+  }
+}
